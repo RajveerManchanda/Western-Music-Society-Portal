@@ -1,0 +1,1562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Western Music Society | Rulebook & Operational Framework</title>
+
+<style>
+:root {
+  --navy:#172b46;
+  --navy2:#223d5d;
+  --teal:#168b89;
+  --teal-light:#e8f5f3;
+  --bg:#f4f6f9;
+  --white:#ffffff;
+  --text:#263445;
+  --muted:#68788b;
+  --line:#e2e8ef;
+  --gold:#c49a51;
+  --shadow:0 5px 22px rgba(23,43,70,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+button,input{font:inherit}
+.layout{min-height:100vh}
+.sidebar{
+  position:fixed;
+  top:0;left:0;bottom:0;
+  width:285px;
+  background:var(--navy);
+  color:white;
+  overflow-y:auto;
+  z-index:10;
+  padding:25px 17px 30px;
+}
+.brand{
+  padding:8px 12px 24px;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  margin-bottom:18px;
+}
+.brand-mark{
+  width:42px;height:42px;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:12px;
+  display:grid;place-items:center;
+  font-size:20px;
+  margin-bottom:13px;
+  color:#b9e6df;
+}
+.brand h1{
+  font-size:16px;
+  line-height:1.35;
+  letter-spacing:1.5px;
+  margin:0;
+}
+.brand p{
+  font-size:10px;
+  color:#aab9ca;
+  letter-spacing:1.8px;
+  margin:6px 0 0;
+}
+.nav-label{
+  color:#8fa4bb;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.6px;
+  padding:13px 12px 7px;
+  text-transform:uppercase;
+}
+.nav-btn{
+  display:flex;
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#d3dce7;
+  text-align:left;
+  padding:9px 11px;
+  border-radius:7px;
+  cursor:pointer;
+  font-size:12.5px;
+  gap:10px;
+  align-items:flex-start;
+  transition:.18s;
+}
+.nav-btn:hover{background:rgba(255,255,255,.09);color:white}
+.nav-btn.active{
+  background:#31506e;
+  color:white;
+  box-shadow:inset 3px 0 var(--teal);
+}
+.nav-num{
+  color:#8fa9bd;
+  min-width:22px;
+  font-size:11px;
+  font-weight:700;
+}
+.nav-btn.active .nav-num{color:#9ce0d5}
+.sidebar-foot{
+  margin:24px 8px 0;
+  padding:14px 10px;
+  border-top:1px solid rgba(255,255,255,.13);
+  font-size:10px;
+  color:#91a3b7;
+  line-height:1.6;
+}
+.main{
+  margin-left:285px;
+  min-height:100vh;
+}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:5;
+  height:64px;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 42px;
+}
+.topbar-left{display:flex;align-items:center;gap:13px}
+.menu-toggle{
+  display:none;
+  border:0;background:transparent;
+  font-size:22px;cursor:pointer;color:var(--navy);
+}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.top-status{
+  font-size:10px;
+  letter-spacing:1px;
+  color:#58756f;
+  background:#eaf5f1;
+  border:1px solid #d7ebe4;
+  padding:5px 10px;
+  border-radius:30px;
+  text-transform:uppercase;
+}
+.content{
+  max-width:1120px;
+  margin:0 auto;
+  padding:43px 48px 80px;
+}
+.page{display:none;animation:fade .2s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.eyebrow{
+  color:var(--teal);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+.page-title{
+  color:var(--navy);
+  font-size:32px;
+  line-height:1.2;
+  letter-spacing:-.7px;
+  margin:0 0 13px;
+}
+.lead{
+  max-width:800px;
+  color:#627286;
+  font-size:15px;
+  line-height:1.8;
+  margin:0 0 30px;
+}
+.rule{
+  height:1px;background:var(--line);
+  margin:28px 0;
+}
+h2{
+  color:var(--navy);
+  font-size:20px;
+  margin:32px 0 12px;
+  letter-spacing:-.2px;
+}
+h3{
+  color:var(--navy2);
+  font-size:15px;
+  margin:23px 0 8px;
+}
+p{margin:8px 0 13px}
+ul,ol{padding-left:22px;margin:9px 0 17px}
+li{padding-left:3px;margin:5px 0}
+
+.committee-layout{margin:20px 0 25px}
+.committee-top{display:flex;justify-content:center;margin-bottom:15px}
+.committee-top .card{width:min(100%,520px);text-align:center}
+.committee-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.committee-bottom .card{text-align:center}
+@media(max-width:600px){.committee-bottom{grid-template-columns:1fr}}
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  margin:18px 0 25px;
+}
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:19px 20px;
+  box-shadow:var(--shadow);
+}
+.card h3{margin:0 0 8px}
+.card p{font-size:13px;color:#657488;margin:0}
+.card-number{
+  color:var(--teal);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+.callout{
+  background:var(--teal-light);
+  border-left:3px solid var(--teal);
+  border-radius:5px;
+  padding:15px 18px;
+  margin:19px 0;
+  color:#315a5b;
+  font-size:13px;
+}
+.note{
+  background:#f0f3f7;
+  border:1px solid #e1e7ee;
+  border-radius:8px;
+  padding:14px 17px;
+  color:#526174;
+  font-size:13px;
+  margin:17px 0;
+}
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin:15px 0 24px;
+  background:white;
+  border:1px solid var(--line);
+  font-size:12.5px;
+  border-radius:8px;
+  overflow:hidden;
+}
+th{
+  background:#edf2f6;
+  color:var(--navy);
+  font-weight:700;
+  text-align:left;
+  padding:12px 13px;
+}
+td{
+  padding:11px 13px;
+  border-top:1px solid var(--line);
+  vertical-align:top;
+}
+tr:hover td{background:#fafcfd}
+.pill{
+  display:inline-block;
+  background:#e9f4f2;
+  color:#28736d;
+  padding:3px 8px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:700;
+}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{
+  counter-increment:step;
+  position:relative;
+  padding:12px 14px 12px 48px;
+  margin:8px 0;
+  border:1px solid var(--line);
+  background:white;
+  border-radius:8px;
+}
+.steps li:before{
+  content:counter(step);
+  position:absolute;left:13px;top:12px;
+  width:23px;height:23px;
+  display:grid;place-items:center;
+  background:var(--navy2);color:white;
+  border-radius:50%;font-size:11px;font-weight:700;
+}
+.metric-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin:22px 0;
+}
+.metric{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:17px;
+}
+.metric strong{
+  display:block;
+  font-size:25px;
+  color:var(--teal);
+  line-height:1.2;
+}
+.metric span{font-size:11px;color:var(--muted)}
+.home-hero{
+  background:linear-gradient(125deg,#172b46,#294a67);
+  color:white;
+  padding:38px;
+  border-radius:15px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+.home-hero:after{
+  content:"♫";
+  position:absolute;
+  right:35px;top:-35px;
+  font-size:180px;
+  color:rgba(255,255,255,.055);
+}
+.home-hero .eyebrow{color:#8dd6c9}
+.home-hero h2{
+  color:white;
+  font-size:34px;
+  max-width:650px;
+  margin:0 0 12px;
+}
+.home-hero p{
+  color:#c4d2df;
+  max-width:660px;
+  font-size:14px;
+}
+.home-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.action-btn{
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.1);
+  color:white;
+  border-radius:7px;
+  padding:9px 14px;
+  font-size:12px;
+  cursor:pointer;
+}
+.action-btn.primary{background:#d8f1eb;color:#194d4a;border-color:#d8f1eb}
+.home-section-title{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:30px 0 12px;
+}
+.home-section-title h2{margin:0;font-size:18px}
+.text-link{
+  border:0;background:none;color:var(--teal);
+  font-size:12px;font-weight:700;cursor:pointer;
+}
+.section-card{
+  cursor:pointer;
+  transition:.18s;
+}
+.section-card:hover{
+  transform:translateY(-2px);
+  border-color:#a9d6cf;
+}
+.section-card .card-number{font-size:10px}
+.section-card h3{font-size:14px}
+.section-card p{font-size:12px}
+.search-wrap{position:relative}
+.search-wrap input{
+  width:240px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:8px 11px;
+  font-size:12px;
+  outline:none;
+}
+.search-wrap input:focus{border-color:var(--teal)}
+.search-results{
+  display:none;
+  position:absolute;right:0;top:42px;
+  width:310px;max-height:350px;overflow:auto;
+  background:white;border:1px solid var(--line);
+  box-shadow:var(--shadow);border-radius:8px;
+  z-index:20;
+}
+.search-result{
+  display:block;width:100%;text-align:left;
+  border:0;border-bottom:1px solid var(--line);
+  background:white;padding:11px 13px;
+  cursor:pointer;color:var(--text);font-size:12px;
+}
+.search-result:hover{background:#f2f7f7}
+.search-result small{display:block;color:var(--muted);font-size:10px}
+.footer{
+  margin-top:45px;padding-top:20px;
+  border-top:1px solid var(--line);
+  color:#8793a2;font-size:10px;
+  display:flex;justify-content:space-between;gap:15px;
+}
+.overlay{display:none}
+@media(max-width:850px){
+  .sidebar{transform:translateX(-100%);transition:.25s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .menu-toggle{display:block}
+  .topbar{padding:0 18px}
+  .content{padding:30px 20px 60px}
+  .overlay.show{
+    display:block;position:fixed;inset:0;
+    background:rgba(0,0,0,.35);z-index:9;
+  }
+}
+@media(max-width:600px){
+  .card-grid{grid-template-columns:1fr}
+  .metric-grid{grid-template-columns:1fr}
+  .page-title{font-size:26px}
+  .home-hero{padding:25px}
+  .home-hero h2{font-size:27px}
+  .search-wrap input{width:145px}
+  .top-status{display:none}
+  table{font-size:11px}
+  th,td{padding:8px}
+}
+
+/* SOCIETY PORTAL PAGES */
+.portal-table{width:100%;border-collapse:collapse;margin:14px 0 25px;background:#fff;border:1px solid var(--line);font-size:12.5px}
+.portal-table th{background:#edf2f6;color:var(--navy);text-align:left;padding:12px}
+.portal-table td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+.notice-list,.resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 26px}
+.notice-card,.resource-item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:17px 18px;box-shadow:var(--shadow)}
+.notice-card h3,.resource-item h3{margin:8px 0}.notice-card p,.resource-item p{font-size:12.5px;color:#5f6f82;margin:5px 0}
+.notice-tag{display:inline-block;background:#e8f5f3;color:#28736d;border-radius:20px;padding:3px 9px;font-size:9px;font-weight:800;letter-spacing:.7px}
+.notice-tag.completed{background:#edf0f4;color:#637184}.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+.calendar-toolbar button,.resource-link{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:7px;padding:8px 12px;cursor:pointer;font-size:12px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:#fff}
+.calendar-day-name,.calendar-cell{padding:8px;min-height:83px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11px}
+.calendar-day-name{min-height:auto;background:#edf2f6;color:var(--navy);font-weight:700;text-align:center}
+.calendar-cell.muted{background:#f8fafc;color:#a0aab6}.calendar-cell.today{background:#eef8f6}.calendar-date{font-weight:800;color:var(--navy)}
+.calendar-event{display:block;margin-top:5px;padding:3px 5px;border-radius:4px;background:#e8f5f3;color:#246b68;font-size:9px;line-height:1.35}
+.member-note{font-size:11px;color:var(--muted)}
+@media(max-width:600px){.notice-list,.resource-list{grid-template-columns:1fr}.calendar-day-name,.calendar-cell{padding:5px;min-height:65px}.calendar-event{font-size:8px}}
+</style>
+</head>
+
+<body>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-mark">♫</div>
+    <h1>WESTERN MUSIC<br>SOCIETY</h1>
+    <p>RULEBOOK & FRAMEWORK</p>
+  </div>
+
+  <div class="nav-label">Main</div>
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')">
+    <span class="nav-num">⌂</span> Overview
+  </button>
+
+  <div class="nav-label">Society Portal</div>
+  <button class="nav-btn" data-page="members" onclick="showPage('members')"><span class="nav-num">01</span> Current Members</button>
+  <button class="nav-btn" data-page="notices" onclick="showPage('notices')"><span class="nav-num">02</span> Notice Board</button>
+  <button class="nav-btn" data-page="calendar" onclick="showPage('calendar')"><span class="nav-num">03</span> Society Calendar</button>
+  <button class="nav-btn" data-page="achievements" onclick="showPage('achievements')"><span class="nav-num">04</span> Recent Achievements</button>
+  <button class="nav-btn" data-page="committee" onclick="showPage('committee')"><span class="nav-num">05</span> Executive Committee</button>
+  <button class="nav-btn" data-page="resources" onclick="showPage('resources')"><span class="nav-num">06</span> Forms & Resources</button>
+
+  <div class="nav-label">Governance & Membership</div>
+  <button class="nav-btn" data-page="s1" onclick="showPage('s1')"><span class="nav-num">01</span> Purpose & Principles</button>
+  <button class="nav-btn" data-page="s2" onclick="showPage('s2')"><span class="nav-num">02</span> Hierarchy & Administration</button>
+  <button class="nav-btn" data-page="s3" onclick="showPage('s3')"><span class="nav-num">03</span> Ensemble Structure</button>
+  <button class="nav-btn" data-page="s4" onclick="showPage('s4')"><span class="nav-num">04</span> Membership & Eligibility</button>
+  <button class="nav-btn" data-page="s5" onclick="showPage('s5')"><span class="nav-num">05</span> Audition Cycles</button>
+
+  <div class="nav-label">Auditions & Communication</div>
+  <button class="nav-btn" data-page="s6" onclick="showPage('s6')"><span class="nav-num">01</span> Audition Assessment</button>
+  <button class="nav-btn" data-page="s7" onclick="showPage('s7')"><span class="nav-num">02</span> Results & Confidentiality</button>
+  <button class="nav-btn" data-page="s8" onclick="showPage('s8')"><span class="nav-num">03</span> WhatsApp Community</button>
+  <button class="nav-btn" data-page="s9" onclick="showPage('s9')"><span class="nav-num">04</span> Workshops</button>
+
+  <div class="nav-label">Events & Operations</div>
+  <button class="nav-btn" data-page="s10" onclick="showPage('s10')"><span class="nav-num">01</span> Competitions & Events</button>
+  <button class="nav-btn" data-page="s11" onclick="showPage('s11')"><span class="nav-num">02</span> Participant Selection</button>
+  <button class="nav-btn" data-page="s12" onclick="showPage('s12')"><span class="nav-num">03</span> Rehearsals & Attendance</button>
+  <button class="nav-btn" data-page="s13" onclick="showPage('s13')"><span class="nav-num">04</span> Roles & Responsibilities</button>
+  <button class="nav-btn" data-page="s14" onclick="showPage('s14')"><span class="nav-num">05</span> Code of Conduct</button>
+  <button class="nav-btn" data-page="s15" onclick="showPage('s15')"><span class="nav-num">06</span> Complaints & Disputes</button>
+
+  <div class="nav-label">Resources & Framework</div>
+  <button class="nav-btn" data-page="s16 onclick="showPage('s16')"><span class="nav-num">01</span> Equipment & Facilities</button>
+  <button class="nav-btn" data-page="s17" onclick="showPage('s17')"><span class="nav-num">02</span> Song Selection</button>
+  <button class="nav-btn" data-page="s18" onclick="showPage('s18')"><span class="nav-num">03</span> Funding & Requisitions</button>
+  <button class="nav-btn" data-page="s19" onclick="showPage('s19')"><span class="nav-num">04</span> Records & Administration</button>
+  <button class="nav-btn" data-page="s20" onclick="showPage('s20')"><span class="nav-num">05</span> Review & Amendment</button>
+
+  <div class="nav-label">Appendices</div>
+  <button class="nav-btn" data-page="a" onclick="showPage('a')"><span class="nav-num">A</span> Society Hierarchy</button>
+  <button class="nav-btn" data-page="b" onclick="showPage('b')"><span class="nav-num">B</span> Membership Pathway</button>
+  <button class="nav-btn" data-page="c" onclick="showPage('c')"><span class="nav-num">C</span> Event Selection Flow</button>
+  <button class="nav-btn" data-page="d" onclick="showPage('d')"><span class="nav-num">D</span> Audition Summary</button>
+  <button class="nav-btn" data-page="e" onclick="showPage('e')"><span class="nav-num">E</span> Quick Reference Rules</button>
+
+  <div class="sidebar-foot">
+    WESTERN MUSIC SOCIETY<br>
+    Internal Working Document<br>
+    Proposed Governance Framework
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <div class="breadcrumb">Western Music Society / <span id="crumb">Overview</span></div>
+  </div>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search framework..." autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <div class="top-status">Internal Working Document</div>
+</header>
+
+<div class="content">
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="home-hero">
+    <div class="eyebrow">Internal Governance Framework</div>
+    <h2>Western Music Society</h2>
+    <p>Rulebook and operational framework for the organisation, administration and functioning of the school's Western Music Society.</p>
+    <div class="home-actions">
+      <button class="action-btn primary" onclick="showPage('s1')">Explore the framework →</button>
+      <button class="action-btn" onclick="showPage('a')">View appendices</button>
+    </div>
+  </div>
+
+  <div class="eyebrow">Document overview</div>
+  <h1 class="page-title">A structured framework for music, membership and administration.</h1>
+  <p class="lead">This document sets out a proposed framework covering the society's hierarchy, membership categories, audition procedures, ensemble structure, workshops, event participation, rehearsal arrangements, conduct expectations and resource-management procedures.</p>
+
+  <div class="metric-grid">
+    <div class="metric"><strong>3</strong><span>Administrative officers</span></div>
+    <div class="metric"><strong>4</strong><span>Formal ensembles</span></div>
+    <div class="metric"><strong>7</strong><span>WhatsApp Community groups</span></div>
+  </div>
+
+  <div class="callout">
+    <strong>Document status:</strong> This is an internal working document presenting a proposed framework. Formal adoption and amendments remain subject to applicable school policies and approval.
+  </div>
+
+  <div class="home-section-title">
+    <h2>Explore the framework</h2>
+    <span class="text-link" onclick="showPage('s1')">Start reading →</span>
+  </div>
+  <div class="card-grid">
+    <div class="card section-card" onclick="showPage('s2')"><div class="card-number">01 — GOVERNANCE</div><h3>Hierarchy & Administration</h3><p>Three administrative officers, authority, appointments and executive meetings.</p></div>
+    <div class="card section-card" onclick="showPage('s3')"><div class="card-number">02 — STRUCTURE</div><h3>Four Ensembles</h3><p>Junior and Senior Instrumental and Vocal Ensembles.</p></div>
+    <div class="card section-card" onclick="showPage('s4')"><div class="card-number">03 — MEMBERSHIP</div><h3>Membership & Eligibility</h3><p>General Members, Ensemble Members and event-specific participation.</p></div>
+    <div class="card section-card" onclick="showPage('s6')"><div class="card-number">04 — AUDITIONS</div><h3>Audition Assessment</h3><p>Three rounds, 30 marks, three independent evaluators and a 21-mark threshold.</p></div>
+    <div class="card section-card" onclick="showPage('s9')"><div class="card-number">05 — DEVELOPMENT</div><h3>Workshops</h3><p>Optional weekly workshops and a structured monthly curriculum.</p></div>
+    <div class="card section-card" onclick="showPage('s10')"><div class="card-number">06 — OPPORTUNITIES</div><h3>Competitions & Events</h3><p>Eligibility, communication and event-specific participant selection.</p></div>
+  </div>
+
+  <h2>How to use this document</h2>
+  <ul>
+    <li>The rules describe the proposed operating framework and should be read as a whole.</li>
+    <li>Where a decision is expressly assigned to the Music Teacher, the President or Vice President cannot independently override it.</li>
+    <li>Operational arrangements may be adjusted when required, provided they remain consistent with the principles and authority structure set out here.</li>
+    <li>Any formal adoption or amendment remains subject to the school's applicable policies and approval.</li>
+  </ul>
+  <div class="footer"><span>Western Music Society • Rulebook & Operational Framework</span><span>Internal Working Document</span></div>
+</section>
+
+<!-- 1 -->
+<section class="page" id="s1">
+  <div class="eyebrow">Section 01 / Foundation</div>
+  <h1 class="page-title">Purpose and Guiding Principles</h1>
+  <p class="lead">The Western Music Society exists to provide students with an organised environment in which they can learn, practise, perform, collaborate and develop their musical abilities.</p>
+
+  <h2>1.1 Core objectives</h2>
+  <ul>
+    <li>Encourage participation in Western instrumental and vocal music across the school.</li>
+    <li>Provide accessible opportunities for students interested in music, regardless of whether they have already reached ensemble audition standard.</li>
+    <li>Identify and develop students with the musical ability and preparation required for formal ensemble participation.</li>
+    <li>Prepare suitable student groups for competitions, school functions and other performance opportunities.</li>
+    <li>Promote musical discipline, cooperation, responsibility and respect.</li>
+    <li>Ensure that selection, administration and access to opportunities are handled consistently and transparently.</li>
+  </ul>
+
+  <h2>1.2 Operating principles</h2>
+  <table>
+    <tr><th>Principle</th><th>Application</th></tr>
+    <tr><td><strong>Fair access</strong></td><td>General Membership remains open; formal ensemble membership is based on a published audition process.</td></tr>
+    <tr><td><strong>Merit and suitability</strong></td><td>Ensemble qualification is based on a defined score threshold. Event participation is based on musical suitability, availability and event requirements.</td></tr>
+    <tr><td><strong>Clear authority</strong></td><td>The Music Teacher retains final authority over society administration and disputes.</td></tr>
+    <tr><td><strong>Shared executive work</strong></td><td>The President and Vice President assist with planning, coordination and supervision within the Music Teacher's direction.</td></tr>
+    <tr><td><strong>Flexibility</strong></td><td>The society uses event-based rehearsals and forms event-specific groups rather than maintaining multiple permanent bands.</td></tr>
+    <tr><td><strong>Confidentiality</strong></td><td>Individual audition marks, complaints and sensitive disciplinary matters are handled privately.</td></tr>
+  </table>
+  <div class="callout">The framework is designed to provide clarity, consistency and fairness while keeping the society practical to operate.</div>
+</section>
+
+<!-- 2 -->
+<section class="page" id="s2">
+  <div class="eyebrow">Section 02 / Governance</div>
+  <h1 class="page-title">Society Hierarchy and Administration</h1>
+  <p class="lead">The society will have three administrative officers only. Ensemble groups are membership and musical divisions; they are not additional administrative offices.</p>
+
+  <table>
+    <tr><th>Level</th><th>Position</th><th>Primary function</th></tr>
+    <tr><td>1</td><td><strong>Music Teacher</strong></td><td>Overall supervision, musical authority, equipment control, final decisions and dispute resolution.</td></tr>
+    <tr><td>2</td><td><strong>President</strong></td><td>Assists with administration, coordination, workshops, rehearsals and event planning under the Music Teacher.</td></tr>
+    <tr><td>3</td><td><strong>Vice President</strong></td><td>Assists with administration, coordination, workshops, rehearsals and event planning under the Music Teacher.</td></tr>
+  </table>
+
+  <h2>2.1 Authority structure</h2>
+  <ul>
+    <li>The Music Teacher is the highest authority within the society and retains overall responsibility for its functioning.</li>
+    <li>The President and Vice President work jointly with the Music Teacher on operational matters.</li>
+    <li>The President and Vice President do not possess independent authority to overrule the Music Teacher.</li>
+    <li>The President and Vice President do not form a majority-vote body capable of overriding the Music Teacher.</li>
+    <li>Where a matter requires a final decision, the Music Teacher makes that decision independently after considering relevant information and perspectives.</li>
+  </ul>
+
+  <h2>2.2 No additional administrative positions</h2>
+  <p>There will be no separate instrumental representatives, vocal representatives, ensemble coordinators or additional executive officers. The four ensembles described in Section 3 do not create extra positions in the society's administrative hierarchy.</p>
+
+  <h2>2.3 Executive meetings</h2>
+  <ul>
+    <li>There will be no fixed monthly executive meeting schedule.</li>
+    <li>Meetings will take place only when required.</li>
+    <li>The Music Teacher may call a meeting when an important matter needs discussion.</li>
+    <li>The President or Vice President may request a meeting when an issue requires attention.</li>
+  </ul>
+
+  <h2>2.4 Appointment and tenure</h2>
+  <ul>
+    <li>The Music Teacher appoints both the President and Vice President. The positions are not filled through elections or student auditions.</li>
+    <li>The President and Vice President ordinarily retain their positions until they leave the school or are replaced by the Music Teacher.</li>
+    <li>There is no automatic annual reappointment process.</li>
+    <li>When the President leaves or graduates, the Vice President automatically becomes President. The Music Teacher then appoints a new Vice President.</li>
+    <li>If the Vice President leaves or vacates the position, the Music Teacher appoints a replacement as soon as reasonably possible, following careful consideration rather than making a hasty appointment.</li>
+    <li>The President may recommend that the Vice President be removed or replaced, but must provide reasons to the Music Teacher. The President cannot dismiss the Vice President independently.</li>
+    <li>The Music Teacher has final authority to remove or replace either executive officer for valid reasons.</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="page" id="s3">
+  <div class="eyebrow">Section 03 / Musical Structure</div>
+  <h1 class="page-title">Ensemble Structure</h1>
+  <p class="lead">The society will operate through four ensembles, divided by school level and musical role. These are formal ensemble categories, not four permanent bands that must rehearse or perform together at all times.</p>
+
+  <table>
+    <tr><th>Ensemble</th><th>Classes</th><th>Focus</th></tr>
+    <tr><td><strong>Junior Instrumental Ensemble</strong></td><td>VI–VIII</td><td>Students who qualify through audition on an instrument.</td></tr>
+    <tr><td><strong>Junior Vocal Ensemble</strong></td><td>VI–VIII</td><td>Students who qualify through audition as vocalists.</td></tr>
+    <tr><td><strong>Senior Instrumental Ensemble</strong></td><td>IX–XII</td><td>Students who qualify through audition on an instrument.</td></tr>
+    <tr><td><strong>Senior Vocal Ensemble</strong></td><td>IX–XII</td><td>Students who qualify through audition as vocalists.</td></tr>
+  </table>
+
+  <h2>3.1 Event-specific formations</h2>
+  <ul>
+    <li>The society will not maintain several fixed or permanent bands in addition to the four ensembles.</li>
+    <li>For a particular competition or performance, a smaller group or formation may be assembled from the relevant ensemble or ensembles.</li>
+    <li>The exact combination of performers depends on the event's requirements, musical arrangement, suitability and availability.</li>
+    <li>Being an Ensemble Member makes a student eligible to be considered for opportunities; it does not guarantee participation in every event.</li>
+  </ul>
+
+  <h2>3.2 Membership in more than one ensemble</h2>
+  <p>A student may belong to more than one ensemble if they independently qualify for each relevant category. For example, a student who is both a vocalist and an instrumentalist may audition separately for the Vocal Ensemble and Instrumental Ensemble. Qualification in one ensemble does not automatically qualify the student for another.</p>
+
+  <h2>3.3 Transition from Junior to Senior</h2>
+  <p>Students moving from Class VIII to Class IX are automatically transferred from the corresponding Junior Ensemble to the corresponding Senior Ensemble. They do not need to audition again solely because they have moved from Class VIII to Class IX.</p>
+
+  <div class="callout">The four ensembles are formal membership categories. Event formations are assembled according to the requirements of each individual opportunity.</div>
+</section>
+
+<!-- 4 -->
+<section class="page" id="s4">
+  <div class="eyebrow">Section 04 / Membership</div>
+  <h1 class="page-title">Membership Categories and Eligibility</h1>
+  <p class="lead">The society will have two student membership categories: General Members and Ensemble Members. The Music Teacher, President and Vice President form the Executive and are administrative officers rather than student membership tiers.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-number">CATEGORY 01</div>
+      <h3>General Members</h3>
+      <p>Open membership for interested students. No audition is required to join this category.</p>
+    </div>
+    <div class="card">
+      <div class="card-number">CATEGORY 02</div>
+      <h3>Ensemble Members</h3>
+      <p>Formal membership in one or more ensembles, obtained by qualifying through the relevant audition.</p>
+    </div>
+  </div>
+
+  <h2>4.1 General Members</h2>
+  <ul>
+    <li>General Membership is open to any interested student, without an audition.</li>
+    <li>Students may join the General Members group at any point during the academic year, including after September.</li>
+    <li>General Members receive information about society activities, optional development workshops, upcoming opportunities and calls for additional performers.</li>
+    <li>General Members may attend workshops and participate in activities that are open to them.</li>
+    <li>General Membership does not constitute permanent membership of any of the four ensembles.</li>
+    <li>General Members may be considered for a specific event if the society needs additional performers and the student is suitable for the requirement.</li>
+  </ul>
+
+  <h2>4.2 Ensemble Members</h2>
+  <ul>
+    <li>Ensemble Membership requires a formal audition for the relevant ensemble.</li>
+    <li>A candidate must obtain a final average of at least 21 out of 30 to qualify.</li>
+    <li>Each ensemble requires a separate audition. A student seeking membership in more than one ensemble must qualify separately for each.</li>
+    <li>Ensemble Members form the primary pool from which participants for competitions and performances are selected.</li>
+    <li>Ensemble Members are expected to follow the society's Code of Conduct and fulfil reasonable responsibilities connected with any event for which they have been selected.</li>
+  </ul>
+
+  <h2>4.3 General Members invited for a specific event</h2>
+  <ul>
+    <li>If the relevant Ensemble Members do not provide enough suitable or available performers, the society may invite General Members to fill a specific requirement.</li>
+    <li>Such a General Member must undergo an event-specific assessment appropriate to the role or requirement.</li>
+    <li>Selection for one event does not automatically grant Ensemble Membership.</li>
+    <li>The student remains a General Member unless they subsequently qualify through a scheduled ensemble audition.</li>
+  </ul>
+
+  <h2>4.4 Joining after September</h2>
+  <p>General Membership remains open throughout the year. A student joining the school or the society after the second audition cycle may still become a General Member, attend eligible workshops and receive society information. They may audition for Ensemble Membership at the next scheduled audition cycle.</p>
+</section>
+
+<!-- 5 -->
+<section class="page" id="s5">
+  <div class="eyebrow">Section 05 / Audition Calendar</div>
+  <h1 class="page-title">Audition Cycles and Membership Continuity</h1>
+
+  <h2>5.1 Scheduled audition cycles</h2>
+  <table>
+    <tr><th>Cycle</th><th>Approximate period</th><th>Purpose</th></tr>
+    <tr><td><strong>First cycle</strong></td><td>Late April to early May</td><td>Main audition cycle for all four ensembles.</td></tr>
+    <tr><td><strong>Second cycle</strong></td><td>Late August to early September</td><td>Further opportunity for General Members and unsuccessful candidates; also allows existing members to audition for an additional ensemble.</td></tr>
+  </table>
+  <p>The dates may be announced with reasonable advance notice. The audition process and assessment criteria should be communicated before auditions begin.</p>
+
+  <h2>5.2 Who may audition</h2>
+  <ul>
+    <li>General Members may audition in either scheduled cycle.</li>
+    <li>Students who did not qualify in an earlier cycle may audition again in a later scheduled cycle.</li>
+    <li>Existing Ensemble Members do not need to re-audition to retain their current ensemble membership.</li>
+    <li>Existing Ensemble Members may audition for an additional ensemble in either cycle.</li>
+    <li>Each additional ensemble requires a separate audition and independent qualification.</li>
+  </ul>
+
+  <h2>5.3 Continuity of membership</h2>
+  <ul>
+    <li>Ensemble Membership ordinarily continues into the next academic year, subject to the student's continued good standing and fulfilment of reasonable responsibilities.</li>
+    <li>Students moving from Class VIII to Class IX are transferred to the corresponding Senior Ensemble without a fresh audition.</li>
+    <li>Temporary inactivity because of examinations, illness, family commitments or other genuine circumstances does not automatically terminate membership.</li>
+    <li>A student facing temporary unavailability should inform the music teacher and the executive team where reasonably possible. The student may resume participation when available without re-auditioning.</li>
+  </ul>
+
+  <h2>5.4 Voluntary withdrawal</h2>
+  <ul>
+    <li>A student may voluntarily withdraw from an ensemble at any time by informing the music teacher and the executive team.</li>
+    <li>Once the student withdraws, their membership in that ensemble ends.</li>
+    <li>A student who has withdrawn cannot simply resume the same membership later; they must audition again during the next scheduled audition cycle and obtain at least 21/30.</li>
+    <li>Previous membership or earlier audition scores do not exempt the student from the new audition.</li>
+  </ul>
+
+  <div class="note"><strong>Important distinction:</strong> Temporary inactivity due to genuine circumstances is not the same as voluntary withdrawal. Temporary inactivity does not automatically terminate membership.</div>
+</section>
+
+<!-- 6 -->
+<section class="page" id="s6">
+  <div class="eyebrow">Section 06 / Assessment</div>
+  <h1 class="page-title">Audition Assessment System</h1>
+  <p class="lead">All formal ensemble auditions will use a three-round assessment carrying a total of 30 marks. Each round carries 10 marks.</p>
+
+  <div class="metric-grid">
+    <div class="metric"><strong>3</strong><span>Assessment rounds</span></div>
+    <div class="metric"><strong>30</strong><span>Total marks</span></div>
+    <div class="metric"><strong>21</strong><span>Minimum qualifying average</span></div>
+  </div>
+
+  <h2>6.1 Common assessment principles</h2>
+  <ul>
+    <li>The same assessment framework must be used for all candidates auditioning for the same ensemble category.</li>
+    <li>Candidates should be informed of the audition format and criteria beforehand.</li>
+    <li>All three executives independently evaluate each candidate: the Music Teacher, President and Vice President.</li>
+    <li>Each evaluator uses the same 30-mark framework.</li>
+    <li>The final score is the arithmetic mean of the three evaluators' total scores.</li>
+    <li>The qualifying threshold is 21/30. A score below 21 does not qualify.</li>
+    <li>No rounding up is permitted to reach the qualifying threshold. For example, a mean of 20.33 does not qualify.</li>
+    <li>Scores may be recorded to two decimal places where necessary.</li>
+  </ul>
+
+  <h2>6.2 Instrumentalist audition</h2>
+  <table>
+    <tr><th>Round</th><th>Task</th><th>Assessment focus</th><th>Marks</th></tr>
+    <tr><td><strong>1. Candidate's choice</strong></td><td>Candidate performs a song of their choice. They may play chords with a backing track, or perform the melody without a backing track.</td><td>Technical proficiency, accuracy, rhythm and timing, expression.</td><td>10</td></tr>
+    <tr><td><strong>2. Selected song</strong></td><td>Candidate performs one song selected from three options provided for the audition.</td><td>Accuracy, adaptability, rhythm, technique and musical expression.</td><td>10</td></tr>
+    <tr><td><strong>3. Aural / chord recognition</strong></td><td>An unfamiliar song is played in the audition room. The candidate is given approximately two minutes to identify and play its basic chords.</td><td>Listening ability, musical understanding, chord recognition and ability to respond musically.</td><td>10</td></tr>
+  </table>
+
+  <h3>Instrumentalist assessment criteria</h3>
+  <div class="card-grid">
+    <div class="card"><h3>Technical proficiency</h3><p>Ability to perform the chosen material with appropriate instrumental skill.</p></div>
+    <div class="card"><h3>Rhythm and timing</h3><p>Ability to maintain rhythmic accuracy and timing.</p></div>
+    <div class="card"><h3>Accuracy</h3><p>Accuracy in the performance of notes, chords and musical material.</p></div>
+    <div class="card"><h3>Consistency</h3><p>Consistency in the quality and reliability of the performance.</p></div>
+    <div class="card"><h3>Musical expression</h3><p>Ability to communicate the musical character of the selected piece.</p></div>
+  </div>
+
+  <h2>6.3 Vocalist audition</h2>
+  <table>
+    <tr><th>Round</th><th>Task</th><th>Assessment focus</th><th>Marks</th></tr>
+    <tr><td><strong>1. Candidate's choice</strong></td><td>Candidate sings a song of their choice with a backing track.</td><td>Pitch accuracy, vocal control, diction, rhythm and expression.</td><td>10</td></tr>
+    <tr><td><strong>2. Selected song</strong></td><td>Candidate sings one song selected from three options provided for the audition.</td><td>Pitch, accuracy, adaptability, diction, rhythm and musical expression.</td><td>10</td></tr>
+    <tr><td><strong>3. Harmony challenge</strong></td><td>A song is played in the audition room. The candidate is given approximately two minutes to listen and sing a suitable harmony alongside it.</td><td>Listening ability, pitch, harmony, musical understanding and control.</td><td>10</td></tr>
+  </table>
+
+  <h3>Vocalist assessment criteria</h3>
+  <div class="card-grid">
+    <div class="card"><h3>Pitch accuracy</h3><p>Ability to sing notes accurately.</p></div>
+    <div class="card"><h3>Rhythm and timing</h3><p>Ability to maintain rhythm and timing.</p></div>
+    <div class="card"><h3>Diction and pronunciation</h3><p>Clarity and accuracy of words and pronunciation.</p></div>
+    <div class="card"><h3>Consistency</h3><p>Consistency in the quality and reliability of the vocal performance.</p></div>
+    <div class="card"><h3>Musical expression</h3><p>Ability to communicate the musical character of the song.</p></div>
+  </div>
+
+  <h2>6.4 Qualification threshold</h2>
+  <table>
+    <tr><th>Final average</th><th>Outcome</th></tr>
+    <tr><td><strong>21.00/30 or above</strong></td><td><span class="pill">Qualified</span> for the relevant ensemble.</td></tr>
+    <tr><td><strong>Below 21.00/30</strong></td><td>Not qualified in that audition cycle.</td></tr>
+  </table>
+  <p>The threshold is applied to the unrounded arithmetic mean. A result such as 20.85 remains below the threshold and cannot be rounded up to 21.</p>
+
+  <h2>6.5 Consistency and scoring safeguards</h2>
+  <ul>
+    <li>The audition criteria and format should be shared before the audition date.</li>
+    <li>All three evaluators should assess candidates independently before the final average is calculated.</li>
+    <li>The same criteria and scoring scale should be applied consistently to candidates in the same audition category.</li>
+    <li>Any detailed scoring sheet should allocate marks across the stated criteria in a consistent manner.</li>
+    <li>An evaluator should assess the candidate's performance against the rubric rather than personal preference or unrelated factors.</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section class="page" id="s7">
+  <div class="eyebrow">Section 07 / Results</div>
+  <h1 class="page-title">Results, Confidentiality and Feedback</h1>
+
+  <h2>7.1 Calculation and communication of results</h2>
+  <ul>
+    <li>The final result is determined by averaging the total marks awarded independently by the music teacher, the President and the Vice President.</li>
+    <li>No single evaluator has unilateral authority to qualify or disqualify a candidate outside the agreed scoring process.</li>
+    <li>Individual evaluator scores, final averages and rankings are confidential and will not be publicly disclosed.</li>
+    <li>Candidates are informed whether they have qualified, not their marks or ranking.</li>
+    <li>Successful candidates' names are announced in the read-only Announcements group and categorised by the relevant ensemble.</li>
+    <li>Unsuccessful candidates are informed privately and may receive constructive feedback on areas for improvement.</li>
+  </ul>
+
+  <h2>7.2 Confidentiality</h2>
+  <p>Audition scores, rankings, individual feedback, complaints and sensitive disciplinary matters must be treated as confidential. They should be shared only with people who need the information for the proper administration of the society.</p>
+
+  <h2>7.3 No public ranking</h2>
+  <p>The society will not publish a ranked list of candidates or disclose individual marks. The purpose of the audition is to determine whether a candidate meets the ensemble standard, not to publicly compare students.</p>
+
+  <div class="callout"><strong>Public communication:</strong> Successful candidates' names may be announced by ensemble. Individual marks, averages and rankings remain confidential.</div>
+</section>
+
+<!-- 8 -->
+<section class="page" id="s8">
+  <div class="eyebrow">Section 08 / Communication</div>
+  <h1 class="page-title">WhatsApp Community and Communication</h1>
+  <p class="lead">The society will use one WhatsApp Community containing seven groups. Each group has a defined purpose.</p>
+
+  <table>
+    <tr><th>Group</th><th>Membership / Access</th><th>Purpose and posting rules</th></tr>
+    <tr><td><strong>1. Announcements</strong></td><td>All society members; read-only for students.</td><td>Society-wide announcements, upcoming performances, school events, major updates and successful audition announcements. Only the music teacher, President and VP may post.</td></tr>
+    <tr><td><strong>2. Executive Group</strong></td><td>The music teacher, President and VP only.</td><td>Internal planning, coordination, discussion and executive decisions.</td></tr>
+    <tr><td><strong>3. Senior Vocal Ensemble</strong></td><td>Senior Vocal Ensemble Members.</td><td>Relevant ensemble communication, competition details, participation and rehearsal coordination.</td></tr>
+    <tr><td><strong>4. Senior Instrumental Ensemble</strong></td><td>Senior Instrumental Ensemble Members.</td><td>Relevant ensemble communication, competition details, participation and rehearsal coordination.</td></tr>
+    <tr><td><strong>5. Junior Vocal Ensemble</strong></td><td>Junior Vocal Ensemble Members.</td><td>Relevant ensemble communication, competition details, participation and rehearsal coordination.</td></tr>
+    <tr><td><strong>6. Junior Instrumental Ensemble</strong></td><td>Junior Instrumental Ensemble Members.</td><td>Relevant ensemble communication, competition details, participation and rehearsal coordination.</td></tr>
+    <tr><td><strong>7. General Members</strong></td><td>General Members.</td><td>Workshop information, general society activities and calls for additional performers.</td></tr>
+  </table>
+
+  <h2>8.1 Group membership rules</h2>
+  <ul>
+    <li>Students who qualify for more than one ensemble may be added to each relevant ensemble group.</li>
+    <li>General Members should not be added to ensemble groups solely because they have been selected for one event-specific role.</li>
+    <li>When a General Member qualifies for an ensemble, they may be added to the relevant ensemble group.</li>
+    <li>The Announcements group remains read-only for student members. Questions and discussion should take place in the relevant ensemble or General Members group, or be raised directly with an executive.</li>
+  </ul>
+
+  <h2>8.2 Information distribution</h2>
+  <table>
+    <tr><th>Information</th><th>Where it should be communicated</th></tr>
+    <tr><td>Society-wide updates and general performance opportunities</td><td>Announcements</td></tr>
+    <tr><td>Audition success announcements</td><td>Announcements, categorised by ensemble</td></tr>
+    <tr><td>Competition details and participation requests</td><td>Relevant ensemble group</td></tr>
+    <tr><td>Calls for additional performers</td><td>General Members group</td></tr>
+    <tr><td>Workshop schedules and topics</td><td>General Members group</td></tr>
+    <tr><td>Internal administrative planning</td><td>Executive Group</td></tr>
+  </table>
+</section>
+
+<!-- 9 -->
+<section class="page" id="s9">
+  <div class="eyebrow">Section 09 / Development</div>
+  <h1 class="page-title">Workshops and Member Development</h1>
+
+  <h2>9.1 Frequency and participation</h2>
+  <ul>
+    <li>The society will offer optional workshops once per week, subject to the school timetable and availability.</li>
+    <li>Workshop dates and times will be announced beforehand.</li>
+    <li>General Members may attend freely and are not required to attend every workshop.</li>
+    <li>Workshops may also be opened to Ensemble Members where the topic is useful to them.</li>
+    <li>Workshop attendance does not grant Ensemble Membership; formal membership requires qualifying through an audition.</li>
+  </ul>
+
+  <h2>9.2 Curriculum and delivery</h2>
+  <ul>
+    <li>The Music Teacher prepares a structured monthly workshop curriculum.</li>
+    <li>Workshops may cover instrumental skills, vocal technique, music theory, rhythm, ear training, harmony and ensemble performance.</li>
+    <li>The music teacher conducts or supervises workshops and provides musical instruction and guidance.</li>
+    <li>The President and Vice President assist in conducting sessions, coordinating activities and demonstrating or teaching material where they are sufficiently proficient.</li>
+    <li>The President and Vice President perform workshop responsibilities under the Music Teacher's supervision.</li>
+  </ul>
+
+  <h2>9.3 Purpose</h2>
+  <p>Workshops provide a development pathway for General Members and an opportunity for members to strengthen their musical skills. They are not a substitute for auditions and do not guarantee selection for competitions.</p>
+
+  <div class="card-grid">
+    <div class="card"><h3>Instrumental skills</h3><p>Development of practical instrumental ability.</p></div>
+    <div class="card"><h3>Vocal technique</h3><p>Development of vocal skills and technique.</p></div>
+    <div class="card"><h3>Music theory</h3><p>Understanding musical concepts and structures.</p></div>
+    <div class="card"><h3>Rhythm and ear training</h3><p>Developing rhythmic awareness and listening ability.</p></div>
+    <div class="card"><h3>Harmony</h3><p>Understanding and working with harmonic material.</p></div>
+    <div class="card"><h3>Ensemble performance</h3><p>Developing the ability to perform collaboratively.</p></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="page" id="s10">
+  <div class="eyebrow">Section 10 / Opportunities</div>
+  <h1 class="page-title">Competitions and Performance Opportunities</h1>
+
+  <h2>10.1 Eligibility</h2>
+  <ul>
+    <li>Ensemble Members are the primary participants in competitions and formal performance opportunities.</li>
+    <li>Only Ensemble Members will ordinarily be selected for competitions.</li>
+    <li>If the relevant ensemble does not contain enough suitable or available performers, General Members may be considered for specific additional roles under the event-specific assessment procedure in Section 11.</li>
+    <li>Participation in one event as a General Member does not automatically grant Ensemble Membership.</li>
+  </ul>
+
+  <h2>10.2 Competition communication</h2>
+  <ul>
+    <li>When an opportunity arises, the relevant ensemble is informed of the event details, eligibility requirements, musical requirements and deadlines.</li>
+    <li>Ensemble Members are asked to indicate their interest and availability.</li>
+    <li>General Members are informed only when additional performers are required or when an activity is open to them.</li>
+    <li>General society-wide performance opportunities may also be communicated through the Announcements group.</li>
+  </ul>
+
+  <h2>10.3 Event participation principles</h2>
+  <p>The society does not guarantee that every Ensemble Member will participate in every competition. Each event may require a different combination of instruments, voices, skill levels and numbers of performers. Selection should be based on the actual requirements of the event and not on arbitrary preference.</p>
+
+  <div class="callout">Ensemble Membership makes a student eligible to be considered for competitions and performances. It does not guarantee participation in every event.</div>
+</section>
+
+<!-- 11 -->
+<section class="page" id="s11">
+  <div class="eyebrow">Section 11 / Selection</div>
+  <h1 class="page-title">Event-Specific Participant Selection</h1>
+
+  <h2>11.1 Selection authority</h2>
+  <p>The Music Teacher, President and Vice President jointly coordinate the selection of participants for competitions and performances. The three executives consider the relevant event requirements and the information provided by members. The Music Teacher retains overall authority and final supervision.</p>
+
+  <h2>11.2 Selection factors</h2>
+  <ul>
+    <li>Musical suitability for the particular event or arrangement.</li>
+    <li>Instrument or vocal requirement and the balance of the proposed formation.</li>
+    <li>Interest expressed by the student.</li>
+    <li>Availability for the required rehearsals and event dates.</li>
+    <li>Preparation, reliability and ability to meet the event's requirements.</li>
+    <li>Any eligibility rules or restrictions imposed by the organiser or school.</li>
+  </ul>
+
+  <h2>11.3 Standard selection sequence</h2>
+  <ol class="steps">
+    <li>An opportunity or competition is received and reviewed.</li>
+    <li>The relevant ensemble is informed of the details and requirements.</li>
+    <li>Members indicate whether they are interested and available.</li>
+    <li>The three executives jointly select suitable participants.</li>
+    <li>If additional performers are required, a call is made to General Members.</li>
+    <li>Any General Member considered for a specific role completes an event-specific assessment.</li>
+    <li>Final participants, arrangements and rehearsal details are communicated to the selected students.</li>
+  </ol>
+
+  <h2>11.4 Event-specific assessment for General Members</h2>
+  <p>An event-specific assessment should be limited to the musical requirement for which the additional performer is needed. It does not replace the full ensemble audition and does not create permanent Ensemble Membership.</p>
+
+  <div class="note"><strong>Membership status:</strong> A General Member selected for a particular event remains a General Member unless they subsequently qualify through a scheduled ensemble audition.</div>
+</section>
+
+<!-- 12 -->
+<section class="page" id="s12">
+  <div class="eyebrow">Section 12 / Rehearsals</div>
+  <h1 class="page-title">Rehearsals and Attendance</h1>
+
+  <h2>12.1 Event-based rehearsal model</h2>
+  <ul>
+    <li>Rehearsals will be organised when a competition or performance is upcoming and participants have been selected.</li>
+    <li>Only the selected participants need to attend rehearsals for that event, unless the Music Teacher directs otherwise.</li>
+    <li>The rehearsal schedule will be coordinated with the music teacher.</li>
+    <li>Additional rehearsals may be arranged when required by the complexity, preparation needs or timeline of the event.</li>
+    <li>Schedules should be communicated sufficiently in advance to allow students to arrange transport, parental consent and other commitments.</li>
+  </ul>
+
+  <h2>12.2 Attendance expectations</h2>
+  <ul>
+    <li>Attendance is compulsory for students selected for a competition or performance rehearsal, subject to genuine reasons for absence.</li>
+    <li>Students should communicate an absence or scheduling conflict in advance wherever possible.</li>
+    <li>Genuine reasons may include examinations, illness, parental restrictions or significant family commitments.</li>
+    <li>Such circumstances should be considered individually and should not result in automatic disqualification.</li>
+    <li>The music teacher assesses whether a student can remain part of the selected formation in light of the student's circumstances and the level of preparation required.</li>
+  </ul>
+
+  <h2>12.3 Supervision of rehearsals</h2>
+  <ul>
+    <li>The President and Vice President oversee practices for both Junior and Senior ensembles as assigned.</li>
+    <li>The music teacher retains overall teacher supervision and musical authority.</li>
+    <li>The President or Vice President may conduct a rehearsal independently only with the music teacher's prior approval.</li>
+    <li>Neither the President nor Vice President may independently organise or conduct an official society rehearsal without that approval.</li>
+    <li>If either executive officer is unavailable, the music teacher oversees the relevant responsibilities or makes alternative arrangements.</li>
+  </ul>
+
+  <div class="callout">The society follows an event-based rehearsal model. It does not require fixed weekly rehearsals for every ensemble.</div>
+</section>
+
+<!-- 13 -->
+<section class="page" id="s13">
+  <div class="eyebrow">Section 13 / Administration</div>
+  <h1 class="page-title">Roles and Responsibilities</h1>
+
+  <h2>13.1 Music Teacher</h2>
+  <ul>
+    <li>Provides overall leadership, supervision and musical direction for the society.</li>
+    <li>Retains final authority over society operations and decisions.</li>
+    <li>Appoints and, where necessary, replaces the President and Vice President.</li>
+    <li>Prepares the monthly workshop curriculum and supervises workshop delivery.</li>
+    <li>Controls society instruments and equipment, including allocation, use, storage and maintenance.</li>
+    <li>Coordinates and supervises rehearsals and ensures appropriate teacher approval.</li>
+    <li>Participates in audition assessment and the calculation of final results.</li>
+    <li>Jointly coordinates event participant selection with the President and Vice President, retaining overall authority.</li>
+    <li>Reviews complaints and resolves disputes independently.</li>
+    <li>Reviews resource requirements and oversees requests submitted to school authorities.</li>
+  </ul>
+
+  <h2>13.2 President</h2>
+  <ul>
+    <li>Assists the Music Teacher with the overall coordination of the society.</li>
+    <li>Works with the Vice President on workshops, event planning and rehearsal oversight.</li>
+    <li>Participates in auditions and independently evaluates candidates using the agreed rubric.</li>
+    <li>Jointly coordinates event participant selection with the Music Teacher and Vice President.</li>
+    <li>Helps communicate relevant information to ensemble and General Member groups.</li>
+    <li>May recommend operational improvements or raise concerns to the music teacher.</li>
+    <li>May recommend that the Vice President be replaced, providing reasons to the music teacher; cannot dismiss the Vice President independently.</li>
+    <li>Performs all responsibilities under the Music Teacher's supervision and approval.</li>
+  </ul>
+
+  <h2>13.3 Vice President</h2>
+  <ul>
+    <li>Assists the Music Teacher and President with society coordination.</li>
+    <li>Works with the President on workshops, event planning and rehearsal oversight.</li>
+    <li>Participates in auditions and independently evaluates candidates using the agreed rubric.</li>
+    <li>Jointly coordinates event participant selection with the Music Teacher and President.</li>
+    <li>Helps communicate relevant information to ensemble and General Member groups.</li>
+    <li>May raise operational concerns or recommend improvements to the music teacher.</li>
+    <li>Automatically becomes President if the President leaves or graduates, after which the music teacher appoints a new Vice President.</li>
+    <li>Performs all responsibilities under the Music Teacher's supervision and approval.</li>
+  </ul>
+</section>
+
+<!-- 14 -->
+<section class="page" id="s14">
+  <div class="eyebrow">Section 14 / Conduct</div>
+  <h1 class="page-title">Code of Conduct</h1>
+  <p class="lead">All General Members and Ensemble Members are expected to behave responsibly and respectfully during society activities, workshops, rehearsals, competitions and performances.</p>
+
+  <h2>14.1 Expected conduct</h2>
+  <ul>
+    <li>Be punctual for activities and rehearsals to which the student has committed.</li>
+    <li>Communicate absences, delays and scheduling conflicts in advance wherever possible.</li>
+    <li>Treat the Music Teacher, executive officers and fellow students respectfully.</li>
+    <li>Follow reasonable instructions relating to musical preparation, safety, equipment and event organisation.</li>
+    <li>Use school instruments and equipment responsibly and only with permission.</li>
+    <li>Return borrowed equipment promptly and in the condition in which it was issued, subject to ordinary use.</li>
+    <li>Cooperate with other performers and respect their contributions.</li>
+    <li>Maintain discipline during rehearsals, workshops and performances.</li>
+    <li>Do not disrupt activities or prevent other members from participating constructively.</li>
+  </ul>
+
+  <h2>14.2 Review of repeated misconduct</h2>
+  <ul>
+    <li>Repeated misconduct or repeated failure to meet reasonable responsibilities may lead to a formal review.</li>
+    <li>The review is conducted by the three executives, with the music teacher retaining final authority.</li>
+    <li>The student concerned should be informed of the concern and given an opportunity to explain their circumstances.</li>
+    <li>Any action should be proportionate to the conduct and the circumstances.</li>
+  </ul>
+
+  <h2>14.3 Possible outcomes</h2>
+  <table>
+    <tr><th>Outcome</th><th>Meaning</th></tr>
+    <tr><td><strong>Verbal warning</strong></td><td>A direct warning explaining the concern and expected improvement.</td></tr>
+    <tr><td><strong>Formal warning</strong></td><td>A documented warning where the concern is more serious or repeated.</td></tr>
+    <tr><td><strong>Temporary suspension</strong></td><td>Temporary restriction from relevant ensemble or society activities.</td></tr>
+    <tr><td><strong>Removal from an ensemble</strong></td><td>Termination of membership in the relevant ensemble where justified.</td></tr>
+  </table>
+
+  <p>Removal from an ensemble does not automatically terminate the student's General Membership. Any action must remain consistent with school policy and the Music Teacher's authority.</p>
+</section>
+
+<!-- 15 -->
+<section class="page" id="s15">
+  <div class="eyebrow">Section 15 / Accountability</div>
+  <h1 class="page-title">Complaints, Concerns and Dispute Resolution</h1>
+
+  <h2>15.1 Direct access to the Music Teacher</h2>
+  <ul>
+    <li>Any member may raise a concern or complaint directly with the music teacher.</li>
+    <li>A member is not required to approach the President or Vice President first, particularly where the complaint concerns either of them.</li>
+    <li>Members may raise concerns about society activities, selection processes, executive conduct, communication, rehearsals or other operational matters.</li>
+  </ul>
+
+  <h2>15.2 Complaints concerning the President or Vice President</h2>
+  <ul>
+    <li>Members may submit complaints about either executive officer directly to the music teacher.</li>
+    <li>The President and Vice President must not interfere with, suppress or independently dismiss complaints made against them.</li>
+    <li>The music teacher reviews the complaint independently and may hear the relevant parties before deciding on any action.</li>
+  </ul>
+
+  <h2>15.3 Final decision-making authority</h2>
+  <p>The music teacher has final authority in resolving disputes and reviewing complaints within the society. Decisions are not determined by a majority vote between the President and Vice President. The two student officers cannot combine their votes to overrule the Music Teacher.</p>
+
+  <h2>15.4 No separate appeal structure</h2>
+  <p>The society will not create a separate formal appeals committee or appeal procedure. Members may raise concerns directly with the music teacher, who retains final authority over the matter.</p>
+
+  <div class="callout">A member may approach the Music Teacher directly. There is no requirement to route a complaint through the President or Vice President.</div>
+</section>
+
+<!-- 16 -->
+<section class="page" id="s16">
+  <div class="eyebrow">Section 16 / Resources</div>
+  <h1 class="page-title">Equipment and Facilities</h1>
+  <ul>
+    <li>The music teacher has full authority and control over society instruments and equipment.</li>
+    <li>He oversees the allocation, use, storage and maintenance of instruments and other society resources.</li>
+    <li>Students may use society equipment only with his permission.</li>
+    <li>Students must handle equipment responsibly and return it after use.</li>
+    <li>Equipment requirements for competitions, performances or rehearsals should be communicated to the music teacher in advance.</li>
+    <li>No student or executive officer may independently allocate, remove or commit society equipment without the Music Teacher's permission.</li>
+  </ul>
+
+  <div class="card-grid">
+    <div class="card"><h3>Permission</h3><p>Students may use society equipment only with the music teacher's permission.</p></div>
+    <div class="card"><h3>Responsible use</h3><p>Equipment must be handled responsibly and returned after use.</p></div>
+    <div class="card"><h3>Advance communication</h3><p>Equipment requirements should be communicated to the music teacher in advance.</p></div>
+    <div class="card"><h3>Teacher control</h3><p>Allocation, use, storage and maintenance remain under the music teacher's authority.</p></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="page" id="s17">
+  <div class="eyebrow">Section 17 / Musical Planning</div>
+  <h1 class="page-title">Song Selection and Musical Planning</h1>
+  <p class="lead">Songs and musical arrangements for competitions and performances will be decided jointly by the music teacher, the President and the Vice President.</p>
+
+  <h2>17.1 Factors in song selection</h2>
+  <ul>
+    <li>Requirements and rules of the event or competition.</li>
+    <li>Musical suitability of the proposed song or arrangement.</li>
+    <li>Capabilities and preparation level of the students who may participate.</li>
+    <li>Available instruments, vocal parts and ensemble balance.</li>
+    <li>Time available for preparation and rehearsal.</li>
+  </ul>
+
+  <div class="callout">The Music Teacher retains overall musical authority. The final choice should reflect the event's requirements and the capabilities of the selected performers.</div>
+</section>
+
+<!-- 18 -->
+<section class="page" id="s18">
+  <div class="eyebrow">Section 18 / Finance & Resources</div>
+  <h1 class="page-title">Funding and Resource Requisitions</h1>
+  <p class="lead">The society does not operate an independent budget. Requests for new instruments, accessories, equipment or other resources must follow the school's approval process.</p>
+
+  <h2>18.1 Request procedure</h2>
+  <ol class="steps">
+    <li>When a resource is required, the Music Teacher, President and Vice President discuss the requirement.</li>
+    <li>The executives identify the purpose, necessity and approximate cost of the requested item.</li>
+    <li>A formal Resource Requisition Form or Purchase Request is prepared.</li>
+    <li>The request is submitted to the Vice Principal for consideration.</li>
+    <li>If the request is not approved but the resource is considered genuinely essential, the matter may be escalated to the Principal.</li>
+  </ol>
+
+  <h2>18.2 Limits on independent spending</h2>
+  <p>No executive officer or member may independently commit school or society funds, place an order or purchase equipment on behalf of the society without the required school approval.</p>
+
+  <div class="note"><strong>Approval requirement:</strong> Resource requests must follow the school's approval process. The society does not have an independent budget for unauthorised spending.</div>
+</section>
+
+<!-- 19 -->
+<section class="page" id="s19">
+  <div class="eyebrow">Section 19 / Administration</div>
+  <h1 class="page-title">Essential Records and Administration</h1>
+  <p class="lead">The society should maintain only records that are reasonably necessary for continuity, fairness and basic administration. It should not create unnecessary paperwork.</p>
+
+  <h2>19.1 Essential records</h2>
+  <ul>
+    <li>Current membership lists for the four ensembles and the General Members group.</li>
+    <li>Audition results and the final qualification outcome for each candidate.</li>
+    <li>Relevant event participant lists and rehearsal arrangements where needed for coordination.</li>
+    <li>Resource requisitions and approval outcomes where applicable.</li>
+  </ul>
+
+  <h2>19.2 Access and confidentiality</h2>
+  <p>Records containing individual audition marks, feedback or sensitive complaints should be accessible only to those who need them for legitimate society administration. Public announcements should disclose successful candidates' names by ensemble, not scores or rankings.</p>
+
+  <div class="callout">Record-keeping should support continuity and fair administration without creating unnecessary paperwork or disclosing confidential information.</div>
+</section>
+
+<!-- 20 -->
+<section class="page" id="s20">
+  <div class="eyebrow">Section 20 / Governance</div>
+  <h1 class="page-title">Review and Amendment of the Framework</h1>
+  <ul>
+    <li>This framework may be reviewed when operational experience shows that a rule needs clarification or adjustment.</li>
+    <li>Amendments should be considered by the music teacher, with input from the President and Vice President where appropriate.</li>
+    <li>The music teacher has final authority to approve or reject amendments within the society, subject to school policy and any required school approval.</li>
+    <li>No amendment should create a new administrative position, voting arrangement or procedure that conflicts with the authority structure unless the framework is formally revised.</li>
+  </ul>
+
+  <div class="callout">Any formal adoption or amendment of this framework remains subject to the school's applicable policies and approval.</div>
+</section>
+
+<!-- APPENDIX A -->
+<section class="page" id="a">
+  <div class="eyebrow">Appendix A / Reference</div>
+  <h1 class="page-title">Society Hierarchy</h1>
+  <h2>Administrative hierarchy</h2>
+  <table>
+    <tr><th>Position</th><th>Role</th></tr>
+    <tr><td><strong>Music Teacher</strong></td><td>Overall authority; final decisions; musical supervision; equipment; disputes.</td></tr>
+    <tr><td><strong>President</strong></td><td>Assists with coordination, workshops, rehearsals, auditions and event selection.</td></tr>
+    <tr><td><strong>Vice President</strong></td><td>Assists with coordination, workshops, rehearsals, auditions and event selection.</td></tr>
+  </table>
+
+  <p>The four ensembles sit alongside the administrative hierarchy as membership groups. They do not report through separate instrumental or vocal representatives.</p>
+
+  <h2>Ensemble structure</h2>
+  <table>
+    <tr><th>Ensemble</th><th>Classes</th></tr>
+    <tr><td>Junior Instrumental Ensemble</td><td>VI–VIII</td></tr>
+    <tr><td>Junior Vocal Ensemble</td><td>VI–VIII</td></tr>
+    <tr><td>Senior Instrumental Ensemble</td><td>IX–XII</td></tr>
+    <tr><td>Senior Vocal Ensemble</td><td>IX–XII</td></tr>
+  </table>
+</section>
+
+<!-- APPENDIX B -->
+<section class="page" id="b">
+  <div class="eyebrow">Appendix B / Process Summary</div>
+  <h1 class="page-title">Membership Pathway</h1>
+  <ol class="steps">
+    <li>Student expresses interest in joining the society.</li>
+    <li>Student may join as a General Member without an audition.</li>
+    <li>Student may attend optional workshops and receive society information.</li>
+    <li>Student auditions during one of the scheduled audition cycles for a chosen ensemble.</li>
+    <li>Three executives independently assess the candidate using the same 30-mark framework.</li>
+    <li>The three scores are averaged. A final average of at least 21/30 qualifies.</li>
+    <li>Successful candidates are announced by ensemble; unsuccessful candidates receive private feedback where appropriate.</li>
+    <li>Ensemble Membership continues subject to good standing and the membership rules.</li>
+  </ol>
+  <div class="callout">General Membership is open and does not require an audition. Ensemble Membership requires a qualifying audition for the relevant ensemble.</div>
+</section>
+
+<!-- APPENDIX C -->
+<section class="page" id="c">
+  <div class="eyebrow">Appendix C / Process Summary</div>
+  <h1 class="page-title">Competition / Performance Selection Flow</h1>
+  <ol class="steps">
+    <li>Opportunity received and reviewed.</li>
+    <li>Relevant ensemble informed of event requirements.</li>
+    <li>Members indicate interest and availability.</li>
+    <li>Music Teacher, President and Vice President jointly coordinate participant selection.</li>
+    <li>General Members are invited only if additional suitable performers are needed.</li>
+    <li>Any General Member considered for a role completes an event-specific assessment.</li>
+    <li>Final participants are confirmed.</li>
+    <li>Rehearsals are scheduled and communicated in advance.</li>
+    <li>Selected students attend rehearsals, subject to genuine and communicated reasons for absence.</li>
+  </ol>
+</section>
+
+<!-- APPENDIX D -->
+<section class="page" id="d">
+  <div class="eyebrow">Appendix D / Assessment Summary</div>
+  <h1 class="page-title">Audition Summary</h1>
+  <table>
+    <tr><th>Feature</th><th>Instrumental audition</th><th>Vocal audition</th></tr>
+    <tr><td>Rounds</td><td>3</td><td>3</td></tr>
+    <tr><td>Marks per round</td><td>10</td><td>10</td></tr>
+    <tr><td>Total</td><td>30</td><td>30</td></tr>
+    <tr><td>Round 1</td><td>Song of choice; chords with backing track or melody without backing track.</td><td>Song of choice with backing track.</td></tr>
+    <tr><td>Round 2</td><td>One song selected from three options.</td><td>One song selected from three options.</td></tr>
+    <tr><td>Round 3</td><td>Unfamiliar song; approximately two minutes to identify and play basic chords.</td><td>Song played; approximately two minutes to listen and sing a suitable harmony.</td></tr>
+    <tr><td>Qualification</td><td>Final average of at least 21/30.</td><td>Final average of at least 21/30.</td></tr>
+  </table>
+
+  <h2>Evaluator scores</h2>
+  <p>The music teacher, President and Vice President each score independently. The arithmetic mean determines qualification. Scores and rankings remain confidential; candidates are told only the outcome.</p>
+</section>
+
+<!-- APPENDIX E -->
+<section class="page" id="e">
+  <div class="eyebrow">Appendix E / Quick Reference</div>
+  <h1 class="page-title">Non-Negotiable Structural Rules</h1>
+  <p class="lead">A consolidated reference to the framework's principal structural and operational rules.</p>
+  <ul>
+    <li>Only three administrative officers: Music Teacher, President and Vice President.</li>
+    <li>Four ensembles: Junior Instrumental, Junior Vocal, Senior Instrumental and Senior Vocal.</li>
+    <li>General Membership is open and does not require an audition.</li>
+    <li>Ensemble Membership requires a separate audition for each ensemble and a minimum average of 21/30.</li>
+    <li>Three evaluators independently score auditions; the arithmetic mean determines qualification.</li>
+    <li>No rounding up to meet the threshold; no public marks or rankings.</li>
+    <li>Rehearsals are event-based.</li>
+    <li>Weekly workshops are optional and open to General Members; the monthly curriculum is prepared by the music teacher.</li>
+    <li>Competitions ordinarily use Ensemble Members; General Members may fill specific gaps after event-specific assessment.</li>
+    <li>Event participants are selected jointly by all three executives, under the Music Teacher's overall authority.</li>
+    <li>President and Vice President may conduct official rehearsals independently only with the music teacher's prior approval.</li>
+    <li>The music teacher controls society equipment and has final authority over disputes and complaints.</li>
+    <li>No fixed monthly executive meetings; meetings occur only when required.</li>
+  </ul>
+  <div class="callout">This quick reference should be read alongside the detailed provisions of the relevant sections. It does not replace them.</div>
+</section>
+
+<!-- SOCIETY PORTAL: CURRENT MEMBERS -->
+<section class="page" id="members">
+<div class="eyebrow">Society Portal / Directory</div><h1 class="page-title">Current Members</h1>
+<p class="lead">Current membership directory. Replace the placeholders with approved member details and update this page whenever membership changes.</p>
+
+<p><strong>Directory last updated:</strong> <span class="pill">No updates</span></p>
+<h2>Senior Instrumental Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Instrument</th></tr></table>
+<h2>Senior Vocal Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Voice part</th></tr></table>
+<h2>Junior Instrumental Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Instrument</th></tr></table>
+<h2>Junior Vocal Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Voice part</th></tr></table>
+<h2>General Members</h2><table class="portal-table"><tr><th>Name</th><th>Class</th></tr></table>
+</section>
+
+<!-- SOCIETY PORTAL: NOTICE BOARD -->
+<section class="page" id="notices">
+<div class="eyebrow">Society Portal / Updates</div><h1 class="page-title">Notice Board</h1>
+<p class="lead">Official notices relating to auditions, competitions, performances, workshops, rehearsals and other society activities.</p>
+
+<div class="notice-list">
+<article class="notice-card"><span class="notice-tag">EXAMPLE</span><p><strong>Date:</strong> [Date and time]</p><p><strong>Eligibility:</strong> [Eligible students / ensemble]</p><p><strong>Details:</strong> [Other details]</p><p><strong>Deadline:</strong> [Registration deadline]</p></article>
+<article class="notice-card"><span class="notice-tag">EXAMPLE</span><p><strong>Date:</strong> [Date and time]</p><p><strong>Eligibility:</strong> [Eligible students / ensemble]</p><p><strong>Details:</strong> [Other details]</p><p><strong>Deadline:</strong> [Registration deadline]</p></article>
+</div>
+</section>
+
+<!-- SOCIETY PORTAL: CALENDAR -->
+<section class="page" id="calendar">
+<div class="eyebrow">Society Portal / Planning</div><h1 class="page-title">Society Calendar</h1>
+<p class="lead">Monthly overview of scheduled society activities.</p>
+
+<div class="calendar-toolbar"><button type="button" onclick="changeCalendarMonth(-1)">← Previous</button><h2 id="calendarMonth" style="margin:0">Calendar</h2><button type="button" onclick="changeCalendarMonth(1)">Next →</button></div>
+<div id="calendarGrid" class="calendar-grid" aria-label="Monthly society calendar"></div><h2>Scheduled Events</h2><div id="calendarEventList" class="notice-list"></div>
+</section>
+
+<!-- SOCIETY PORTAL: ACHIEVEMENTS -->
+<section class="page" id="achievements">
+<div class="eyebrow">Society Portal / Record</div><h1 class="page-title">Recent Achievements</h1>
+<p class="lead">A record of performances, competition participation, awards, recognitions and important milestones.</p>
+
+<div class="notice-list">
+<article class="notice-card"><span class="notice-tag">EXAMPLE</span><p><strong>Date:</strong> [Date]</p><p><strong>Ensemble:</strong> [Ensemble]</p><p><strong>Recognition:</strong> [Award, position or outcome]</p><p>[Short description.]</p></article>
+<article class="notice-card"><span class="notice-tag">EXAMPLE</span><p><strong>Date:</strong> [Date]</p><p><strong>Ensemble:</strong> [Ensemble]</p><p><strong>Recognition:</strong> [Award, position or outcome]</p><p>[Short description.]</p></article>
+</div>
+</section>
+
+<!-- SOCIETY PORTAL: EXECUTIVE COMMITTEE -->
+<section class="page" id="committee">
+<div class="eyebrow">Society Portal / Administration</div><h1 class="page-title">Executive Committee</h1><p class="lead">The society's administrative structure consists of the Music Teacher, President and Vice President.</p>
+<div class="committee-layout">
+<div class="committee-top"><div class="card"><div class="card-number">MUSICAL & ADMINISTRATIVE AUTHORITY</div><h3>Music Teacher</h3><p><strong>Name:</strong> David Sir</p><p>Overall supervision, musical authority, equipment oversight, final decisions and dispute resolution in accordance with the framework and school policy.</p></div></div>
+<div class="committee-bottom">
+<div class="card"><div class="card-number">STUDENT EXECUTIVE</div><h3>President</h3><p><strong>Name:</strong> [TBD]</p><p>Assists with administration, coordination, workshops, rehearsals and event planning under the Music Teacher's direction.</p></div>
+<div class="card"><div class="card-number">STUDENT EXECUTIVE</div><h3>Vice President</h3><p><strong>Name:</strong> [TBD]</p><p>Assists with administration, coordination, workshops, rehearsals and event planning under the Music Teacher's direction.</p></div>
+</div></div>
+<h2>Appointment and succession</h2><ul><li>The Music Teacher appoints the President and Vice President; these positions are not filled through elections or student auditions.</li><li>The President and Vice President ordinarily retain their positions until they leave the school or are replaced by the Music Teacher.</li><li>When the President leaves or graduates, the Vice President automatically becomes President; the Music Teacher appoints a new Vice President.</li><li>The Music Teacher retains the authority described in the rulebook regarding appointment, replacement and removal.</li></ul><p class="member-note">Update names and role details only when appointments are confirmed.</p>
+</section>
+
+<!-- SOCIETY PORTAL: FORMS & RESOURCES -->
+<section class="page" id="resources">
+<div class="eyebrow">Society Portal / Reference Library</div><h1 class="page-title">Forms & Resources</h1><p class="lead">A central place for official society forms, guidance documents, audition information and useful learning resources.</p>
+
+<h2>Official Forms</h2><div class="resource-list">
+<div class="resource-item"><h3>Resource Requisition Form</h3><p>For requests for instruments, equipment, materials or other society resources.</p><a class="resource-link" href="https://forms.gle/HyxT8M8FwkznoQhS8" target="_blank" rel="noopener">Open Form</a></div>
+<div class="resource-item"><h3>Audition Information Sheet</h3><p>Audition rounds, eligibility, assessment criteria and preparation information.</p><a class="resource-link" href="https://forms.gle/Uxr8dYmN7c84h5Fr8" target="_blank" rel="noopener">Open Form</a></div>
+</div>
+<h2>Guidelines & Reference Documents</h2><div class="resource-list">
+<div class="resource-item"><h3>Society Rulebook</h3><p>The full governance and operational framework is available within this website.</p><button class="resource-link" onclick="showPage('s1')">Open rulebook</button></div>
+<div class="resource-item"><h3>Audition Preparation</h3><p>Three-round audition format and assessment criteria.</p><button class="resource-link" onclick="showPage('s6')">View audition rules</button></div>
+<div class="resource-item"><h3>Membership Guidelines</h3><p>Membership categories, continuity, withdrawal and eligibility.</p><button class="resource-link" onclick="showPage('s4')">View membership rules</button></div>
+<div class="resource-item"><h3>Event & Rehearsal Guidance</h3><p>Participant selection, attendance expectations and rehearsal arrangements.</p><button class="resource-link" onclick="showPage('s11')">View event rules</button></div></div>
+
+</div>
+</main>
+
+<script>
+const pageNames = {
+  home:"Overview",
+  members:"Current Members",
+  notices:"Notice Board",
+  calendar:"Society Calendar",
+  achievements:"Recent Achievements",
+  committee:"Executive Committee",
+  resources:"Forms and Resources",
+  s1:"Purpose and Guiding Principles",
+  s2:"Society Hierarchy and Administration",
+  s3:"Ensemble Structure",
+  s4:"Membership Categories and Eligibility",
+  s5:"Audition Cycles and Membership Continuity",
+  s6:"Audition Assessment System",
+  s7:"Results, Confidentiality and Feedback",
+  s8:"WhatsApp Community and Communication",
+  s9:"Workshops and Member Development",
+  s10:"Competitions and Performance Opportunities",
+  s11:"Event-Specific Participant Selection",
+  s12:"Rehearsals and Attendance",
+  s13:"Roles and Responsibilities",
+  s14:"Code of Conduct",
+  s15:"Complaints, Concerns and Dispute Resolution",
+  s16:"Equipment and Facilities",
+  s17:"Song Selection and Musical Planning",
+  s18:"Funding and Resource Requisitions",
+  s19:"Essential Records and Administration",
+  s20:"Review and Amendment of the Framework",
+  a:"Appendix A — Society Hierarchy",
+  b:"Appendix B — Membership Pathway",
+  c:"Appendix C — Competition / Performance Selection Flow",
+  d:"Appendix D — Audition Summary",
+  e:"Appendix E — Quick Reference Rules"
+};
+
+// Add confirmed events here using YYYY-MM-DD dates.
+const societyEvents = [
+  {
+    date: "2026-12-21",
+    title: "Website Creation",
+    category: "Others"
+  },
+];
+let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+function changeCalendarMonth(amount){calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+amount,1);renderSocietyCalendar();}
+function renderSocietyCalendar(){
+ const grid=document.getElementById("calendarGrid"), title=document.getElementById("calendarMonth"), list=document.getElementById("calendarEventList");if(!grid||!title||!list)return;
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();title.textContent=calendarCursor.toLocaleDateString(undefined,{month:"long",year:"numeric"});grid.innerHTML="";
+ ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d=>{const e=document.createElement("div");e.className="calendar-day-name";e.textContent=d;grid.appendChild(e);});
+ const offset=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate(),today=new Date();
+ for(let i=0;i<42;i++){let n,dt,inside=true;if(i<offset){n=prev-offset+i+1;dt=new Date(y,m-1,n);inside=false;}else if(i>=offset+days){n=i-offset-days+1;dt=new Date(y,m+1,n);inside=false;}else{n=i-offset+1;dt=new Date(y,m,n);}const cell=document.createElement("div");cell.className="calendar-cell"+(inside?"":" muted")+(dt.toDateString()===today.toDateString()?" today":"");const num=document.createElement("div");num.className="calendar-date";num.textContent=n;cell.appendChild(num);const iso=[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,"0"),String(dt.getDate()).padStart(2,"0")].join("-");societyEvents.filter(e=>e.date===iso).forEach(e=>{const tag=document.createElement("span");tag.className="calendar-event";tag.textContent=e.title;tag.title=e.category||"Society event";cell.appendChild(tag);});grid.appendChild(cell);}
+ list.innerHTML="";const events=societyEvents.filter(e=>{const d=new Date(e.date+"T00:00:00");return d.getFullYear()===y&&d.getMonth()===m;}).sort((a,b)=>a.date.localeCompare(b.date));if(!events.length){list.innerHTML='<div class="note">No events have been entered for this month yet. Add confirmed events to societyEvents in the script.</div>';return;}events.forEach(e=>{const c=document.createElement("article");c.className="notice-card";const tag=document.createElement("span");tag.className="notice-tag";tag.textContent=e.category||"EVENT";const h=document.createElement("h3");h.textContent=e.title;const p=document.createElement("p");p.textContent=new Date(e.date+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});c.append(tag,h,p);list.appendChild(c);});
+}
+function resourcePlaceholder(event){event.preventDefault();alert("This is a placeholder. Add the document filename to this resource link in the HTML.");return false;}
+renderSocietyCalendar();
+
+function showPage(id){
+  const target = document.getElementById(id);
+  if(!target) return;
+
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  target.classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===id);
+  });
+
+  document.getElementById("crumb").textContent = pageNames[id] || "Overview";
+  document.getElementById("searchResults").style.display="none";
+  document.getElementById("search").blur();
+  window.scrollTo({top:0,behavior:"smooth"});
+  closeMenu();
+}
+
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("show");
+}
+function closeMenu(){
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+const searchInput=document.getElementById("search");
+const searchResults=document.getElementById("searchResults");
+
+searchInput.addEventListener("input",function(){
+  const q=this.value.trim().toLowerCase();
+  searchResults.innerHTML="";
+  if(!q){
+    searchResults.style.display="none";
+    return;
+  }
+
+  const matches=[];
+  document.querySelectorAll(".page").forEach(page=>{
+    const text=page.innerText.toLowerCase();
+    if(text.includes(q)){
+      const id=page.id;
+      const title=pageNames[id] || id;
+      const pos=text.indexOf(q);
+      const excerpt=page.innerText.substring(Math.max(0,pos-35),Math.min(page.innerText.length,pos+100)).replace(/\s+/g," ");
+      matches.push({id,title,excerpt});
+    }
+  });
+
+  if(matches.length===0){
+    searchResults.innerHTML='<div class="search-result">No matching sections found.</div>';
+  }else{
+    matches.forEach(m=>{
+      const btn=document.createElement("button");
+      btn.className="search-result";
+      btn.innerHTML="";
+      const title=document.createElement("strong");
+      title.textContent=m.title;
+      const small=document.createElement("small");
+      small.textContent=m.excerpt;
+      btn.appendChild(title);
+      btn.appendChild(small);
+      btn.addEventListener("click",()=>showPage(m.id));
+      searchResults.appendChild(btn);
+    });
+  }
+  searchResults.style.display="block";
+});
+
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".search-wrap")){
+    searchResults.style.display="none";
+  }
+});
+
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    searchResults.style.display="none";
+    closeMenu();
+  }
+});
+</script>
+</body>
+</html>
