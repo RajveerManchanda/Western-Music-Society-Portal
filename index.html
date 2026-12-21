@@ -68,13 +68,36 @@ button,input{font:inherit}
   letter-spacing:1.8px;
   margin:6px 0 0;
 }
-.nav-label{
-  color:#8fa4bb;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1.6px;
-  padding:13px 12px 7px;
-  text-transform:uppercase;
+/* Main sidebar headings */
+.nav-label.nav-main {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin: 20px 0 9px 12px;
+  color: var(--text);
+}
+
+/* Major divisions: Society Framework and Appendices */
+.nav-label.nav-major {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  margin: 30px 0 14px 8px;
+  padding: 0 0 9px 4px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Individual subsection headings */
+.nav-label.nav-sub {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  margin: 19px 0 7px 12px;
+  color: var(--muted);
 }
 .nav-btn{
   display:flex;
@@ -456,53 +479,55 @@ tr:hover td{background:#fafcfd}
     <p>RULEBOOK & FRAMEWORK</p>
   </div>
 
-  <div class="nav-label">Main</div>
-  <button class="nav-btn active" data-page="home" onclick="showPage('home')">
-    <span class="nav-num">⌂</span> Overview
-  </button>
+<div class="nav-label nav-main">Main</div>
+<button class="nav-btn active" data-page="home" onclick="showPage('home')">
+  <span class="nav-num">⌂</span> Overview
+</button>
 
-  <div class="nav-label">Society Portal</div>
-  <button class="nav-btn" data-page="members" onclick="showPage('members')"><span class="nav-num">01</span> Current Members</button>
-  <button class="nav-btn" data-page="notices" onclick="showPage('notices')"><span class="nav-num">02</span> Notice Board</button>
-  <button class="nav-btn" data-page="calendar" onclick="showPage('calendar')"><span class="nav-num">03</span> Society Calendar</button>
-  <button class="nav-btn" data-page="achievements" onclick="showPage('achievements')"><span class="nav-num">04</span> Recent Achievements</button>
-  <button class="nav-btn" data-page="committee" onclick="showPage('committee')"><span class="nav-num">05</span> Executive Committee</button>
-  <button class="nav-btn" data-page="resources" onclick="showPage('resources')"><span class="nav-num">06</span> Forms & Resources</button>
+<div class="nav-label nav-main">Society Portal</div>
+<button class="nav-btn" data-page="members" onclick="showPage('members')"><span class="nav-num">01</span> Current Members</button>
+<button class="nav-btn" data-page="notices" onclick="showPage('notices')"><span class="nav-num">02</span> Notice Board</button>
+<button class="nav-btn" data-page="calendar" onclick="showPage('calendar')"><span class="nav-num">03</span> Society Calendar</button>
+<button class="nav-btn" data-page="achievements" onclick="showPage('achievements')"><span class="nav-num">04</span> Recent Achievements</button>
+<button class="nav-btn" data-page="committee" onclick="showPage('committee')"><span class="nav-num">05</span> Executive Committee</button>
+<button class="nav-btn" data-page="resources" onclick="showPage('resources')"><span class="nav-num">06</span> Forms & Resources</button>
 
-  <div class="nav-label">Governance & Membership</div>
-  <button class="nav-btn" data-page="s1" onclick="showPage('s1')"><span class="nav-num">01</span> Purpose & Principles</button>
-  <button class="nav-btn" data-page="s2" onclick="showPage('s2')"><span class="nav-num">02</span> Hierarchy & Administration</button>
-  <button class="nav-btn" data-page="s3" onclick="showPage('s3')"><span class="nav-num">03</span> Ensemble Structure</button>
-  <button class="nav-btn" data-page="s4" onclick="showPage('s4')"><span class="nav-num">04</span> Membership & Eligibility</button>
-  <button class="nav-btn" data-page="s5" onclick="showPage('s5')"><span class="nav-num">05</span> Audition Cycles</button>
+<div class="nav-label nav-major">Society Framework</div>
 
-  <div class="nav-label">Auditions & Communication</div>
-  <button class="nav-btn" data-page="s6" onclick="showPage('s6')"><span class="nav-num">01</span> Audition Assessment</button>
-  <button class="nav-btn" data-page="s7" onclick="showPage('s7')"><span class="nav-num">02</span> Results & Confidentiality</button>
-  <button class="nav-btn" data-page="s8" onclick="showPage('s8')"><span class="nav-num">03</span> WhatsApp Community</button>
-  <button class="nav-btn" data-page="s9" onclick="showPage('s9')"><span class="nav-num">04</span> Workshops</button>
+<div class="nav-label nav-sub">Governance & Membership</div>
+<button class="nav-btn" data-page="s1" onclick="showPage('s1')"><span class="nav-num">01</span> Purpose & Principles</button>
+<button class="nav-btn" data-page="s2" onclick="showPage('s2')"><span class="nav-num">02</span> Hierarchy & Administration</button>
+<button class="nav-btn" data-page="s3" onclick="showPage('s3')"><span class="nav-num">03</span> Ensemble Structure</button>
+<button class="nav-btn" data-page="s4" onclick="showPage('s4')"><span class="nav-num">04</span> Membership & Eligibility</button>
+<button class="nav-btn" data-page="s5" onclick="showPage('s5')"><span class="nav-num">05</span> Audition Cycles</button>
 
-  <div class="nav-label">Events & Operations</div>
-  <button class="nav-btn" data-page="s10" onclick="showPage('s10')"><span class="nav-num">01</span> Competitions & Events</button>
-  <button class="nav-btn" data-page="s11" onclick="showPage('s11')"><span class="nav-num">02</span> Participant Selection</button>
-  <button class="nav-btn" data-page="s12" onclick="showPage('s12')"><span class="nav-num">03</span> Rehearsals & Attendance</button>
-  <button class="nav-btn" data-page="s13" onclick="showPage('s13')"><span class="nav-num">04</span> Roles & Responsibilities</button>
-  <button class="nav-btn" data-page="s14" onclick="showPage('s14')"><span class="nav-num">05</span> Code of Conduct</button>
-  <button class="nav-btn" data-page="s15" onclick="showPage('s15')"><span class="nav-num">06</span> Complaints & Disputes</button>
+<div class="nav-label nav-sub">Auditions & Communication</div>
+<button class="nav-btn" data-page="s6" onclick="showPage('s6')"><span class="nav-num">01</span> Audition Assessment</button>
+<button class="nav-btn" data-page="s7" onclick="showPage('s7')"><span class="nav-num">02</span> Results & Confidentiality</button>
+<button class="nav-btn" data-page="s8" onclick="showPage('s8')"><span class="nav-num">03</span> WhatsApp Community</button>
+<button class="nav-btn" data-page="s9" onclick="showPage('s9')"><span class="nav-num">04</span> Workshops</button>
 
-  <div class="nav-label">Resources & Framework</div>
-  <button class="nav-btn" data-page="s16 onclick="showPage('s16')"><span class="nav-num">01</span> Equipment & Facilities</button>
-  <button class="nav-btn" data-page="s17" onclick="showPage('s17')"><span class="nav-num">02</span> Song Selection</button>
-  <button class="nav-btn" data-page="s18" onclick="showPage('s18')"><span class="nav-num">03</span> Funding & Requisitions</button>
-  <button class="nav-btn" data-page="s19" onclick="showPage('s19')"><span class="nav-num">04</span> Records & Administration</button>
-  <button class="nav-btn" data-page="s20" onclick="showPage('s20')"><span class="nav-num">05</span> Review & Amendment</button>
+<div class="nav-label nav-sub">Events & Operations</div>
+<button class="nav-btn" data-page="s10" onclick="showPage('s10')"><span class="nav-num">01</span> Competitions & Events</button>
+<button class="nav-btn" data-page="s11" onclick="showPage('s11')"><span class="nav-num">02</span> Participant Selection</button>
+<button class="nav-btn" data-page="s12" onclick="showPage('s12')"><span class="nav-num">03</span> Rehearsals & Attendance</button>
+<button class="nav-btn" data-page="s13" onclick="showPage('s13')"><span class="nav-num">04</span> Roles & Responsibilities</button>
+<button class="nav-btn" data-page="s14" onclick="showPage('s14')"><span class="nav-num">05</span> Code of Conduct</button>
+<button class="nav-btn" data-page="s15" onclick="showPage('s15')"><span class="nav-num">06</span> Complaints & Disputes</button>
 
-  <div class="nav-label">Appendices</div>
-  <button class="nav-btn" data-page="a" onclick="showPage('a')"><span class="nav-num">A</span> Society Hierarchy</button>
-  <button class="nav-btn" data-page="b" onclick="showPage('b')"><span class="nav-num">B</span> Membership Pathway</button>
-  <button class="nav-btn" data-page="c" onclick="showPage('c')"><span class="nav-num">C</span> Event Selection Flow</button>
-  <button class="nav-btn" data-page="d" onclick="showPage('d')"><span class="nav-num">D</span> Audition Summary</button>
-  <button class="nav-btn" data-page="e" onclick="showPage('e')"><span class="nav-num">E</span> Quick Reference Rules</button>
+<div class="nav-label nav-sub">Resources & Framework</div>
+<button class="nav-btn" data-page="s16" onclick="showPage('s16')"><span class="nav-num">01</span> Equipment & Facilities</button>
+<button class="nav-btn" data-page="s17" onclick="showPage('s17')"><span class="nav-num">02</span> Song Selection</button>
+<button class="nav-btn" data-page="s18" onclick="showPage('s18')"><span class="nav-num">03</span> Funding & Requisitions</button>
+<button class="nav-btn" data-page="s19" onclick="showPage('s19')"><span class="nav-num">04</span> Records & Administration</button>
+<button class="nav-btn" data-page="s20" onclick="showPage('s20')"><span class="nav-num">05</span> Review & Amendment</button>
+
+<div class="nav-label nav-major">Appendices</div>
+<button class="nav-btn" data-page="a" onclick="showPage('a')"><span class="nav-num">A</span> Society Hierarchy</button>
+<button class="nav-btn" data-page="b" onclick="showPage('b')"><span class="nav-num">B</span> Membership Pathway</button>
+<button class="nav-btn" data-page="c" onclick="showPage('c')"><span class="nav-num">C</span> Event Selection Flow</button>
+<button class="nav-btn" data-page="d" onclick="showPage('d')"><span class="nav-num">D</span> Audition Summary</button>
+<button class="nav-btn" data-page="e" onclick="showPage('e')"><span class="nav-num">E</span> Quick Reference Rules</button>
 
   <div class="sidebar-foot">
     WESTERN MUSIC SOCIETY<br>
