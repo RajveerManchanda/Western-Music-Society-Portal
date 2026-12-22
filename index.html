@@ -478,6 +478,9 @@ tr:hover td{background:#fafcfd}
     display:block;position:fixed;inset:0;
     background:rgba(0,0,0,.35);z-index:9;
   }
+    .resources-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 @media(max-width:600px){
   .card-grid{grid-template-columns:1fr}
@@ -489,6 +492,31 @@ tr:hover td{background:#fafcfd}
   .top-status{display:none}
   table{font-size:11px}
   th,td{padding:8px}
+  .resources-showcase {
+    padding: 20px 14px;
+  }
+
+  .resources-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .resource-stat {
+    min-height: 95px;
+    padding: 14px 6px;
+  }
+
+  .resource-stat span {
+    font-size: 12px;
+  }
+
+  .resources-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-feature {
+    padding: 22px 16px;
+  }
 }
 
 /* SOCIETY PORTAL PAGES */
@@ -559,6 +587,115 @@ tr:hover td{background:#fafcfd}
     transform: none !important;
     transition: none !important;
   }
+}
+
+  /* OUR RESOURCES */
+
+.resources-showcase {
+  margin-top: 35px;
+  padding: 32px;
+  background: linear-gradient(135deg, #f8fafc, #eef4f7);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.resources-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.resources-heading .eyebrow {
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.resources-heading h2 {
+  color: var(--navy);
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.resources-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.resource-stat {
+  min-height: 105px;
+  padding: 19px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.resource-stat:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 9px 22px rgba(23,43,70,.09);
+}
+
+.resource-stat strong {
+  color: var(--teal);
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.resource-stat span {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.resources-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.resource-feature {
+  padding: 24px;
+  background: linear-gradient(135deg, #172b46, #294a67);
+  color: white;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.resource-symbol {
+  display: block;
+  color: #72d0c5;
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.resource-feature h3 {
+  font-size: 16px;
+  margin: 0 0 9px;
+}
+
+.resource-feature p {
+  color: #d5e1eb;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
 }
   
 </style>
@@ -694,13 +831,52 @@ tr:hover td{background:#fafcfd}
     <div class="card section-card" onclick="showPage('s10')"><div class="card-number">06 — OPPORTUNITIES</div><h3>Competitions & Events</h3><p>Eligibility, communication and event-specific participant selection.</p></div>
   </div>
 
-  <h2>How to use this document</h2>
-  <ul>
-    <li>The rules describe the proposed operating framework and should be read as a whole.</li>
-    <li>Where a decision is expressly assigned to the Music Teacher, the President or Vice President cannot independently override it.</li>
-    <li>Operational arrangements may be adjusted when required, provided they remain consistent with the principles and authority structure set out here.</li>
-    <li>Any formal adoption or amendment remains subject to the school's applicable policies and approval.</li>
-  </ul>
+ <!-- OUR RESOURCES -->
+<div class="resources-showcase">
+
+  <div class="resources-heading">
+    <div class="eyebrow">Music • Equipment • Facilities</div>
+    <h2>Our Resources</h2>
+    <p>An overview of the instruments, equipment and facilities available to the Western Music Society.</p>
+  </div>
+
+  <div class="resources-grid">
+
+    <div class="resource-stat"><strong>02</strong><span>Keyboards</span></div>
+    <div class="resource-stat"><strong>02</strong><span>Electric Guitars</span></div>
+    <div class="resource-stat"><strong>02</strong><span>Acoustic Guitars</span></div>
+    <div class="resource-stat"><strong>02</strong><span>Bass Guitars</span></div>
+
+    <div class="resource-stat"><strong>01</strong><span>Drum Sets</span></div>
+    <div class="resource-stat"><strong>01</strong><span>Triangle</span></div>
+    <div class="resource-stat"><strong>01</strong><span>Keyboard Stands</span></div>
+    <div class="resource-stat"><strong>01</strong><span>Microphones</span></div>
+
+    <div class="resource-stat"><strong>04</strong><span>Amplifiers</span></div>
+    <div class="resource-stat"><strong>02</strong><span>Instrument Cables</span></div>
+    <div class="resource-stat"><strong>02</strong><span>Mixing Cables</span></div>
+    <div class="resource-stat"><strong>01</strong><span>Microphone Stands</span></div>
+
+  </div>
+
+  <div class="resources-bottom">
+
+    <div class="resource-feature">
+      <span class="resource-symbol">♫</span>
+      <h3>Air-Conditioned Music Room</h3>
+      <p>A dedicated space for musical practice, rehearsals and society activities.</p>
+    </div>
+
+    <div class="resource-feature">
+      <span class="resource-symbol">↗</span>
+      <h3>Continuous Development</h3>
+      <p>Continued expansion, upgrading and modernisation of equipment and facilities.</p>
+    </div>
+
+  </div>
+
+</div>
+  
   <div class="footer"><span>Western Music Society • Rulebook & Operational Framework</span><span>Internal Working Document</span></div>
 </section>
 
