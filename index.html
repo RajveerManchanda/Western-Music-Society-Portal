@@ -1148,7 +1148,7 @@ textarea:focus-visible {
   }
 }
 
-  @media (max-width: 600px) {
+@media (max-width: 600px) {
   .calendar-cell {
     min-width: 0;
     overflow: hidden;
@@ -1160,8 +1160,9 @@ textarea:focus-visible {
     max-width: 100%;
     box-sizing: border-box;
     white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
     font-size: 9px;
     line-height: 1.25;
     padding: 3px 4px;
@@ -1169,17 +1170,17 @@ textarea:focus-visible {
   }
 }
 
-  #disclosure .portal-table {
+#disclosure .portal-table {
   width: 100%;
   table-layout: fixed;
 }
 
 #disclosure .portal-table th {
-  width: 35%;
+  width: 30%;
 }
 
 #disclosure .portal-table td {
-  width: 65%;
+  width: 70%;
   overflow-wrap: anywhere;
 }
   
