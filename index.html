@@ -605,7 +605,8 @@ tr:hover td{background:#fafcfd}
     justify-content: center;
     align-items: center;
     text-align: center;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
 
   .resource-stat span {
@@ -614,7 +615,7 @@ tr:hover td{background:#fafcfd}
 
   .resources-bottom {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 10px;
     width: 100%;
   }
@@ -743,6 +744,7 @@ tr:hover td{background:#fafcfd}
   word-break: normal;
   overflow-wrap: normal;
   font-size: 8px;
+}
 }
 
 /* =================================
@@ -997,7 +999,7 @@ tr:hover td{background:#fafcfd}
 
   @media (max-width: 600px) {
   .portal-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
 
@@ -1171,27 +1173,6 @@ textarea:focus-visible {
     height: 700px;
     border: 1px solid #ccc;
   }
-}
-
-@media (max-width: 600px) {
-  .calendar-cell {
-    min-width: 0;
-    overflow: hidden;
-  }
-
-.calendar-event {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  white-space: normal;
-  overflow-wrap: break-word;
-  word-break: normal;
-  font-size: 9px;
-  line-height: 1.25;
-  padding: 3px 4px;
-  overflow: hidden;
-}
 }
 
 #disclosure .portal-table {
@@ -2604,10 +2585,12 @@ textarea:focus-visible {
 const pageNames = {
   home:"Overview",
   members:"Current Members",
+  positions:"Open Positions",
   notices:"Notice Board",
   calendar:"Society Calendar",
   achievements:"Recent Achievements",
   committee:"Executive Committee",
+  disclosure:"Official Disclosure Repository",
   resources:"Forms and Resources",
   s1:"Purpose and Guiding Principles",
   s2:"Society Hierarchy and Administration",
