@@ -549,6 +549,7 @@ tr:hover td{background:#fafcfd}
   display:flex;justify-content:space-between;gap:15px;
 }
 .overlay{display:none}
+  
 @media(max-width:850px){
   .sidebar{transform:translateX(-100%);transition:.25s}
   .sidebar.open{transform:translateX(0)}
@@ -1145,6 +1146,41 @@ textarea:focus-visible {
     height: 700px;
     border: 1px solid #ccc;
   }
+}
+
+  @media (max-width: 600px) {
+  .calendar-cell {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .calendar-event {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: 9px;
+    line-height: 1.25;
+    padding: 3px 4px;
+    overflow: hidden;
+  }
+}
+
+  #disclosure .portal-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+#disclosure .portal-table th {
+  width: 35%;
+}
+
+#disclosure .portal-table td {
+  width: 65%;
+  overflow-wrap: anywhere;
 }
   
 </style>
