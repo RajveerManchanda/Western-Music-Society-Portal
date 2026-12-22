@@ -525,12 +525,21 @@ tr:hover td{background:#fafcfd}
   }
 
   .resources-bottom {
+    display: grid;
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .resource-feature {
+    width: 100%;
+    min-height: 120px;
+    box-sizing: border-box;
     padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
+  
   .positions-grid {
     grid-template-columns: 1fr;
   }
