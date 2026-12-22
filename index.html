@@ -801,6 +801,34 @@ tr:hover td{background:#fafcfd}
   color: #888;
   cursor: not-allowed;
 }
+
+  /* SOCIETY PORTAL HOME GRID */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+.portal-grid .section-card {
+  cursor: pointer;
+  min-width: 0;
+}
+
+.portal-grid .portal-wide {
+  grid-column: 1 / -1;
+}
+
+  @media (max-width: 600px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .portal-grid .portal-wide {
+    grid-column: auto;
+  }
+}
   
 </style>
 </head>
