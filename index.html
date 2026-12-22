@@ -833,6 +833,37 @@ tr:hover td{background:#fafcfd}
   .home-section-title h2 {
   font-size: 28px;
 }
+
+  .member-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 22px 0 28px;
+  flex-wrap: wrap;
+}
+
+#memberSearch {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: #172b46;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#memberSearch:focus {
+  border-color: #294a67;
+  box-shadow: 0 0 0 3px rgba(41, 74, 103, 0.12);
+}
+
+#memberSearchCount {
+  color: #64748b;
+  font-size: 13px;
+}
   
 </style>
 </head>
@@ -958,7 +989,7 @@ tr:hover td{background:#fafcfd}
 
   
 <!-- SOCIETY PORTAL -->
-<div class="home-section-title">
+<div class="home-section-title" id="societyPortal">
   <h2>Society Portal</h2>
 </div>
 
@@ -1016,7 +1047,7 @@ tr:hover td{background:#fafcfd}
 </div>
 
  <!-- OUR RESOURCES -->
-<div class="resources-showcase">
+<div class="resources-showcase" id="ourResources">
 
   <div class="resources-heading">
     <div class="eyebrow">Music • Equipment • Facilities</div>
@@ -1839,6 +1870,17 @@ tr:hover td{background:#fafcfd}
 <section class="page" id="members">
 <div class="eyebrow">Society Portal / Directory</div><h1 class="page-title">Current Members</h1>
 <p class="lead">Current membership directory.</p>
+  
+<div class="member-search-wrap">
+  <input
+    type="text"
+    id="memberSearch"
+    placeholder="Search members by name..."
+    autocomplete="off"
+  >
+  <span id="memberSearchCount"></span>
+</div>
+
 
 <p><strong>Directory last updated:</strong> <span class="pill">No updates</span></p>
 <h2>Senior Instrumental Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Instrument</th></tr></table>
@@ -1885,7 +1927,7 @@ tr:hover td{background:#fafcfd}
 <!-- SOCIETY PORTAL: NOTICE BOARD -->
 <section class="page" id="notices">
 <div class="eyebrow">Society Portal / Updates</div><h1 class="page-title">Notice Board</h1>
-<p class="lead">Official notices relating to auditions, competitions, performances, workshops, rehearsals and other society activities.</p>
+<p class="lead">Official notices relating to auditions, competitions, performances, events, workshops, rehearsals and other society activities.</p>
 
 <div class="notice-list">
 <article class="notice-card"><span class="notice-tag">CHRISTMAS PERFORMANCE</span><p><strong>Date:</strong> 24/12/2026</p><p><strong>Eligibility:</strong> Junior and Senior Ensemble</p><p><strong>Venue:</strong> School Premises</p><p><strong>Registration Deadline:</strong> 11/12/2026</p></article>
@@ -1937,20 +1979,30 @@ tr:hover td{background:#fafcfd}
 </section>
 
 <!-- SOCIETY PORTAL: FORMS & RESOURCES -->
+```html
 <section class="page" id="resources">
-<div class="eyebrow">Society Portal / Reference Library</div><h1 class="page-title">Forms & Resources</h1><p class="lead">A central place for official society forms, guidance documents, audition information and useful learning resources.</p>
+  <div class="eyebrow">Society Portal / Reference Library</div>
+  <h1 class="page-title">Forms & Resources</h1>
+  <p class="lead">Access the official society framework and its supporting appendices.</p>
 
-<h2>Official Forms</h2><div class="resource-list">
-<div class="resource-item"><h3>Resource Requisition Form</h3><p>For requests for instruments, equipment, materials or other society resources.</p><a class="resource-link" href="https://forms.gle/HyxT8M8FwkznoQhS8" target="_blank" rel="noopener">Open Form</a></div>
-<div class="resource-item"><h3>Audition Information Sheet</h3><p>Audition rounds, eligibility, assessment criteria and preparation information.</p><a class="resource-link" href="https://forms.gle/Uxr8dYmN7c84h5Fr8" target="_blank" rel="noopener">Open Form</a></div>
-</div>
-<h2>Guidelines & Reference Documents</h2><div class="resource-list">
-<div class="resource-item"><h3>Society Rulebook</h3><p>The full governance and operational framework is available within this website.</p><button class="resource-link" onclick="showPage('s1')">Open rulebook</button></div>
-<div class="resource-item"><h3>Audition Preparation</h3><p>Three-round audition format and assessment criteria.</p><button class="resource-link" onclick="showPage('s6')">View audition rules</button></div>
-<div class="resource-item"><h3>Membership Guidelines</h3><p>Membership categories, continuity, withdrawal and eligibility.</p><button class="resource-link" onclick="showPage('s4')">View membership rules</button></div>
-<div class="resource-item"><h3>Event & Rehearsal Guidance</h3><p>Participant selection, attendance expectations and rehearsal arrangements.</p><button class="resource-link" onclick="showPage('s11')">View event rules</button></div></div>
+  <h2>Guidelines & Reference Documents</h2>
+  <div class="resource-list">
 
-</div>
+    <div class="resource-item">
+      <h3>Society Rulebook</h3>
+      <p>The complete governance and operational framework of the Western Music Society.</p>
+      <button class="resource-link" onclick="showPage('s1')">Open Rulebook</button>
+    </div>
+
+    <div class="resource-item">
+      <h3>Appendices</h3>
+      <p>Supporting reference materials, process summaries, assessment information and structural rules.</p>
+      <button class="resource-link" onclick="showPage('a')">View Appendices</button>
+    </div>
+
+  </div>
+</section>
+```
 </main>
 
 <script>
@@ -2020,27 +2072,46 @@ function renderSocietyCalendar(){
 function resourcePlaceholder(event){event.preventDefault();alert("This is a placeholder. Add the document filename to this resource link in the HTML.");return false;}
 renderSocietyCalendar();
 
-function showPage(id){
-  const target = document.getElementById(id);
-  if(!target) return;
 
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+function showPage(id, targetElement = null) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.remove("active")
+  );
+
   target.classList.add("active");
 
   if (window.refreshScrollAnimations) {
     window.refreshScrollAnimations(target);
   }
 
-  document.querySelectorAll(".nav-btn").forEach(b=>{
-    b.classList.toggle("active",b.dataset.page===id);
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === id);
   });
 
-  document.getElementById("crumb").textContent = pageNames[id] || "Overview";
-  document.getElementById("searchResults").style.display="none";
+  document.getElementById("crumb").textContent =
+    pageNames[id] || "Overview";
+
+  document.getElementById("searchResults").style.display = "none";
   document.getElementById("search").blur();
-  document.getElementById("homeButton").style.display = id === "home" ? "none" : "inline-block";
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  document.getElementById("homeButton").style.display =
+    id === "home" ? "none" : "inline-block";
+
   closeMenu();
+
+  if (targetElement) {
+    setTimeout(() => {
+      targetElement.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }, 150);
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
   
 function toggleMenu(){
@@ -2052,7 +2123,6 @@ function closeMenu(){
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("overlay").classList.remove("show");
 }
-
 
 
 const searchInput = document.getElementById("search");
@@ -2067,45 +2137,99 @@ searchInput.addEventListener("input", function () {
     return;
   }
 
-  const matches = Array.from(
-    document.querySelectorAll("#sidebar .nav-btn")
-  ).filter(button =>
-    button.innerText.toLowerCase().includes(q)
-  );
+  const results = [];
 
-  if (matches.length === 0) {
+  // SEARCH SIDEBAR NAVIGATION
+  document.querySelectorAll("#sidebar .nav-btn").forEach(button => {
+    const cleanButton = button.cloneNode(true);
+    cleanButton.querySelectorAll(".nav-num").forEach(el => el.remove());
+
+    const title = cleanButton.innerText.trim().replace(/\s+/g, " ");
+
+    if (title.toLowerCase().includes(q)) {
+      results.push({
+        title: title,
+        description: "Navigation",
+        action: () => showPage(button.dataset.page)
+      });
+    }
+  });
+
+  // SEARCH PAGE CONTENT
+  const searchTerms = q === "vp"
+    ? ["vp", "vice president"]
+    : [q];
+
+  document.querySelectorAll(".page").forEach(page => {
+
+    const elements = page.querySelectorAll(
+      "h1, h2, h3, h4, p, li, .resource-stat span"
+    );
+
+    elements.forEach(element => {
+      const content = element.innerText.trim();
+      const lowerContent = content.toLowerCase();
+
+      if (
+        content.length > 0 &&
+        searchTerms.some(term => lowerContent.includes(term))
+      ) {
+        const pageTitle =
+          pageNames[page.id] ||
+          page.querySelector("h1, h2")?.innerText ||
+          "Page";
+
+        results.push({
+          title: pageTitle,
+          description: content.length > 110
+            ? content.substring(0, 110) + "..."
+            : content,
+          action: () => showPage(page.id, element)
+        });
+      }
+    });
+  });
+
+  // DISPLAY RESULTS
+  if (results.length === 0) {
     searchResults.innerHTML =
-      '<div class="search-result">No matching navigation items found.</div>';
+      '<div class="search-result">No matching results found.</div>';
   } else {
-    matches.forEach(button => {
-      const result = document.createElement("button");
-      result.className = "search-result";
+
+    results.slice(0, 15).forEach(item => {
+      const btn = document.createElement("button");
+      btn.className = "search-result";
 
       const title = document.createElement("strong");
-      title.textContent = button.innerText.trim().replace(/\s+/g, " ");
+      title.textContent = item.title;
 
-      result.appendChild(title);
+      const small = document.createElement("small");
+      small.textContent = item.description;
 
-      result.addEventListener("click", () => {
-        showPage(button.dataset.page);
+      btn.appendChild(title);
+      btn.appendChild(small);
+
+      btn.addEventListener("click", () => {
+        item.action();
         searchResults.style.display = "none";
         searchInput.value = "";
-        closeMenu();
       });
 
-      searchResults.appendChild(result);
+      searchResults.appendChild(btn);
     });
   }
 
   searchResults.style.display = "block";
 });
 
+// CLOSE WHEN CLICKING OUTSIDE
 document.addEventListener("click", function (e) {
   if (!e.target.closest(".search-wrap")) {
     searchResults.style.display = "none";
   }
 });
 
+// ESCAPE KEY
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     searchResults.style.display = "none";
@@ -2298,6 +2422,65 @@ if (element.matches('.portal-table, .calendar-grid')) {
   });
 
 })();
+
+  const memberSearch = document.getElementById("memberSearch");
+const memberSearchCount = document.getElementById("memberSearchCount");
+
+if (memberSearch) {
+  const memberTables = document.querySelectorAll(
+    "#members table.portal-table"
+  );
+
+  memberSearch.addEventListener("input", function () {
+    const query = this.value.trim().toLowerCase();
+    let totalMatches = 0;
+
+    memberTables.forEach(table => {
+      const heading = table.previousElementSibling;
+      const rows = Array.from(table.querySelectorAll("tr")).filter(
+        row => row.querySelector("td")
+      );
+
+      let sectionMatches = 0;
+
+      rows.forEach(row => {
+        const nameCell = row.querySelector("td:first-child");
+        const name = nameCell
+          ? nameCell.textContent.trim().toLowerCase()
+          : "";
+
+        const matched = !query || name.includes(query);
+
+        row.style.display = matched ? "" : "none";
+
+        if (query && matched) {
+          sectionMatches++;
+        }
+      });
+
+      if (query) {
+        table.style.display = sectionMatches > 0 ? "" : "none";
+
+        if (heading && heading.tagName === "H2") {
+          heading.style.display = sectionMatches > 0 ? "" : "none";
+        }
+
+        totalMatches += sectionMatches;
+      } else {
+        table.style.display = "";
+
+        if (heading && heading.tagName === "H2") {
+          heading.style.display = "";
+        }
+      }
+    });
+
+    memberSearchCount.textContent = query
+      ? `${totalMatches} member${totalMatches === 1 ? "" : "s"} found`
+      : "";
+  });
+}
+  
 </script>
 
   <script>
@@ -2405,6 +2588,38 @@ for (let i = 1; i <= 20; i++) {
 
   section.appendChild(nav);
 }
+
+    const appendixIds = ["a", "b", "c", "d", "e"];
+
+appendixIds.forEach((id, index) => {
+  const section = document.getElementById(id);
+  if (!section) return;
+
+  const nav = document.createElement("div");
+  nav.className = "framework-nav";
+
+  const previous = document.createElement("button");
+  previous.textContent = "← Previous Appendix";
+  previous.disabled = index === 0;
+
+  previous.addEventListener("click", () => {
+    showPage(appendixIds[index - 1]);
+  });
+
+  const next = document.createElement("button");
+  next.textContent = "Next Appendix →";
+  next.disabled = index === appendixIds.length - 1;
+
+  next.addEventListener("click", () => {
+    showPage(appendixIds[index + 1]);
+  });
+
+  nav.appendChild(previous);
+  nav.appendChild(next);
+
+  section.appendChild(nav);
+});
+    
 </script>
   
 </body>
