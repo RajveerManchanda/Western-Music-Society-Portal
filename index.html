@@ -612,7 +612,7 @@ tr:hover td{background:#fafcfd}
     <button class="menu-toggle" onclick="toggleMenu()">☰</button>
     <div class="breadcrumb">Western Music Society / <span id="crumb">Overview</span></div>
   </div>
-  <button class="home-button" type="button" onclick="showPage('home')">⌂ Home</button>
+  <button id="homeButton" class="home-button" type="button" onclick="showPage('home')">⌂ Home</button>
   <div class="search-wrap">
     <input id="search" type="search" placeholder="Search framework..." autocomplete="off">
     <div class="search-results" id="searchResults"></div>
@@ -1590,6 +1590,7 @@ function showPage(id){
   document.getElementById("crumb").textContent = pageNames[id] || "Overview";
   document.getElementById("searchResults").style.display="none";
   document.getElementById("search").blur();
+  document.getElementById("homeButton").style.display = id === "home" ? "none" : "inline-block";
   window.scrollTo({top:0,behavior:"smooth"});
   closeMenu();
 }
