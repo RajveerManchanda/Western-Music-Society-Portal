@@ -466,6 +466,58 @@ tr:hover td{background:#fafcfd}
 .calendar-event{display:block;margin-top:5px;padding:3px 5px;border-radius:4px;background:#e8f5f3;color:#246b68;font-size:9px;line-height:1.35}
 .member-note{font-size:11px;color:var(--muted)}
 @media(max-width:600px){.notice-list,.resource-list{grid-template-columns:1fr}.calendar-day-name,.calendar-cell{padding:5px;min-height:65px}.calendar-event{font-size:8px}}
+
+/* =================================
+   SCROLL-TRIGGERED ANIMATIONS
+================================= */
+
+.js-enabled .reveal,
+.js-enabled .text-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 760ms cubic-bezier(.22, 1, .36, 1),
+    transform 760ms cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-enabled .reveal.from-left {
+  transform: translate3d(-30px, 0, 0);
+}
+
+.js-enabled .reveal.from-right {
+  transform: translate3d(30px, 0, 0);
+}
+
+.js-enabled .reveal.fade-only {
+  transform: none;
+}
+
+.js-enabled .reveal.is-visible,
+.js-enabled .text-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.js-enabled img.reveal.image-reveal {
+  transform: translate3d(0, 18px, 0) scale(.985);
+}
+
+.js-enabled img.reveal.image-reveal.is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Accessibility: respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .js-enabled .reveal,
+  .js-enabled .text-reveal,
+  .js-enabled img.reveal.image-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
 </style>
 </head>
 
@@ -1226,7 +1278,7 @@ tr:hover td{background:#fafcfd}
   <ol class="steps">
     <li>When a resource is required, the Music Teacher, President and Vice President discuss the requirement.</li>
     <li>The executives identify the purpose, necessity and approximate cost of the requested item.</li>
-    <li>A formal Resource Requisition Form or Purchase Request is prepared.</li>
+    <li>A formal Resource Requisition Form is prepared.</li>
     <li>The request is submitted to the Vice Principal for consideration.</li>
     <li>If the request is not approved but the resource is considered genuinely essential, the matter may be escalated to the Principal.</li>
   </ol>
@@ -1507,6 +1559,9 @@ function showPage(id){
 
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   target.classList.add("active");
+  if (window.refreshScrollAnimations) {
+  window.refreshScrollAnimations(target);
+}
 
   document.querySelectorAll(".nav-btn").forEach(b=>{
     b.classList.toggle("active",b.dataset.page===id);
@@ -1583,6 +1638,161 @@ document.addEventListener("keydown",function(e){
     closeMenu();
   }
 });
+
+  /* ==========================================
+   SCROLL-TRIGGERED ANIMATION SYSTEM
+========================================== */
+
+(function () {
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+    return;
+  }
+
+  document.documentElement.classList.add('js-enabled');
+
+  const animationTargets = [
+    '.page-title',
+    '.home-hero',
+    '.home-section-title',
+    '.card-grid > .card',
+    '.metric-grid > .metric',
+    '.committee-layout .card',
+    '.notice-card',
+    '.resource-item',
+    '.callout',
+    '.note',
+    '.steps > li',
+    '.portal-table',
+    '.calendar-toolbar',
+    '.calendar-grid',
+    '.footer',
+    'img'
+  ];
+
+  const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add('is-visible');
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -36px 0px'
+  });
+
+  function prepareAnimations(container = document) {
+
+    container.querySelectorAll(animationTargets.join(',')).forEach(element => {
+
+      if (
+        element.classList.contains('reveal') ||
+        element.classList.contains('text-reveal')
+      ) {
+        return;
+      }
+
+      if (
+        element.matches('.page-title, .home-section-title')
+      ) {
+        element.classList.add('text-reveal');
+      } else {
+        element.classList.add('reveal');
+
+if (element.matches('.home-hero, .committee-layout .card')) {
+  element.classList.add('from-left');
+}
+
+if (element.matches('.portal-table, .calendar-grid')) {
+  element.classList.add('from-right');
+}
+      }
+
+      if (element.tagName === 'IMG') {
+        element.classList.add('image-reveal');
+      }
+
+      observer.observe(element);
+
+    });
+
+    const staggerGroups = [
+      '.card-grid',
+      '.metric-grid',
+      '.committee-bottom',
+      '.notice-list',
+      '.resource-list',
+      '.steps'
+    ];
+
+    container.querySelectorAll(staggerGroups.join(',')).forEach(group => {
+
+      Array.from(group.children).forEach((child, index) => {
+
+        child.style.setProperty(
+          '--reveal-delay',
+          Math.min(index * 95, 380) + 'ms'
+        );
+
+      });
+
+    });
+
+  }
+
+  window.refreshScrollAnimations = function (container) {
+    prepareAnimations(container || document);
+  };
+
+  prepareAnimations();
+
+  const mutationObserver = new MutationObserver(mutations => {
+
+    mutations.forEach(mutation => {
+
+      mutation.addedNodes.forEach(node => {
+
+        if (node.nodeType === 1) {
+          prepareAnimations(node);
+        }
+
+      });
+
+    });
+
+  });
+
+  mutationObserver.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  reducedMotion.addEventListener('change', event => {
+
+    if (event.matches) {
+
+      document.querySelectorAll('.reveal, .text-reveal')
+        .forEach(element => {
+          element.classList.add('is-visible');
+        });
+
+    }
+
+  });
+
+})();
 </script>
 </body>
 </html>
