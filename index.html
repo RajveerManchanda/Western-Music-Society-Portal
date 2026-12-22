@@ -86,7 +86,7 @@ button,input{font:inherit}
   text-transform: uppercase;
   margin: 30px 0 14px 8px;
   padding: 0 0 9px 4px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
   color: #dce6f0;
 }
 
@@ -474,16 +474,21 @@ tr:hover td{background:#fafcfd}
   .menu-toggle{display:block}
   .topbar{padding:0 18px}
   .content{padding:30px 20px 60px}
-  .overlay.show{
-    display:block;position:fixed;inset:0;
-    background:rgba(0,0,0,.35);z-index:9;
- .positions-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  }
-    .resources-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .overlay.show {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 9;
+}
+
+.positions-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.resources-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
 }
 @media(max-width:600px){
   .card-grid{grid-template-columns:1fr}
@@ -863,6 +868,34 @@ tr:hover td{background:#fafcfd}
 #memberSearchCount {
   color: #64748b;
   font-size: 13px;
+}
+
+  .member-total {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  padding: 20px 30px;
+  margin: 10px 0 28px;
+  background: linear-gradient(135deg, #172b46, #294a67);
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(23, 43, 70, 0.12);
+}
+
+.member-total-number {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.member-total-label {
+  font-size: 12px;
+  margin-top: 6px;
+  opacity: 0.85;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
 }
   
 </style>
@@ -1883,6 +1916,10 @@ tr:hover td{background:#fafcfd}
 
 
 <p><strong>Directory last updated:</strong> <span class="pill">No updates</span></p>
+  <div class="member-total">
+  <span class="member-total-number" id="totalMemberCount">0</span>
+  <span class="member-total-label">Total Members</span>
+</div>
 <h2>Senior Instrumental Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Instrument</th></tr></table>
 <h2>Senior Vocal Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Voice part</th></tr></table>
 <h2>Junior Instrumental Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Instrument</th></tr></table>
@@ -1973,7 +2010,7 @@ tr:hover td{background:#fafcfd}
 <div class="committee-top"><div class="card"><div class="card-number">MUSICAL & ADMINISTRATIVE AUTHORITY</div><h3>Music Teacher</h3><p><strong>Name:</strong> David Sir</p><p>Overall supervision, musical authority, equipment oversight, final decisions and dispute resolution in accordance with the framework and school policy.</p></div></div>
 <div class="committee-bottom">
 <div class="card"><div class="card-number">STUDENT EXECUTIVE</div><h3>President</h3><p><strong>Name:</strong> Vibhawari Mishra</p><p><strong>Class:</strong> XII B</p><p>Assists with administration, coordination, workshops, rehearsals and event planning under the Music Teacher's direction.</p></div>
-<div class="card"><div class="card-number">STUDENT EXECUTIVE</div><h3>Vice President</h3><p><strong>Name:</strong> Chaitanya Marwah</p><p><strong>Çlass:</strong> XI D</p><p>Assists with administration, coordination, workshops, rehearsals and event planning under the Music Teacher's direction.</p></div>
+<div class="card"><div class="card-number">STUDENT EXECUTIVE</div><h3>Vice President</h3><p><strong>Name:</strong> Chaitanya Marwah</p><p><strong>Class:</strong> XI D</p><p>Assists with administration, coordination, workshops, rehearsals and event planning under the Music Teacher's direction.</p></div>
 </div></div>
 <h2>Appointment and succession</h2><ul><li>The Music Teacher appoints the President and Vice President; these positions are not filled through elections or student auditions.</li><li>The President and Vice President ordinarily retain their positions until they leave the school or are replaced by the Music Teacher.</li><li>When the President leaves or graduates, the Vice President automatically becomes President; the Music Teacher appoints a new Vice President.</li><li>The Music Teacher retains the authority described in the rulebook regarding appointment, replacement and removal.</li></ul><p class="member-note">Update names and role details only when appointments are confirmed.</p>
 </section>
@@ -2306,80 +2343,53 @@ const observer = new IntersectionObserver((entries) => {
 });
 
   function prepareAnimations(container = document) {
+  container.querySelectorAll(animationTargets.join(',')).forEach(element => {
 
-    container.querySelectorAll(animationTargets.join(',')).forEach(element => {
-
-      if (
-  !element.classList.contains('reveal') &&
-  !element.classList.contains('text-reveal')
-) {
-
-  if (element.matches('.page-title, .home-section-title')) {
-    element.classList.add('text-reveal');
-
-  } else {
-    element.classList.add('reveal');
-
-    if (element.matches('.home-hero, .committee-layout .card')) {
-      element.classList.add('from-left');
-    }
-
-    if (element.matches('.portal-table, .calendar-grid')) {
-      element.classList.add('from-right');
-    }
-  }
-
-}
-
-      if (
-        element.matches('.page-title, .home-section-title')
-      ) {
+    if (
+      !element.classList.contains('reveal') &&
+      !element.classList.contains('text-reveal')
+    ) {
+      if (element.matches('.page-title, .home-section-title')) {
         element.classList.add('text-reveal');
       } else {
         element.classList.add('reveal');
 
-if (element.matches('.home-hero, .committee-layout .card')) {
-  element.classList.add('from-left');
-}
+        if (element.matches('.home-hero, .committee-layout .card')) {
+          element.classList.add('from-left');
+        }
 
-if (element.matches('.portal-table, .calendar-grid')) {
-  element.classList.add('from-right');
-}
+        if (element.matches('.portal-table, .calendar-grid')) {
+          element.classList.add('from-right');
+        }
       }
+    }
 
-      if (element.tagName === 'IMG') {
-        element.classList.add('image-reveal');
-      }
+    if (element.tagName === 'IMG') {
+      element.classList.add('image-reveal');
+    }
 
-      observer.unobserve(element);
-      observer.observe(element);
+    observer.unobserve(element);
+    observer.observe(element);
+  });
 
+  const staggerGroups = [
+    '.card-grid',
+    '.metric-grid',
+    '.committee-bottom',
+    '.notice-list',
+    '.resource-list',
+    '.steps'
+  ];
+
+  container.querySelectorAll(staggerGroups.join(',')).forEach(group => {
+    Array.from(group.children).forEach((child, index) => {
+      child.style.setProperty(
+        '--reveal-delay',
+        Math.min(index * 95, 380) + 'ms'
+      );
     });
-
-    const staggerGroups = [
-      '.card-grid',
-      '.metric-grid',
-      '.committee-bottom',
-      '.notice-list',
-      '.resource-list',
-      '.steps'
-    ];
-
-    container.querySelectorAll(staggerGroups.join(',')).forEach(group => {
-
-      Array.from(group.children).forEach((child, index) => {
-
-        child.style.setProperty(
-          '--reveal-delay',
-          Math.min(index * 95, 380) + 'ms'
-        );
-
-      });
-
-    });
-
-  }
-
+  });
+}
   window.refreshScrollAnimations = function (container) {
 
   container = container || document;
@@ -2492,6 +2502,24 @@ if (memberSearch) {
       : "";
   });
 }
+
+  function updateMemberCount() {
+  const memberRows = document.querySelectorAll(
+    "#members table.portal-table tbody tr"
+  );
+
+  let total = 0;
+
+  memberRows.forEach(row => {
+    if (row.querySelector("td")) {
+      total++;
+    }
+  });
+
+  document.getElementById("totalMemberCount").textContent = total;
+}
+
+updateMemberCount();
   
 </script>
 
