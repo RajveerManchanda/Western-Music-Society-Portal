@@ -1098,6 +1098,54 @@ textarea:focus-visible {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+  /* Official Disclosure Repository - PDF Viewer */
+#disclosure iframe {
+  display: block;
+  width: 100%;
+  height: 650px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f5f7fa;
+}
+
+@media (max-width: 600px) {
+  #disclosure iframe {
+    height: 480px;
+  }
+}
+
+  @media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .sidebar,
+  .topbar,
+  #backToTop,
+  .nav-btn,
+  .search-wrap {
+    display: none !important;
+  }
+
+  #disclosure {
+    display: block !important;
+    width: 100% !important;
+    padding: 20px !important;
+    animation: none !important;
+  }
+
+  #disclosure .card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  #disclosure iframe {
+    height: 700px;
+    border: 1px solid #ccc;
+  }
+}
   
 </style>
 </head>
@@ -1124,8 +1172,9 @@ textarea:focus-visible {
 <button class="nav-btn" data-page="notices" onclick="showPage('notices')"><span class="nav-num">03</span> Notice Board</button>
 <button class="nav-btn" data-page="calendar" onclick="showPage('calendar')"><span class="nav-num">04</span> Society Calendar</button>
 <button class="nav-btn" data-page="achievements" onclick="showPage('achievements')"><span class="nav-num">05</span> Recent Achievements</button>
-<button class="nav-btn" data-page="committee" onclick="showPage('committee')"><span class="nav-num">06</span> Executive Committee</button>
-<button class="nav-btn" data-page="resources" onclick="showPage('resources')"><span class="nav-num">07</span> Forms & Resources</button>
+<button class="nav-btn" data-page="disclosure" onclick="showPage('disclosure')"><span class="nav-num">06</span> Official Disclosure Repository</button>
+<button class="nav-btn" data-page="committee" onclick="showPage('committee')"><span class="nav-num">07</span> Executive Committee</button>
+<button class="nav-btn" data-page="resources" onclick="showPage('resources')"><span class="nav-num">08</span> Forms & Resources</button>
 
 <div class="nav-label nav-major">Society Framework</div>
 
@@ -1258,22 +1307,29 @@ textarea:focus-visible {
   </div>
 
   <!-- 05 RECENT ACHIEVEMENTS -->
-  <div class="card section-card portal-wide" onclick="showPage('achievements')">
+  <div class="card section-card" onclick="showPage('achievements')">
     <div class="card-number">05</div>
     <h3>Recent Achievements</h3>
     <p>Explore the society's performances, accomplishments and milestones.</p>
   </div>
 
-  <!-- 06 EXECUTIVE COMMITTEE -->
-  <div class="card section-card" onclick="showPage('committee')">
+    <!-- 06 OFFICIAL DISCLOSURE REPOSITORY -->
+  <div class="card section-card" onclick="showPage('disclosure')">
     <div class="card-number">06</div>
+    <h3>Official Disclosure Repository</h3>
+    <p>Access official institutional information, governance details and approved society documents.</p>
+  </div>
+  
+  <!-- 07 EXECUTIVE COMMITTEE -->
+  <div class="card section-card" onclick="showPage('committee')">
+    <div class="card-number">07</div>
     <h3>Executive Committee</h3>
     <p>Meet the student leadership and understand their responsibilities.</p>
   </div>
 
-  <!-- 07 FORMS & RESOURCES -->
+  <!-- 08 FORMS & RESOURCES -->
   <div class="card section-card" onclick="showPage('resources')">
-    <div class="card-number">07</div>
+    <div class="card-number">08</div>
     <h3>Forms & Resources</h3>
     <p>Access useful forms, documents and society resources.</p>
   </div>
@@ -2328,7 +2384,7 @@ textarea:focus-visible {
 
 </div>
 </section>
-
+  
 <!-- SOCIETY PORTAL: EXECUTIVE COMMITTEE -->
 <section class="page" id="committee">
 <div class="eyebrow">Society Portal / Administration</div><h1 class="page-title">Executive Committee</h1><p class="lead">The society's administrative structure consists of the Music Teacher, President and Vice President.</p>
@@ -2339,6 +2395,109 @@ textarea:focus-visible {
 <div class="card"><div class="card-number">STUDENT EXECUTIVE</div><h3>Vice President</h3><p><strong>Name:</strong> Chaitanya Marwah</p><p><strong>Class:</strong> XI D</p><p>Assists with administration, coordination, workshops, rehearsals and event planning under the Music Teacher's direction.</p></div>
 </div></div>
 <h2>Appointment and succession</h2><ul><li>The Music Teacher appoints the President and Vice President; these positions are not filled through elections or student auditions.</li><li>The President and Vice President ordinarily retain their positions until they leave the school or are replaced by the Music Teacher.</li><li>When the President leaves or graduates, the Vice President automatically becomes President; the Music Teacher appoints a new Vice President.</li><li>The Music Teacher retains the authority described in the rulebook regarding appointment, replacement and removal.</li></ul><p class="member-note">Update names and role details only when appointments are confirmed.</p>
+</section>
+
+  <!-- SOCIETY PORTAL: OFFICIAL DISCLOSURE REPOSITORY -->
+<section class="page" id="disclosure">
+
+  <div class="eyebrow">Society Portal / Official Records</div>
+  <h1 class="page-title">Official Disclosure Repository</h1>
+
+  <p class="lead">
+    A central repository of official institutional information,
+    administrative details and formally approved documents
+    of the Western Music Society of Tagore International School.
+  </p>
+
+  <!-- A. GENERAL INFORMATION -->
+  <h2>A. General Information</h2>
+
+<table class="portal-table">
+  <tbody>
+    <tr>
+      <th>Official Name</th>
+      <td>The Western Music Society of Tagore International School</td>
+    </tr>
+    <tr>
+      <th>Public Name</th>
+      <td>Western Music Society</td>
+    </tr>
+    <tr>
+      <th>Institution</th>
+      <td>Tagore International School</td>
+    </tr>
+    <tr>
+  <th>Establishment Date</th>
+  <td>To be confirmed</td>
+   </tr>
+    <tr>
+  <th>Official Society Email</th>
+  <td>Pending School Approval</td>
+    </tr>
+    <tr>
+  <th>Last Verified</th>
+  <td>Pending Verification</td>
+   </tr>
+  </tbody>
+</table>
+
+  <!-- B. GOVERNANCE AND ADMINISTRATION -->
+  <h2>B. Governance and Administration</h2>
+
+<table class="portal-table">
+  <tbody>
+    <tr>
+      <th>Music Teacher</th>
+      <td>David Sir</td>
+    </tr>
+    <tr>
+      <th>President</th>
+      <td>Vibhawari Mishra</td>
+    </tr>
+    <tr>
+      <th>Vice President</th>
+      <td>Chaitanya Marwah</td>
+    </tr>
+  </tbody>
+</table>
+
+  <!-- C. OFFICIAL DOCUMENTS -->
+  <h2>C. Official Documents</h2>
+
+<div class="card resource-item">
+  <div class="card-number">DOCUMENT 01</div>
+  <h3>Establishment and Formal Recognition</h3>
+  <p>Official establishment and recognition document of the Western Music Society.</p>
+  <p><strong>Status:</strong> Pending Approval</p>
+  <p><strong>Document Reference:</strong> To be assigned</p>
+  <p><strong>Approval Date:</strong> Pending Approval</p>
+
+  <iframe
+    src="documents/establishment-order.pdf"
+    width="100%"
+    height="650"
+    style="border:1px solid var(--line); border-radius:8px;"
+    title="Society Establishment Document">
+  </iframe>
+</div>
+
+<div class="card resource-item">
+  <div class="card-number">DOCUMENT 02</div>
+  <h3>Approved Society Rulebook</h3>
+  <p>Official society rulebook, including all approved appendices.</p>
+  <p><strong>Status:</strong> Pending Approval</p>
+  <p><strong>Document Reference:</strong> To be assigned</p>
+  <p><strong>Approval Date:</strong> Pending Approval</p>
+
+  <iframe
+    src="documents/society-rulebook.pdf"
+    width="100%"
+    height="650"
+    style="border:1px solid var(--line); border-radius:8px;"
+    title="Approved Society Rulebook">
+  </iframe>
+</div>
+  
 </section>
 
 <!-- SOCIETY PORTAL: FORMS & RESOURCES -->
