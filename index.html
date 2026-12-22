@@ -500,13 +500,22 @@ tr:hover td{background:#fafcfd}
   }
 
   .resources-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
   .resource-stat {
-    min-height: 95px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 100px;
     padding: 14px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 
   .resource-stat span {
