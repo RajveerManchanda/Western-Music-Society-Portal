@@ -2322,8 +2322,17 @@ document.addEventListener("keydown", function (e) {
     '.portal-table',
     '.calendar-toolbar',
     '.calendar-grid',
-    '.footer',
-    'img'
+'.footer',
+
+/* Additional portal elements */
+'.portal-grid > .section-card',
+'.position-card',
+'.resource-stat',
+'.resource-feature',
+'.member-total',
+'.member-search-wrap',
+
+'img'
   ];
 
 const observer = new IntersectionObserver((entries) => {
