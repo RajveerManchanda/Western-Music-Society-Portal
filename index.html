@@ -360,6 +360,30 @@ tr:hover td{background:#fafcfd}
   overflow:hidden;
   margin-bottom:25px;
 }
+  .society-slideshow {
+  width: 100%;
+  height: 390px;
+  margin-bottom: 32px;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  background: #172b46;
+}
+
+.slide-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease-in-out;
+}
+
+.slide-track img {
+  width: 100%;
+  height: 100%;
+  flex: 0 0 100%;
+  object-fit: cover;
+  display: block;
+}
 .home-hero:after{
   content:"♫";
   position:absolute;
@@ -633,7 +657,15 @@ tr:hover td{background:#fafcfd}
       <button class="action-btn primary" onclick="showPage('s1')">Explore the framework →</button>
       <button class="action-btn" onclick="showPage('a')">View appendices</button>
     </div>
+    </div>
+
+  <!-- SOCIETY PHOTO SLIDESHOW -->
+  <div class="society-slideshow">
+  <div class="slide-track" id="slideTrack">
+    <img src="moments/Christmas-Choir-2025.jpeg" alt="Western Music Society Christmas Choir 2025">
+    <img src="moments/Northeast-Immersion-Project.jpeg" alt="Western Music Society Northeast Immersion Project">
   </div>
+</div>
 
   <div class="eyebrow">Document overview</div>
   <h1 class="page-title">A structured framework for music, membership and administration.</h1>
@@ -1847,6 +1879,42 @@ if (element.matches('.portal-table, .calendar-grid')) {
   });
 
 })();
+</script>
+
+  <script>
+const slideTrack = document.getElementById("slideTrack");
+
+if (slideTrack) {
+  const originalSlides = Array.from(slideTrack.querySelectorAll("img"));
+
+  if (originalSlides.length > 1) {
+    // Duplicate the first image for a smooth infinite loop
+    slideTrack.appendChild(originalSlides[0].cloneNode(true));
+
+    const slides = slideTrack.querySelectorAll("img");
+    let currentSlide = 0;
+
+    setInterval(() => {
+      currentSlide++;
+
+      slideTrack.style.transform =
+        `translateX(-${currentSlide * 100}%)`;
+
+      // Return smoothly to the first slide
+      if (currentSlide === slides.length - 1) {
+        setTimeout(() => {
+          slideTrack.style.transition = "none";
+          currentSlide = 0;
+          slideTrack.style.transform = "translateX(0)";
+
+          slideTrack.offsetHeight;
+
+          slideTrack.style.transition = "transform 0.8s ease-in-out";
+        }, 850);
+      }
+    }, 5000);
+  }
+}
 </script>
 </body>
 </html>
