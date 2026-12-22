@@ -1777,6 +1777,15 @@ tr:hover td{background:#fafcfd}
 <div class="eyebrow">Society Portal / Record</div><h1 class="page-title">Recent Achievements</h1>
 <p class="lead">A record of performances, competition participation, awards, recognitions and important milestones.</p>
 
+<!-- PERFORMANCE GALLERY SLIDESHOW -->
+<div class="society-slideshow">
+  <div class="slide-track" id="achievementSlideTrack">
+    <img src="moments/Fete-Band-2.jpeg" alt="Live band performance at the school fete">
+    <img src="moments/Fete-Band-3.jpeg" alt="Live band performance at the school fete">
+    <img src="moments/Frequency-Modulation-2026.jpeg" alt="Frequency Modulation 2026 performance">
+  </div>
+</div>
+  
 <div class="notice-list">
 <article class="notice-card"><span class="notice-tag">FETE - LIVE BAND</span><p><strong>Date:</strong> 12/12/2024</p><p><strong>Ensemble:</strong> Junior and Senior Ensemble</p><p>The School Fete came alive with electrifying live band performances from three talented school bands between 3:00 PM and 5:00 PM. The performances brought energy, music and excitement to the celebrations, creating a memorable experience for everyone present.</p></article>
 
@@ -2190,5 +2199,45 @@ if (slideTrack) {
   }
 }
 </script>
+
+  <script>
+const achievementSlideTrack = document.getElementById("achievementSlideTrack");
+
+if (achievementSlideTrack) {
+  const originalSlides = Array.from(
+    achievementSlideTrack.querySelectorAll("img")
+  );
+
+  if (originalSlides.length > 1) {
+    achievementSlideTrack.appendChild(
+      originalSlides[0].cloneNode(true)
+    );
+
+    const slides = achievementSlideTrack.querySelectorAll("img");
+    let currentSlide = 0;
+
+    setInterval(() => {
+      currentSlide++;
+
+      achievementSlideTrack.style.transform =
+        `translateX(-${currentSlide * 100}%)`;
+
+      if (currentSlide === slides.length - 1) {
+        setTimeout(() => {
+          achievementSlideTrack.style.transition = "none";
+          currentSlide = 0;
+          achievementSlideTrack.style.transform = "translateX(0)";
+
+          achievementSlideTrack.offsetHeight;
+
+          achievementSlideTrack.style.transition =
+            "transform 0.8s ease-in-out";
+        }, 850);
+      }
+    }, 5000);
+  }
+}
+</script>
+  
 </body>
 </html>
