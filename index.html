@@ -2053,63 +2053,67 @@ function closeMenu(){
   document.getElementById("overlay").classList.remove("show");
 }
 
-const searchInput=document.getElementById("search");
-const searchResults=document.getElementById("searchResults");
 
-searchInput.addEventListener("input",function(){
-  const q=this.value.trim().toLowerCase();
-  searchResults.innerHTML="";
-  if(!q){
-    searchResults.style.display="none";
+
+const searchInput = document.getElementById("search");
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("input", function () {
+  const q = this.value.trim().toLowerCase();
+  searchResults.innerHTML = "";
+
+  if (!q) {
+    searchResults.style.display = "none";
     return;
   }
 
-  const matches=[];
-  document.querySelectorAll(".page").forEach(page=>{
-    const text=page.innerText.toLowerCase();
-    if(text.includes(q)){
-      const id=page.id;
-      const title=pageNames[id] || id;
-      const pos=text.indexOf(q);
-      const excerpt=page.innerText.substring(Math.max(0,pos-35),Math.min(page.innerText.length,pos+100)).replace(/\s+/g," ");
-      matches.push({id,title,excerpt});
-    }
-  });
+  const matches = Array.from(
+    document.querySelectorAll("#sidebar .nav-btn")
+  ).filter(button =>
+    button.innerText.toLowerCase().includes(q)
+  );
 
-  if(matches.length===0){
-    searchResults.innerHTML='<div class="search-result">No matching sections found.</div>';
-  }else{
-    matches.forEach(m=>{
-      const btn=document.createElement("button");
-      btn.className="search-result";
-      btn.innerHTML="";
-      const title=document.createElement("strong");
-      title.textContent=m.title;
-      const small=document.createElement("small");
-      small.textContent=m.excerpt;
-      btn.appendChild(title);
-      btn.appendChild(small);
-      btn.addEventListener("click",()=>showPage(m.id));
-      searchResults.appendChild(btn);
+  if (matches.length === 0) {
+    searchResults.innerHTML =
+      '<div class="search-result">No matching navigation items found.</div>';
+  } else {
+    matches.forEach(button => {
+      const result = document.createElement("button");
+      result.className = "search-result";
+
+      const title = document.createElement("strong");
+      title.textContent = button.innerText.trim().replace(/\s+/g, " ");
+
+      result.appendChild(title);
+
+      result.addEventListener("click", () => {
+        showPage(button.dataset.page);
+        searchResults.style.display = "none";
+        searchInput.value = "";
+        closeMenu();
+      });
+
+      searchResults.appendChild(result);
     });
   }
-  searchResults.style.display="block";
+
+  searchResults.style.display = "block";
 });
 
-document.addEventListener("click",function(e){
-  if(!e.target.closest(".search-wrap")){
-    searchResults.style.display="none";
+document.addEventListener("click", function (e) {
+  if (!e.target.closest(".search-wrap")) {
+    searchResults.style.display = "none";
   }
 });
 
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){
-    searchResults.style.display="none";
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    searchResults.style.display = "none";
     closeMenu();
   }
 });
 
-  /* ==========================================
+/* ==========================================
    SCROLL-TRIGGERED ANIMATION SYSTEM
 ========================================== */
 
