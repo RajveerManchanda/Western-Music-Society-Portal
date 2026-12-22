@@ -1674,35 +1674,47 @@ document.addEventListener("keydown",function(e){
     'img'
   ];
 
-  const observer = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver((entries) => {
 
-    entries.forEach(entry => {
+  entries.forEach(entry => {
 
-      if (entry.isIntersecting) {
+    entry.target.classList.toggle(
+      'is-visible',
+      entry.isIntersecting
+    );
 
-        entry.target.classList.add('is-visible');
-
-        observer.unobserve(entry.target);
-
-      }
-
-    });
-
-  }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -36px 0px'
   });
+
+}, {
+  threshold: 0.12,
+  rootMargin: '0px 0px -36px 0px'
+});
 
   function prepareAnimations(container = document) {
 
     container.querySelectorAll(animationTargets.join(',')).forEach(element => {
 
       if (
-        element.classList.contains('reveal') ||
-        element.classList.contains('text-reveal')
-      ) {
-        return;
-      }
+  !element.classList.contains('reveal') &&
+  !element.classList.contains('text-reveal')
+) {
+
+  if (element.matches('.page-title, .home-section-title')) {
+    element.classList.add('text-reveal');
+
+  } else {
+    element.classList.add('reveal');
+
+    if (element.matches('.home-hero, .committee-layout .card')) {
+      element.classList.add('from-left');
+    }
+
+    if (element.matches('.portal-table, .calendar-grid')) {
+      element.classList.add('from-right');
+    }
+  }
+
+}
 
       if (
         element.matches('.page-title, .home-section-title')
@@ -1724,6 +1736,7 @@ if (element.matches('.portal-table, .calendar-grid')) {
         element.classList.add('image-reveal');
       }
 
+      observer.unobserve(element);
       observer.observe(element);
 
     });
@@ -1753,8 +1766,21 @@ if (element.matches('.portal-table, .calendar-grid')) {
   }
 
   window.refreshScrollAnimations = function (container) {
-    prepareAnimations(container || document);
-  };
+
+  container = container || document;
+
+  container.querySelectorAll('.reveal, .text-reveal')
+    .forEach(element => {
+
+      element.classList.remove('is-visible');
+
+      observer.unobserve(element);
+
+    });
+
+  prepareAnimations(container);
+
+};
 
   prepareAnimations();
 
