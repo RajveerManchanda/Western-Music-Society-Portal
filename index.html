@@ -477,6 +477,9 @@ tr:hover td{background:#fafcfd}
   .overlay.show{
     display:block;position:fixed;inset:0;
     background:rgba(0,0,0,.35);z-index:9;
+ .positions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   }
     .resources-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -516,6 +519,9 @@ tr:hover td{background:#fafcfd}
 
   .resource-feature {
     padding: 22px 16px;
+  }
+  .positions-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -705,7 +711,43 @@ tr:hover td{background:#fafcfd}
   line-height: 1.6;
   margin: 0;
 }
+
   
+/* OPEN POSITIONS */
+
+.positions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 30px;
+}
+
+.position-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 23px 20px;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.position-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(23,43,70,.10);
+}
+
+.position-card h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+.position-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
 </style>
 </head>
 
@@ -725,12 +767,14 @@ tr:hover td{background:#fafcfd}
 </button>
 
 <div class="nav-label nav-main">Society Portal</div>
+
 <button class="nav-btn" data-page="members" onclick="showPage('members')"><span class="nav-num">01</span> Current Members</button>
-<button class="nav-btn" data-page="notices" onclick="showPage('notices')"><span class="nav-num">02</span> Notice Board</button>
-<button class="nav-btn" data-page="calendar" onclick="showPage('calendar')"><span class="nav-num">03</span> Society Calendar</button>
-<button class="nav-btn" data-page="achievements" onclick="showPage('achievements')"><span class="nav-num">04</span> Recent Achievements</button>
-<button class="nav-btn" data-page="committee" onclick="showPage('committee')"><span class="nav-num">05</span> Executive Committee</button>
-<button class="nav-btn" data-page="resources" onclick="showPage('resources')"><span class="nav-num">06</span> Forms & Resources</button>
+<button class="nav-btn" data-page="positions" onclick="showPage('positions')"><span class="nav-num">02</span> Open Positions</button>
+<button class="nav-btn" data-page="notices" onclick="showPage('notices')"><span class="nav-num">03</span> Notice Board</button>
+<button class="nav-btn" data-page="calendar" onclick="showPage('calendar')"><span class="nav-num">04</span> Society Calendar</button>
+<button class="nav-btn" data-page="achievements" onclick="showPage('achievements')"><span class="nav-num">05</span> Recent Achievements</button>
+<button class="nav-btn" data-page="committee" onclick="showPage('committee')"><span class="nav-num">06</span> Executive Committee</button>
+<button class="nav-btn" data-page="resources" onclick="showPage('resources')"><span class="nav-num">07</span> Forms & Resources</button>
 
 <div class="nav-label nav-major">Society Framework</div>
 
@@ -1662,7 +1706,7 @@ tr:hover td{background:#fafcfd}
 <!-- SOCIETY PORTAL: CURRENT MEMBERS -->
 <section class="page" id="members">
 <div class="eyebrow">Society Portal / Directory</div><h1 class="page-title">Current Members</h1>
-<p class="lead">Current membership directory. Replace the placeholders with approved member details and update this page whenever membership changes.</p>
+<p class="lead">Current membership directory.</p>
 
 <p><strong>Directory last updated:</strong> <span class="pill">No updates</span></p>
 <h2>Senior Instrumental Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Instrument</th></tr></table>
@@ -1670,6 +1714,47 @@ tr:hover td{background:#fafcfd}
 <h2>Junior Instrumental Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Instrument</th></tr></table>
 <h2>Junior Vocal Ensemble</h2><table class="portal-table"><tr><th>Name</th><th>Class</th><th>Voice part</th></tr></table>
 <h2>General Members</h2><table class="portal-table"><tr><th>Name</th><th>Class</th></tr></table>
+</section>
+
+  <!-- SOCIETY PORTAL: OPEN POSITIONS -->
+<section class="page" id="positions">
+
+  <div class="eyebrow">Society Portal / Recruitment</div>
+  <h1 class="page-title">Open Positions</h1>
+
+  <p class="lead">
+    Current requirements across the Western Music Society's Junior and Senior Ensembles.
+  </p>
+
+  <p><strong>Last Updated:</strong> <span class="pill">22 December 2026</span></p>
+
+  <h2>Senior Ensemble</h2>
+
+  <div class="positions-grid">
+
+    <div class="position-card">
+      <h3>Keyboardist</h3>
+      <p>Instrument: Keyboard</p>
+    </div>
+
+    <div class="position-card">
+      <h3>Guitarist</h3>
+      <p>Instrument: Guitar</p>
+    </div>
+
+  </div>
+
+  <h2>Junior Ensemble</h2>
+
+  <div class="positions-grid">
+
+    <div class="position-card">
+      <h3>Vocalist</h3>
+      <p>Role: Vocals</p>
+    </div>
+
+  </div>
+
 </section>
 
 <!-- SOCIETY PORTAL: NOTICE BOARD -->
