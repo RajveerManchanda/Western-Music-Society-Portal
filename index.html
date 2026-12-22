@@ -518,6 +518,33 @@ tr:hover td{background:#fafcfd}
     transition: none !important;
   }
 }
+
+  /* PAGE NAVIGATION BUTTONS */
+
+.page-navigation {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 0 0 24px;
+}
+
+.page-navigation button {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.page-navigation button:hover {
+  background: #edf5f4;
+  border-color: #b8d9d4;
+}
+  
 </style>
 </head>
 
@@ -1553,15 +1580,25 @@ function renderSocietyCalendar(){
 function resourcePlaceholder(event){event.preventDefault();alert("This is a placeholder. Add the document filename to this resource link in the HTML.");return false;}
 renderSocietyCalendar();
 
-function showPage(id){
+let pageHistory = [];
+let currentPage = "home";
+
+function showPage(id, fromHistory = false){
   const target = document.getElementById(id);
   if(!target) return;
 
+  if(id !== currentPage && !fromHistory){
+    pageHistory.push(currentPage);
+  }
+
+  currentPage = id;
+
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   target.classList.add("active");
+
   if (window.refreshScrollAnimations) {
-  window.refreshScrollAnimations(target);
-}
+    window.refreshScrollAnimations(target);
+  }
 
   document.querySelectorAll(".nav-btn").forEach(b=>{
     b.classList.toggle("active",b.dataset.page===id);
@@ -1574,10 +1611,38 @@ function showPage(id){
   closeMenu();
 }
 
+function goBack(){
+  const previousPage = pageHistory.pop();
+
+  if(previousPage){
+    showPage(previousPage, true);
+  } else if(currentPage !== "home"){
+    showPage("home", true);
+  }
+}
+
 function toggleMenu(){
   document.getElementById("sidebar").classList.toggle("open");
   document.getElementById("overlay").classList.toggle("show");
 }
+  function addPageNavigation(){
+  document.querySelectorAll(".page:not(#home)").forEach(page=>{
+    if(page.querySelector(".page-navigation")) return;
+
+    const navigation = document.createElement("div");
+    navigation.className = "page-navigation";
+
+    navigation.innerHTML = `
+      <button type="button" onclick="goBack()">← Back</button>
+      <button type="button" onclick="showPage('home')">⌂ Home</button>
+    `;
+
+    page.insertBefore(navigation, page.firstChild);
+  });
+}
+
+addPageNavigation();
+  
 function closeMenu(){
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("overlay").classList.remove("show");
