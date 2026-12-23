@@ -1323,6 +1323,13 @@ textarea:focus-visible {
     font-size: 20px;
   }
 }
+
+  /* Highlight notices for events happening today */
+.notice-card.event-today {
+  background: #eaf7ed;
+  border: 1px solid #b9dfc2;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
   
 </style>
 </head>
@@ -3508,6 +3515,47 @@ details.appendChild(detailCopy);
 
 renderHomeEventAnnouncements();
 </script>
+
+function highlightTodaysNotices() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  document.querySelectorAll("#notices .notice-card").forEach(card => {
+    const dateParagraph = [...card.querySelectorAll("p")].find(p =>
+      /^\s*Date:/i.test(p.textContent)
+    );
+
+    if (!dateParagraph) {
+      card.classList.remove("event-today");
+      return;
+    }
+
+    const match = dateParagraph.textContent.match(
+      /Date:\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i
+    );
+
+    if (!match) {
+      card.classList.remove("event-today");
+      return;
+    }
+
+    const eventDate = new Date(
+      Number(match[3]),
+      Number(match[2]) - 1,
+      Number(match[1])
+    );
+
+    const isToday =
+      eventDate.getDate() === Number(match[1]) &&
+      eventDate.getMonth() === Number(match[2]) - 1 &&
+      eventDate.getFullYear() === Number(match[3]) &&
+      eventDate.getTime() === today.getTime();
+
+    card.classList.toggle("event-today", isToday);
+  });
+}
+
+highlightTodaysNotices();
   
 </body>
 </html>
