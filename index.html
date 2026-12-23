@@ -928,10 +928,28 @@ tr:hover td{background:#fafcfd}
 /* OPEN POSITIONS */
 
 .positions-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 16px;
   margin: 18px 0 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mobile: one vacancy per row */
+@media screen and (max-width: 600px) {
+  #positions .positions-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  #positions .position-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
 }
 
 .position-card {
