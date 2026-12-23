@@ -3441,9 +3441,18 @@ function renderHomeEventAnnouncements() {
     const details = document.createElement("div");
     details.className = "home-event-details";
 
-    paragraphs.forEach(paragraph => {
-      details.appendChild(paragraph.cloneNode(true));
-    });
+  paragraphs.forEach(paragraph => {
+  const strong = paragraph.querySelector("strong");
+
+  if (
+    strong &&
+    strong.textContent.trim().toLowerCase().startsWith("registration deadline:")
+  ) {
+    return;
+  }
+
+  details.appendChild(paragraph.cloneNode(true));
+});
 
     eventCard.appendChild(status);
     eventCard.appendChild(title);
