@@ -1326,8 +1326,13 @@ textarea:focus-visible {
 
 /* Highlight notices for events happening today */
 .notice-card.event-today {
-  background: #eaf7ed;
-  border-color: #b9dfc2;
+  background: linear-gradient(
+    115deg,
+    #f5fbf7 0%,
+    #f9fcf8 50%,
+    #f3f9fc 100%
+  );
+  border-color: #dcebe2;
   border-left: 4px solid var(--teal);
   transition: background 0.3s ease, border-color 0.3s ease;
 }
