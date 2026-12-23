@@ -3451,7 +3451,14 @@ paragraphs.forEach(paragraph => {
     return;
   }
 
-  details.appendChild(paragraph.cloneNode(true));
+  const detailCopy = paragraph.cloneNode(true);
+const label = detailCopy.querySelector("strong");
+
+if (label && label.textContent.trim().toLowerCase().startsWith("eligibility:")) {
+  label.textContent = "Performers:";
+}
+
+details.appendChild(detailCopy);
 });
 
     eventCard.appendChild(status);
