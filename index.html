@@ -1351,7 +1351,18 @@ textarea:focus-visible {
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.8px;
-  margin-bottom: 10px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+  .notice-card.event-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.notice-card.event-today .notice-tag {
+  margin-right: auto;
 }
   
 </style>
@@ -3584,7 +3595,13 @@ if (isToday) {
     todayLabel = document.createElement("span");
     todayLabel.className = "today-indicator";
     todayLabel.textContent = "● EVENT TODAY";
-    card.prepend(todayLabel);
+    const noticeTag = card.querySelector(".notice-tag");
+
+if (noticeTag) {
+  noticeTag.after(todayLabel);
+} else {
+  card.prepend(todayLabel);
+}
   }
 } else if (todayLabel) {
   todayLabel.remove();
