@@ -1328,13 +1328,30 @@ textarea:focus-visible {
 .notice-card.event-today {
   background: linear-gradient(
     115deg,
-    #f5fbf7 0%,
-    #f9fcf8 50%,
-    #f3f9fc 100%
+    #eaf6ee 0%,
+    #f0f7f0 50%,
+    #e9f3f8 100%
   );
-  border-color: #dcebe2;
+  border-color: #c9e1d1;
   border-left: 4px solid var(--teal);
   transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.notice-card.event-today .notice-tag {
+  background: #ccebd4;
+  color: #205c35;
+}
+
+  .today-indicator {
+  display: inline-block;
+  background: #d2ead9;
+  color: #245c39;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
 }
   
 </style>
@@ -3559,6 +3576,20 @@ function highlightTodaysNotices() {
       eventDate.getTime() === today.getTime();
 
     card.classList.toggle("event-today", isToday);
+
+    let todayLabel = card.querySelector(".today-indicator");
+
+if (isToday) {
+  if (!todayLabel) {
+    todayLabel = document.createElement("span");
+    todayLabel.className = "today-indicator";
+    todayLabel.textContent = "● EVENT TODAY";
+    card.prepend(todayLabel);
+  }
+} else if (todayLabel) {
+  todayLabel.remove();
+}
+    
   });
 }
 
