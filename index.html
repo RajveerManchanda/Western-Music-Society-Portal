@@ -1214,6 +1214,115 @@ textarea:focus-visible {
   width: 70%;
   overflow-wrap: anywhere;
 }
+
+  /* AUTOMATIC HOMEPAGE EVENT ANNOUNCEMENTS */
+.home-event-announcements {
+  margin: 24px 0 30px;
+  padding: 24px;
+  border: 1px solid #c9dfe2;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f0f7f8, #e9f1f7);
+  box-shadow: 0 5px 18px rgba(25, 55, 75, 0.08);
+}
+
+.home-event-heading {
+  margin-bottom: 18px;
+}
+
+.home-event-eyebrow {
+  display: inline-block;
+  color: #287b76;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 7px;
+}
+
+.home-event-heading h2 {
+  color: var(--navy);
+  font-size: 23px;
+  margin: 0 0 5px;
+}
+
+.home-event-heading p {
+  color: #647487;
+  font-size: 12.5px;
+  margin: 0;
+}
+
+.home-event-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+/* TABLETS */
+@media (max-width: 900px) {
+  .home-event-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* PHONES */
+@media (max-width: 600px) {
+  .home-event-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-event-card {
+  background: #fff;
+  border: 1px solid #d8e5e9;
+  border-radius: 11px;
+  padding: 17px;
+  border-top: 4px solid #287b76;
+  box-shadow: 0 3px 12px rgba(25, 55, 75, 0.06);
+}
+
+.home-event-status {
+  display: inline-block;
+  background: #e3f3ef;
+  color: #28736d;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin-bottom: 11px;
+}
+
+.home-event-card h3 {
+  color: var(--navy);
+  font-size: 15px;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.home-event-details p {
+  color: #5f6f82;
+  font-size: 11.5px;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.home-event-details strong {
+  color: #34495e;
+}
+
+@media (max-width: 600px) {
+  .home-event-announcements {
+    padding: 17px;
+    margin: 18px 0 24px;
+  }
+
+  .home-event-list {
+    grid-template-columns: 1fr;
+  }
+
+  .home-event-heading h2 {
+    font-size: 20px;
+  }
+}
   
 </style>
 </head>
@@ -1338,6 +1447,16 @@ textarea:focus-visible {
     <strong>Document status:</strong> This is an internal working document presenting a proposed framework. Formal adoption and amendments remain subject to applicable school policies and approval.
   </div>
 
+  <!-- AUTOMATIC EVENT ANNOUNCEMENTS -->
+<section id="homeEventAnnouncements" class="home-event-announcements" style="display:none;">
+  <div class="home-event-heading">
+    <span class="home-event-eyebrow">SOCIETY UPDATES</span>
+    <h2>What's Happening</h2>
+    <p>Important events and activities coming up.</p>
+  </div>
+
+  <div id="homeEventList" class="home-event-list"></div>
+</section>
   
 <!-- SOCIETY PORTAL -->
 <div class="home-section-title" id="societyPortal">
@@ -3247,6 +3366,98 @@ backToTop.addEventListener("click", () => {
     behavior: "smooth"
   });
 });
+</script>
+
+  <script>
+function renderHomeEventAnnouncements() {
+  const announcementSection = document.getElementById("homeEventAnnouncements");
+  const announcementList = document.getElementById("homeEventList");
+  const noticeCards = document.querySelectorAll("#notices .notice-card");
+
+  if (!announcementSection || !announcementList) return;
+
+  announcementList.innerHTML = "";
+
+  const now = new Date();
+
+  const today = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+
+  const tomorrow = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1
+  );
+
+  let matchingEvents = 0;
+
+  noticeCards.forEach(card => {
+    const paragraphs = card.querySelectorAll("p");
+    let eventDate = null;
+
+    paragraphs.forEach(paragraph => {
+      const strong = paragraph.querySelector("strong");
+
+      if (!strong) return;
+
+      if (strong.textContent.trim().toLowerCase().startsWith("date:")) {
+        const dateText = paragraph.textContent
+          .replace(strong.textContent, "")
+          .trim();
+
+        const parts = dateText.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+
+        if (parts) {
+          eventDate = new Date(
+            Number(parts[3]),
+            Number(parts[2]) - 1,
+            Number(parts[1])
+          );
+        }
+      }
+    });
+
+    if (!eventDate || isNaN(eventDate.getTime())) return;
+
+    const isToday = eventDate.getTime() === today.getTime();
+    const isTomorrow = eventDate.getTime() === tomorrow.getTime();
+
+    if (!isToday && !isTomorrow) return;
+
+    const eventCard = document.createElement("article");
+    eventCard.className = "home-event-card";
+
+    const status = document.createElement("span");
+    status.className = "home-event-status";
+    status.textContent = isToday ? "EVENT TODAY" : "COMING TOMORROW";
+
+    const title = document.createElement("h3");
+    title.textContent =
+      card.querySelector(".notice-tag")?.textContent.trim() || "Society Event";
+
+    const details = document.createElement("div");
+    details.className = "home-event-details";
+
+    paragraphs.forEach(paragraph => {
+      details.appendChild(paragraph.cloneNode(true));
+    });
+
+    eventCard.appendChild(status);
+    eventCard.appendChild(title);
+    eventCard.appendChild(details);
+
+    announcementList.appendChild(eventCard);
+    matchingEvents++;
+  });
+
+  announcementSection.style.display =
+    matchingEvents > 0 ? "block" : "none";
+}
+
+renderHomeEventAnnouncements();
 </script>
   
 </body>
