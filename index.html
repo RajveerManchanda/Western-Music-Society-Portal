@@ -1342,29 +1342,6 @@ textarea:focus-visible {
   color: #205c35;
 }
 
-  .today-indicator {
-  display: inline-block;
-  background: #d2ead9;
-  color: #245c39;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  margin-left: auto;
-  white-space: nowrap;
-}
-
-  .notice-card.event-today {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.notice-card.event-today .notice-tag {
-  margin-right: auto;
-}
-  
 </style>
 </head>
 
@@ -3553,7 +3530,11 @@ renderHomeEventAnnouncements();
   <script>
 function highlightTodaysNotices() {
   const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const today = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
 
   document.querySelectorAll("#notices .notice-card").forEach(card => {
     const dateParagraph = [...card.querySelectorAll("p")].find(p =>
@@ -3587,26 +3568,6 @@ function highlightTodaysNotices() {
       eventDate.getTime() === today.getTime();
 
     card.classList.toggle("event-today", isToday);
-
-    let todayLabel = card.querySelector(".today-indicator");
-
-if (isToday) {
-  if (!todayLabel) {
-    todayLabel = document.createElement("span");
-    todayLabel.className = "today-indicator";
-    todayLabel.textContent = "● EVENT TODAY";
-    const noticeTag = card.querySelector(".notice-tag");
-
-if (noticeTag) {
-  noticeTag.after(todayLabel);
-} else {
-  card.prepend(todayLabel);
-}
-  }
-} else if (todayLabel) {
-  todayLabel.remove();
-}
-    
   });
 }
 
