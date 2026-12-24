@@ -751,6 +751,28 @@ tr:hover td{background:#fafcfd}
 .calendar-day-name{min-height:auto;background:#edf2f6;color:var(--navy);font-weight:700;text-align:center}
 .calendar-cell.muted{background:#f8fafc;color:#a0aab6}.calendar-cell.today{background:#eef8f6}.calendar-date{font-weight:800;color:var(--navy)}
 .calendar-event{display:block;margin-top:5px;padding:3px 5px;border-radius:4px;background:#e8f5f3;color:#246b68;font-size:9px;line-height:1.35}
+
+
+/* Calendar event status colours */
+
+.calendar-event.event-past {
+  background: #FCE4E4;
+  color: #B42332;
+  border: 1px solid #F2BFC3;
+}
+
+.calendar-event.event-today {
+  background: #FFF0D5;
+  color: #A65B00;
+  border: 1px solid #F2D39A;
+}
+
+.calendar-event.event-upcoming {
+  background: #DDF2F0;
+  color: #176C69;
+  border: 1px solid #B8DEDA;
+}
+  
 .member-note{font-size:11px;color:var(--muted)}
 @media(max-width:600px){.notice-list,.resource-list{grid-template-columns:1fr}#calendarGrid {
   overflow-x: auto;
@@ -2941,6 +2963,11 @@ const pageNames = {
 
 // Add confirmed events here using YYYY-MM-DD dates.
 const societyEvents = [
+    {
+    date: "2026-12-24",
+    title: "Christmas",
+    category: "School Event"
+  },
   {
     date: "2026-12-30",
     title: "Graduation Ceremony",
@@ -2952,17 +2979,166 @@ const societyEvents = [
     category: "School Event"
   },
 ];
-let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-function changeCalendarMonth(amount){calendarCursor=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+amount,1);renderSocietyCalendar();}
-function renderSocietyCalendar(){
- const grid=document.getElementById("calendarGrid"), title=document.getElementById("calendarMonth"), list=document.getElementById("calendarEventList");if(!grid||!title||!list)return;
- const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();title.textContent=calendarCursor.toLocaleDateString(undefined,{month:"long",year:"numeric"});grid.innerHTML="";
- ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d=>{const e=document.createElement("div");e.className="calendar-day-name";e.textContent=d;grid.appendChild(e);});
- const offset=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate(),today=new Date();
- for(let i=0;i<42;i++){let n,dt,inside=true;if(i<offset){n=prev-offset+i+1;dt=new Date(y,m-1,n);inside=false;}else if(i>=offset+days){n=i-offset-days+1;dt=new Date(y,m+1,n);inside=false;}else{n=i-offset+1;dt=new Date(y,m,n);}const cell=document.createElement("div");cell.className="calendar-cell"+(inside?"":" muted")+(dt.toDateString()===today.toDateString()?" today":"");const num=document.createElement("div");num.className="calendar-date";num.textContent=n;cell.appendChild(num);const iso=[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,"0"),String(dt.getDate()).padStart(2,"0")].join("-");societyEvents.filter(e=>e.date===iso).forEach(e=>{const tag=document.createElement("span");tag.className="calendar-event";tag.textContent=e.title;tag.title=e.category||"Society event";cell.appendChild(tag);});grid.appendChild(cell);}
- list.innerHTML="";const events=societyEvents.filter(e=>{const d=new Date(e.date+"T00:00:00");return d.getFullYear()===y&&d.getMonth()===m;}).sort((a,b)=>a.date.localeCompare(b.date));if(!events.length){list.innerHTML='<div class="note">No events have been entered for this month yet. Add confirmed events to societyEvents in the script.</div>';return;}events.forEach(e=>{const c=document.createElement("article");c.className="notice-card";const tag=document.createElement("span");tag.className="notice-tag";tag.textContent=e.category||"EVENT";const h=document.createElement("h3");h.textContent=e.title;const p=document.createElement("p");p.textContent=new Date(e.date+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});c.append(tag,h,p);list.appendChild(c);});
+
+let calendarCursor = new Date(
+  new Date().getFullYear(),
+  new Date().getMonth(),
+  1
+);
+
+function changeCalendarMonth(amount) {
+  calendarCursor = new Date(
+    calendarCursor.getFullYear(),
+    calendarCursor.getMonth() + amount,
+    1
+  );
+
+  renderSocietyCalendar();
 }
-function resourcePlaceholder(event){event.preventDefault();alert("This is a placeholder. Add the document filename to this resource link in the HTML.");return false;}
+
+function renderSocietyCalendar() {
+  const grid = document.getElementById("calendarGrid");
+  const title = document.getElementById("calendarMonth");
+  const list = document.getElementById("calendarEventList");
+
+  if (!grid || !title || !list) return;
+
+  const y = calendarCursor.getFullYear();
+  const m = calendarCursor.getMonth();
+
+  title.textContent = calendarCursor.toLocaleDateString(undefined, {
+    month: "long",
+    year: "numeric"
+  });
+
+  grid.innerHTML = "";
+
+  ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach(d => {
+    const e = document.createElement("div");
+    e.className = "calendar-day-name";
+    e.textContent = d;
+    grid.appendChild(e);
+  });
+
+  const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+  const days = new Date(y, m + 1, 0).getDate();
+  const prev = new Date(y, m, 0).getDate();
+  const today = new Date();
+
+  const todayISO = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-");
+
+  // Calendar date cells
+  for (let i = 0; i < 42; i++) {
+    let n, dt, inside = true;
+
+    if (i < offset) {
+      n = prev - offset + i + 1;
+      dt = new Date(y, m - 1, n);
+      inside = false;
+    } else if (i >= offset + days) {
+      n = i - offset - days + 1;
+      dt = new Date(y, m + 1, n);
+      inside = false;
+    } else {
+      n = i - offset + 1;
+      dt = new Date(y, m, n);
+    }
+
+    const cell = document.createElement("div");
+
+    cell.className =
+      "calendar-cell" +
+      (inside ? "" : " muted") +
+      (dt.toDateString() === today.toDateString() ? " today" : "");
+
+    const num = document.createElement("div");
+    num.className = "calendar-date";
+    num.textContent = n;
+
+    cell.appendChild(num);
+
+    const iso = [
+      dt.getFullYear(),
+      String(dt.getMonth() + 1).padStart(2, "0"),
+      String(dt.getDate()).padStart(2, "0")
+    ].join("-");
+
+    societyEvents
+      .filter(e => e.date === iso)
+      .forEach(e => {
+        const tag = document.createElement("span");
+        tag.className = "calendar-event";
+
+        if (e.date < todayISO) {
+          tag.classList.add("event-past");
+        } else if (e.date === todayISO) {
+          tag.classList.add("event-today");
+        } else {
+          tag.classList.add("event-upcoming");
+        }
+
+        tag.textContent = e.title;
+        tag.title = e.category || "Society event";
+
+        cell.appendChild(tag);
+      });
+
+    grid.appendChild(cell);
+  }
+
+  // Monthly event list
+  list.innerHTML = "";
+
+  const events = societyEvents
+    .filter(e => {
+      const d = new Date(e.date + "T00:00:00");
+      return d.getFullYear() === y && d.getMonth() === m;
+    })
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  if (!events.length) {
+    list.innerHTML =
+      '<div class="note">No events have been entered for this month yet. Add confirmed events to societyEvents in the script.</div>';
+    return;
+  }
+
+  events.forEach(e => {
+    const c = document.createElement("article");
+    c.className = "notice-card";
+
+    const tag = document.createElement("span");
+    tag.className = "notice-tag";
+    tag.textContent = e.category || "EVENT";
+
+    const h = document.createElement("h3");
+    h.textContent = e.title;
+
+    const p = document.createElement("p");
+    p.textContent = new Date(e.date + "T00:00:00").toLocaleDateString(
+      undefined,
+      {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }
+    );
+
+    c.append(tag, h, p);
+    list.appendChild(c);
+  });
+}
+
+function resourcePlaceholder(event) {
+  event.preventDefault();
+  alert("This is a placeholder. Add the document filename to this resource link in the HTML.");
+  return false;
+}
+
 renderSocietyCalendar();
 
   // =================================
