@@ -116,13 +116,13 @@ button,input{font:inherit}
   font-size:12.5px;
   gap:10px;
   align-items:flex-start;
-  transition:.18s;
+  transition: color 0.3s ease, background 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
 }
 .nav-btn:hover:not(.active) {
   background: rgba(101, 201, 184, 0.18);
-  color: #ffffff;
+  color: #173b46;
   transform: translateX(3px);
-  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
 }
 .nav-btn.active {
   position: relative;
@@ -1537,7 +1537,11 @@ button[onclick*="showPage"]:focus-visible {
 <div id="frameworkProgress" class="framework-progress">
   <div id="frameworkProgressFill" class="framework-progress-fill"></div>
 </div>
-  
+
+<div id="appendixProgress" class="framework-progress">
+  <div id="appendixProgressFill" class="framework-progress-fill"></div>
+</div>
+
 <div class="content">
 
 <!-- HOME -->
@@ -2970,29 +2974,38 @@ renderSocietyCalendar();
 // FRAMEWORK READING PROGRESS
 // =================================
 
-const frameworkPages = [
-  ...Array.from({ length: 20 }, (_, i) => "s" + (i + 1)),
-  "a", "b", "c", "d", "e"
-];
+const frameworkPages = Array.from(
+  { length: 20 },
+  (_, i) => "s" + (i + 1)
+);
+
+const appendixPages = ["a", "b", "c", "d", "e"];
 
 const frameworkProgress = document.getElementById("frameworkProgress");
 const frameworkProgressFill = document.getElementById("frameworkProgressFill");
 
+const appendixProgress = document.getElementById("appendixProgress");
+const appendixProgressFill = document.getElementById("appendixProgressFill");
+
 let progressAnimationFrame = null;
+let progressNavigationLock = false;
 
 function updateFrameworkProgress(animate = false, atPageStart = false) {
   const activePage = document.querySelector(".page.active");
-  const pageIndex = activePage
+
+  const frameworkIndex = activePage
     ? frameworkPages.indexOf(activePage.id)
     : -1;
 
-  if (pageIndex === -1) {
-    frameworkProgress.classList.remove("visible");
-    frameworkProgressFill.style.width = "0%";
-    return;
-  }
+  const appendixIndex = activePage
+    ? appendixPages.indexOf(activePage.id)
+    : -1;
 
-  frameworkProgress.classList.add("visible");
+  frameworkProgress.classList.remove("visible");
+  appendixProgress.classList.remove("visible");
+
+  let activeFill;
+  let target;
 
   const maxScroll =
     document.documentElement.scrollHeight - window.innerHeight;
@@ -3003,8 +3016,25 @@ function updateFrameworkProgress(animate = false, atPageStart = false) {
       ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
       : 0;
 
-  const target =
-    ((pageIndex + scrollFraction) / frameworkPages.length) * 100;
+  if (frameworkIndex !== -1) {
+    frameworkProgress.classList.add("visible");
+    activeFill = frameworkProgressFill;
+
+    target =
+      ((frameworkIndex + scrollFraction) / frameworkPages.length) * 100;
+
+  } else if (appendixIndex !== -1) {
+    appendixProgress.classList.add("visible");
+    activeFill = appendixProgressFill;
+
+    target =
+      ((appendixIndex + scrollFraction) / appendixPages.length) * 100;
+
+  } else {
+    frameworkProgressFill.style.width = "0%";
+    appendixProgressFill.style.width = "0%";
+    return;
+  }
 
   if (progressAnimationFrame) {
     cancelAnimationFrame(progressAnimationFrame);
@@ -3012,20 +3042,22 @@ function updateFrameworkProgress(animate = false, atPageStart = false) {
   }
 
   if (!animate) {
-    frameworkProgressFill.style.width = target + "%";
+    activeFill.style.width = target + "%";
     return;
   }
 
-  const start = parseFloat(frameworkProgressFill.style.width) || 0;
+  progressNavigationLock = true;
+
+  const start = parseFloat(activeFill.style.width) || 0;
   const distance = target - start;
-  const duration = Math.min(750, Math.max(180, Math.abs(distance) * 8));
+  const duration = Math.min(1000, Math.max(250, Math.abs(distance) * 12));
   const startTime = performance.now();
 
   function animateProgress(now) {
     const fraction = Math.min(1, (now - startTime) / duration);
     const eased = 1 - Math.pow(1 - fraction, 3);
 
-    frameworkProgressFill.style.width =
+    activeFill.style.width =
       (start + distance * eased) + "%";
 
     if (fraction < 1) {
@@ -3036,15 +3068,24 @@ function updateFrameworkProgress(animate = false, atPageStart = false) {
   }
 
   progressAnimationFrame = requestAnimationFrame(animateProgress);
+
+  setTimeout(() => {
+    progressNavigationLock = false;
+    updateFrameworkProgress(false);
+  }, 1100);
 }
 
 window.addEventListener("scroll", () => {
-  updateFrameworkProgress(false);
+  if (!progressNavigationLock) {
+    updateFrameworkProgress(false);
+  }
 }, { passive: true });
-
+  
 function showPage(id, targetElement = null) {
   const target = document.getElementById(id);
   if (!target) return;
+  const sidebar = document.getElementById("sidebar");
+  const savedSidebarScroll = sidebar ? sidebar.scrollTop : 0;
 
   document.querySelectorAll(".page").forEach(p =>
     p.classList.remove("active")
@@ -3071,6 +3112,10 @@ function showPage(id, targetElement = null) {
     id === "home" ? "none" : "inline-block";
 
   closeMenu();
+
+  if (sidebar) {
+  sidebar.scrollTop = savedSidebarScroll;
+}
 
   if (targetElement) {
     setTimeout(() => {
