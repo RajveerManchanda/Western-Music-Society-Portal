@@ -2689,12 +2689,7 @@ button[onclick*="showPage"]:focus-visible {
 <div class="eyebrow">Society Portal / Updates</div><h1 class="page-title">Notice Board</h1>
 <p class="lead">Official notices relating to auditions, competitions, performances, events, workshops, rehearsals and other society activities.</p>
 
-<div class="notice-list">
-<article class="notice-card"><span class="notice-tag">CHRISTMAS CELEBRATION</span><p><strong>Date:</strong> 24/12/2026</p><p><strong>Eligibility:</strong> Junior and Senior Ensemble</p><p><strong>Venue:</strong> School Premises</p><p><strong>Registration Deadline:</strong> 11/12/2026</p></article>
-<article class="notice-card"><span class="notice-tag">GRADUATION CEREMONY</span><p><strong>Date:</strong> 30/12/2026</p><p><strong>Eligibility:</strong> Junior and Senior Ensemble</p><p><strong>Venue:</strong> School Premises</p><p><strong>Registration Deadline:</strong> 14/12/2026</p></article>
-<article class="notice-card"><span class="notice-tag">FAREWELL - CLASS XII</span><p><strong>Date:</strong> 30/12/2026</p><p><strong>Eligibility:</strong> Senior Ensemble</p><p><strong>Venue:</strong> School Premises</p><p><strong>Registration Deadline:</strong> 14/12/2026</p></article>
-
-</div>
+<div id="noticeBoardList" class="notice-list"></div>
 </section>
 
 <!-- SOCIETY PORTAL: CALENDAR -->
@@ -2720,11 +2715,7 @@ button[onclick*="showPage"]:focus-visible {
   </div>
 </div>
   
-<div class="notice-list">
-<article class="notice-card"><span class="notice-tag">FETE - LIVE BAND</span><p><strong>Date:</strong> 12/12/2024</p><p><strong>Ensemble:</strong> Junior and Senior Ensemble</p><p>The School Fete came alive with electrifying live band performances from three talented school bands between 3:00 PM and 5:00 PM. The performances brought energy, music and excitement to the celebrations, creating a memorable experience for everyone present.</p></article>
-<article class="notice-card"><span class="notice-tag">CHRISTMAS CELEBRATION</span><p><strong>Date:</strong> 24/12/2024</p><p><strong>Ensemble:</strong> Junior and Senior Ensemble</p><p>The Christmas Celebration came alive with festive music, joyful performances and the spirit of the season. The celebrations brought together students and teachers in an atmosphere filled with excitement, warmth and Christmas cheer, creating memorable moments for everyone present.</p></article>
-  
-</div>
+<div id="achievementList" class="notice-list"></div>
 </section>
   
 <!-- SOCIETY PORTAL: EXECUTIVE COMMITTEE -->
@@ -2963,24 +2954,147 @@ const pageNames = {
   e:"Appendix E — Quick Reference Rules"
 };
 
-// Add confirmed events here using YYYY-MM-DD dates.
+// CENTRAL EVENT DATABASE
+// Add or edit each confirmed event here. Dates must use YYYY-MM-DD.
+// performers is used on the homepage; eligibility is used on the Notice Board.
 const societyEvents = [
-    {
+  {
     date: "2026-12-24",
     title: "Christmas Celebration",
-    category: "School Event"
+    category: "School Event",
+    performers: "Junior and Senior Ensemble",
+    eligibility: "Junior and Senior Ensemble",
+    venue: "School Premises",
+    registrationDeadline: "2026-12-11"
   },
   {
     date: "2026-12-30",
     title: "Graduation Ceremony",
-    category: "School Event"
+    category: "School Event",
+    performers: "Junior and Senior Ensemble",
+    eligibility: "Junior and Senior Ensemble",
+    venue: "School Premises",
+    registrationDeadline: "2026-12-14"
   },
   {
     date: "2026-12-30",
     title: "Farewell - Class XII",
-    category: "School Event"
-  },
+    category: "School Event",
+    performers: "Senior Ensemble",
+    eligibility: "Senior Ensemble",
+    venue: "School Premises",
+    registrationDeadline: "2026-12-14"
+  }
 ];
+
+// Historical achievements are kept separately from upcoming events.
+// Add or edit achievement records here using YYYY-MM-DD dates.
+const societyAchievements = [
+  {
+    title: "Fete - Live Band",
+    date: "2024-12-12",
+    performers: "Junior and Senior Ensemble",
+    description: "The School Fete came alive with electrifying live band performances from three talented school bands between 3:00 PM and 5:00 PM. The performances brought energy, music and excitement to the celebrations, creating a memorable experience for everyone present."
+  },
+  {
+    title: "Christmas Celebration",
+    date: "2024-12-24",
+    performers: "Junior and Senior Ensemble",
+    description: "The Christmas Celebration came alive with festive music, joyful performances and the spirit of the season. The celebrations brought together students and teachers in an atmosphere filled with excitement, warmth and Christmas cheer, creating memorable moments for everyone present."
+  }
+];
+
+function formatSocietyDate(dateString, options = {}) {
+  if (!dateString || !/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return "To be announced";
+  const date = new Date(dateString + "T00:00:00");
+  if (Number.isNaN(date.getTime())) return "To be announced";
+  return date.toLocaleDateString("en-GB", options);
+}
+
+function addLabeledDetail(parent, label, value) {
+  if (!value) return;
+  const p = document.createElement("p");
+  const strong = document.createElement("strong");
+  strong.textContent = label + ": ";
+  p.append(strong, document.createTextNode(value));
+  parent.appendChild(p);
+}
+
+function renderNoticeBoard() {
+  const list = document.getElementById("noticeBoardList");
+  if (!list) return;
+
+  list.innerHTML = "";
+  const events = [...societyEvents].sort((a, b) =>
+    a.date.localeCompare(b.date) || a.title.localeCompare(b.title)
+  );
+
+  if (!events.length) {
+    const empty = document.createElement("div");
+    empty.className = "note";
+    empty.textContent = "There are currently no notices to display.";
+    list.appendChild(empty);
+    return;
+  }
+
+  events.forEach(event => {
+    const card = document.createElement("article");
+    card.className = "notice-card";
+
+    const tag = document.createElement("span");
+    tag.className = "notice-tag";
+    tag.textContent = event.title || "Society Event";
+
+    card.appendChild(tag);
+    addLabeledDetail(card, "Date", formatSocietyDate(event.date));
+    addLabeledDetail(card, "Eligibility", event.eligibility);
+    addLabeledDetail(card, "Venue", event.venue);
+    addLabeledDetail(card, "Registration Deadline", formatSocietyDate(event.registrationDeadline));
+    list.appendChild(card);
+  });
+}
+
+function renderSocietyAchievements() {
+  const list = document.getElementById("achievementList");
+  if (!list) return;
+
+  list.innerHTML = "";
+  const achievements = [...societyAchievements].sort((a, b) =>
+    b.date.localeCompare(a.date)
+  );
+
+  if (!achievements.length) {
+    const empty = document.createElement("div");
+    empty.className = "note";
+    empty.textContent = "No achievements have been added yet.";
+    list.appendChild(empty);
+    return;
+  }
+
+  achievements.forEach(achievement => {
+    const card = document.createElement("article");
+    card.className = "notice-card";
+
+    const tag = document.createElement("span");
+    tag.className = "notice-tag";
+    tag.textContent = achievement.title || "Achievement";
+
+    card.appendChild(tag);
+    addLabeledDetail(card, "Date", formatSocietyDate(achievement.date));
+    addLabeledDetail(card, "Ensemble", achievement.performers);
+
+    if (achievement.description) {
+      const description = document.createElement("p");
+      description.textContent = achievement.description;
+      card.appendChild(description);
+    }
+
+    list.appendChild(card);
+  });
+}
+
+renderNoticeBoard();
+renderSocietyAchievements();
 
 let calendarCursor = new Date(
   new Date().getFullYear(),
@@ -3103,7 +3217,7 @@ function renderSocietyCalendar() {
   
   if (!events.length) {
     list.innerHTML =
-      '<div class="note">No events have been entered for this month yet. Add confirmed events to societyEvents in the script.</div>';
+      '<div class="note">No upcoming events have been scheduled.</div>';
     return;
   }
 
@@ -3851,105 +3965,48 @@ backToTop.addEventListener("click", () => {
 function renderHomeEventAnnouncements() {
   const announcementSection = document.getElementById("homeEventAnnouncements");
   const announcementList = document.getElementById("homeEventList");
-  const noticeCards = document.querySelectorAll("#notices .notice-card");
 
   if (!announcementSection || !announcementList) return;
 
   announcementList.innerHTML = "";
 
   const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
 
-  const today = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate()
-  );
+  const matchingEvents = societyEvents
+    .filter(event => {
+      if (!event.date || !/^\d{4}-\d{2}-\d{2}$/.test(event.date)) return false;
+      const eventDate = new Date(event.date + "T00:00:00");
+      return eventDate.getTime() === today.getTime() || eventDate.getTime() === tomorrow.getTime();
+    })
+    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
 
-  const tomorrow = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate() + 1
-  );
-
-  let matchingEvents = 0;
-
-  noticeCards.forEach(card => {
-    const paragraphs = card.querySelectorAll("p");
-    let eventDate = null;
-
-    paragraphs.forEach(paragraph => {
-      const strong = paragraph.querySelector("strong");
-
-      if (!strong) return;
-
-      if (strong.textContent.trim().toLowerCase().startsWith("date:")) {
-        const dateText = paragraph.textContent
-          .replace(strong.textContent, "")
-          .trim();
-
-        const parts = dateText.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-
-        if (parts) {
-          eventDate = new Date(
-            Number(parts[3]),
-            Number(parts[2]) - 1,
-            Number(parts[1])
-          );
-        }
-      }
-    });
-
-    if (!eventDate || isNaN(eventDate.getTime())) return;
-
+  matchingEvents.forEach(event => {
+    const eventDate = new Date(event.date + "T00:00:00");
     const isToday = eventDate.getTime() === today.getTime();
-    const isTomorrow = eventDate.getTime() === tomorrow.getTime();
 
-    if (!isToday && !isTomorrow) return;
-
-    const eventCard = document.createElement("article");
-    eventCard.className = "home-event-card";
+    const card = document.createElement("article");
+    card.className = "home-event-card";
 
     const status = document.createElement("span");
     status.className = "home-event-status";
     status.textContent = isToday ? "EVENT TODAY" : "COMING TOMORROW";
 
     const title = document.createElement("h3");
-    title.textContent =
-      card.querySelector(".notice-tag")?.textContent.trim() || "Society Event";
+    title.textContent = event.title || "Society Event";
 
     const details = document.createElement("div");
-details.className = "home-event-details";
+    details.className = "home-event-details";
+    addLabeledDetail(details, "Date", formatSocietyDate(event.date));
+    addLabeledDetail(details, "Performers", event.performers);
+    addLabeledDetail(details, "Venue", event.venue);
 
-paragraphs.forEach(paragraph => {
-  const strong = paragraph.querySelector("strong");
-
-  if (
-    strong &&
-    strong.textContent.trim().toLowerCase().startsWith("registration deadline:")
-  ) {
-    return;
-  }
-
-  const detailCopy = paragraph.cloneNode(true);
-const label = detailCopy.querySelector("strong");
-
-if (label && label.textContent.trim().toLowerCase().startsWith("eligibility:")) {
-  label.textContent = "Performers:";
-}
-
-details.appendChild(detailCopy);
-});
-
-    eventCard.appendChild(status);
-    eventCard.appendChild(title);
-    eventCard.appendChild(details);
-
-    announcementList.appendChild(eventCard);
-    matchingEvents++;
+    card.append(status, title, details);
+    announcementList.appendChild(card);
   });
 
-  announcementSection.style.display =
-    matchingEvents > 0 ? "block" : "none";
+  announcementSection.style.display = matchingEvents.length ? "block" : "none";
 }
 
 renderHomeEventAnnouncements();
