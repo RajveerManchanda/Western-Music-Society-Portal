@@ -751,6 +751,12 @@ tr:hover td{background:#fafcfd}
 .calendar-day-name{min-height:auto;background:#edf2f6;color:var(--navy);font-weight:700;text-align:center}
 .calendar-cell.muted{background:#f8fafc;color:#a0aab6}.calendar-cell.today{background:#eef8f6}.calendar-date{font-weight:800;color:var(--navy)}
 .calendar-event{display:block;margin-top:5px;padding:3px 5px;border-radius:4px;background:#e8f5f3;color:#246b68;font-size:9px;line-height:1.35}
+.calendar-event{width:100%;text-align:left;cursor:pointer;font-family:inherit}
+.calendar-event:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.calendar-event-details{margin:18px 0 24px;min-height:58px}
+.calendar-event-details:not(.has-event-details){color:#667085}
+.calendar-event-details.has-event-details h3{margin-top:0}
+
 
 
 /* Calendar event status colours */
@@ -2698,7 +2704,12 @@ button[onclick*="showPage"]:focus-visible {
 <p class="lead">Monthly overview of scheduled society activities.</p>
 
 <div class="calendar-toolbar"><button type="button" onclick="changeCalendarMonth(-1)">← Previous</button><h2 id="calendarMonth" style="margin:0">Calendar</h2><button type="button" onclick="changeCalendarMonth(1)">Next →</button></div>
-<div id="calendarGrid" class="calendar-grid" aria-label="Monthly society calendar"></div><h2>Scheduled Events</h2><div id="calendarEventList" class="notice-list"></div>
+<div id="calendarGrid" class="calendar-grid" aria-label="Monthly society calendar"></div>
+<div id="calendarEventDetails" class="notice-card calendar-event-details" aria-live="polite">
+  <p>Select an event on the calendar to view its full details.</p>
+</div>
+<h2>Scheduled Events</h2>
+<div id="calendarEventList" class="notice-list"></div>
 </section>
 
 <!-- SOCIETY PORTAL: ACHIEVEMENTS -->
@@ -2955,8 +2966,10 @@ const pageNames = {
 };
 
 // CENTRAL EVENT DATABASE
-// Add or edit each confirmed event here. Dates must use YYYY-MM-DD.
-// performers is used on the homepage; eligibility is used on the Notice Board.
+// CENTRAL EVENT DATABASE
+// Add or edit each event ONLY here. Every section reads from this same record.
+// Dates must use YYYY-MM-DD. Past events remain in the Calendar as an archive.
+// description and instructions may be left blank until confirmed.
 const societyEvents = [
   {
     date: "2026-12-24",
@@ -2965,7 +2978,9 @@ const societyEvents = [
     performers: "Junior and Senior Ensemble",
     eligibility: "Junior and Senior Ensemble",
     venue: "School Premises",
-    registrationDeadline: "2026-12-11"
+    registrationDeadline: "2026-12-11",
+    description: "",
+    instructions: ""
   },
   {
     date: "2026-12-30",
@@ -2974,7 +2989,9 @@ const societyEvents = [
     performers: "Junior and Senior Ensemble",
     eligibility: "Junior and Senior Ensemble",
     venue: "School Premises",
-    registrationDeadline: "2026-12-14"
+    registrationDeadline: "2026-12-14",
+    description: "",
+    instructions: ""
   },
   {
     date: "2026-12-30",
@@ -2983,7 +3000,9 @@ const societyEvents = [
     performers: "Senior Ensemble",
     eligibility: "Senior Ensemble",
     venue: "School Premises",
-    registrationDeadline: "2026-12-14"
+    registrationDeadline: "2026-12-14",
+    description: "",
+    instructions: ""
   }
 ];
 
@@ -3028,17 +3047,59 @@ function addLabeledDetail(parent, label, value) {
   parent.appendChild(p);
 }
 
+function getTodayISO() {
+  const today = new Date();
+  return [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+function renderEventDetails(event, parent, options = {}) {
+  if (!event || !parent) return;
+
+  const heading = document.createElement(options.headingTag || "h3");
+  heading.textContent = event.title || "Society Event";
+  parent.appendChild(heading);
+
+  addLabeledDetail(parent, "Category", event.category);
+  addLabeledDetail(parent, "Date", formatSocietyDate(event.date, {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  }));
+  addLabeledDetail(parent, "Eligibility", event.eligibility);
+  addLabeledDetail(parent, "Performers", event.performers);
+  addLabeledDetail(parent, "Venue", event.venue);
+  addLabeledDetail(parent, "Registration Deadline", formatSocietyDate(event.registrationDeadline));
+
+  if (event.description) {
+    const description = document.createElement("p");
+    description.textContent = event.description;
+    parent.appendChild(description);
+  }
+
+  if (event.instructions) {
+    const instructions = document.createElement("p");
+    const label = document.createElement("strong");
+    label.textContent = "Attendance / Participation Instructions: ";
+    instructions.append(label, document.createTextNode(event.instructions));
+    parent.appendChild(instructions);
+  }
+}
+
 function renderNoticeBoard() {
   const list = document.getElementById("noticeBoardList");
   if (!list) return;
 
   list.innerHTML = "";
-  const events = sortChronologically(societyEvents);
+  const todayISO = getTodayISO();
+  const events = sortChronologically(societyEvents)
+    .filter(event => event.date && event.date >= todayISO);
 
   if (!events.length) {
     const empty = document.createElement("div");
     empty.className = "note";
-    empty.textContent = "There are currently no notices to display.";
+    empty.textContent = "There are currently no current or upcoming notices.";
     list.appendChild(empty);
     return;
   }
@@ -3056,6 +3117,18 @@ function renderNoticeBoard() {
     addLabeledDetail(card, "Eligibility", event.eligibility);
     addLabeledDetail(card, "Venue", event.venue);
     addLabeledDetail(card, "Registration Deadline", formatSocietyDate(event.registrationDeadline));
+    if (event.description) {
+      const description = document.createElement("p");
+      description.textContent = event.description;
+      card.appendChild(description);
+    }
+    if (event.instructions) {
+      const instructions = document.createElement("p");
+      const label = document.createElement("strong");
+      label.textContent = "Instructions: ";
+      instructions.append(label, document.createTextNode(event.instructions));
+      card.appendChild(instructions);
+    }
     list.appendChild(card);
   });
 }
@@ -3114,6 +3187,15 @@ function changeCalendarMonth(amount) {
   );
 
   renderSocietyCalendar();
+}
+
+function showCalendarEventDetails(event) {
+  const panel = document.getElementById("calendarEventDetails");
+  if (!panel || !event) return;
+
+  panel.innerHTML = "";
+  panel.classList.add("has-event-details");
+  renderEventDetails(event, panel);
 }
 
 function renderSocietyCalendar() {
@@ -3190,7 +3272,8 @@ function renderSocietyCalendar() {
     sortChronologically(societyEvents)
       .filter(e => e.date === iso)
       .forEach(e => {
-        const tag = document.createElement("span");
+        const tag = document.createElement("button");
+        tag.type = "button";
         tag.className = "calendar-event";
 
         if (e.date < todayISO) {
@@ -3202,7 +3285,8 @@ function renderSocietyCalendar() {
         }
 
         tag.textContent = e.title;
-        tag.title = e.category || "Society event";
+        tag.title = "View details: " + (e.title || "Society event");
+        tag.addEventListener("click", () => showCalendarEventDetails(e));
 
         cell.appendChild(tag);
       });
@@ -3214,8 +3298,8 @@ function renderSocietyCalendar() {
   list.innerHTML = "";
 
   const events = sortChronologically(societyEvents)
-    .filter(e => e.date >= todayISO);
-  
+    .filter(e => e.date && e.date >= todayISO);
+
   if (!events.length) {
     list.innerHTML =
       '<div class="note">No upcoming events have been scheduled.</div>';
@@ -3224,31 +3308,15 @@ function renderSocietyCalendar() {
 
   events.forEach(e => {
     const c = document.createElement("article");
-c.className = "notice-card";
+    c.className = "notice-card";
 
-if (e.date === todayISO) {
-  c.classList.add("event-today");
-}
+    if (e.date === todayISO) c.classList.add("event-today");
 
     const tag = document.createElement("span");
     tag.className = "notice-tag";
     tag.textContent = e.category || "EVENT";
-
-    const h = document.createElement("h3");
-    h.textContent = e.title;
-
-    const p = document.createElement("p");
-    p.textContent = new Date(e.date + "T00:00:00").toLocaleDateString(
-      undefined,
-      {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      }
-    );
-
-    c.append(tag, h, p);
+    c.appendChild(tag);
+    renderEventDetails(e, c);
     list.appendChild(c);
   });
 }
@@ -3979,7 +4047,8 @@ function renderHomeEventAnnouncements() {
     .filter(event => {
       if (!event.date || !/^\d{4}-\d{2}-\d{2}$/.test(event.date)) return false;
       const eventDate = new Date(event.date + "T00:00:00");
-      return eventDate.getTime() === today.getTime() || eventDate.getTime() === tomorrow.getTime();
+      return eventDate.getTime() >= today.getTime() &&
+        (eventDate.getTime() === today.getTime() || eventDate.getTime() === tomorrow.getTime());
     });
 
   matchingEvents.forEach(event => {
