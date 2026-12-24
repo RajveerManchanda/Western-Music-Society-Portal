@@ -226,7 +226,7 @@ button,input{font:inherit}
   border-radius:30px;
   text-transform:uppercase;
 }
-.content{
+.content {
   max-width:1120px;
   margin:0 auto;
   padding:43px 48px 80px;
@@ -3030,10 +3030,21 @@ function updateFrameworkProgress(animate = false, atPageStart = false) {
     target =
       ((appendixIndex + scrollFraction) / appendixPages.length) * 100;
 
-  } else {
+    } else {
     frameworkProgressFill.style.width = "0%";
     appendixProgressFill.style.width = "0%";
     return;
+  }
+
+  // Complete the final page when it has no scrollable content
+  if (maxScroll <= 0) {
+    if (frameworkIndex === frameworkPages.length - 1) {
+      target = 100;
+    }
+
+    if (appendixIndex === appendixPages.length - 1) {
+      target = 100;
+    }
   }
 
   if (progressAnimationFrame) {
