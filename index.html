@@ -2690,6 +2690,7 @@ button[onclick*="showPage"]:focus-visible {
 <p class="lead">Official notices relating to auditions, competitions, performances, events, workshops, rehearsals and other society activities.</p>
 
 <div class="notice-list">
+<article class="notice-card"><span class="notice-tag">CHRISTMAS CELEBRATION</span><p><strong>Date:</strong> 24/12/2026</p><p><strong>Eligibility:</strong> Junior and Senior Ensemble</p><p><strong>Venue:</strong> School Premises</p><p><strong>Registration Deadline:</strong> 11/12/2026</p></article>
 <article class="notice-card"><span class="notice-tag">GRADUATION CEREMONY</span><p><strong>Date:</strong> 30/12/2026</p><p><strong>Eligibility:</strong> Junior and Senior Ensemble</p><p><strong>Venue:</strong> School Premises</p><p><strong>Registration Deadline:</strong> 14/12/2026</p></article>
 <article class="notice-card"><span class="notice-tag">FAREWELL - CLASS XII</span><p><strong>Date:</strong> 30/12/2026</p><p><strong>Eligibility:</strong> Senior Ensemble</p><p><strong>Venue:</strong> School Premises</p><p><strong>Registration Deadline:</strong> 14/12/2026</p></article>
 
@@ -3096,7 +3097,7 @@ function renderSocietyCalendar() {
 
   const events = societyEvents
   .filter(e => {
-    return e.date > todayISO;
+    return e.date >= todayISO;
   })
   .sort((a, b) => a.date.localeCompare(b.date));
   
@@ -3108,7 +3109,11 @@ function renderSocietyCalendar() {
 
   events.forEach(e => {
     const c = document.createElement("article");
-    c.className = "notice-card";
+c.className = "notice-card";
+
+if (e.date === todayISO) {
+  c.classList.add("event-today");
+}
 
     const tag = document.createElement("span");
     tag.className = "notice-tag";
