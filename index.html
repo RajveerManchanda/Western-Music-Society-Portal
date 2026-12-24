@@ -1342,6 +1342,56 @@ textarea:focus-visible {
   color: #205c35;
 }
 
+  /* =================================
+   NAVIGATION BUTTON HOVER EFFECT
+================================= */
+
+.nav-btn,
+.portal-grid .section-card,
+.page-navigation button,
+.framework-nav button,
+button[onclick*="showPage"] {
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.nav-btn:hover:not(:disabled),
+.portal-grid .section-card:hover,
+.page-navigation button:hover:not(:disabled),
+.framework-nav button:hover:not(:disabled),
+button[onclick*="showPage"]:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(23, 43, 70, 0.13);
+}
+
+/* Slight background adjustment */
+
+.nav-btn:hover:not(:disabled) {
+  background-color: #edf5f4;
+}
+
+.page-navigation button:hover:not(:disabled) {
+  background-color: #e8f2f1;
+}
+
+.framework-nav button:hover:not(:disabled) {
+  background-color: #294a67;
+}
+
+/* Keyboard accessibility */
+
+.nav-btn:focus-visible,
+.portal-grid .section-card:focus-visible,
+.page-navigation button:focus-visible,
+.framework-nav button:focus-visible,
+button[onclick*="showPage"]:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+  
 </style>
 </head>
 
