@@ -3004,6 +3004,14 @@ const societyAchievements = [
   }
 ];
 
+// Always return records in chronological order (earliest first).
+// Equal-date entries retain the order in which they are written in the data.
+function sortChronologically(records) {
+  return [...records].sort((a, b) =>
+    String(a.date || "").localeCompare(String(b.date || ""))
+  );
+}
+
 function formatSocietyDate(dateString, options = {}) {
   if (!dateString || !/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return "To be announced";
   const date = new Date(dateString + "T00:00:00");
@@ -3025,9 +3033,7 @@ function renderNoticeBoard() {
   if (!list) return;
 
   list.innerHTML = "";
-  const events = [...societyEvents].sort((a, b) =>
-    a.date.localeCompare(b.date) || a.title.localeCompare(b.title)
-  );
+  const events = sortChronologically(societyEvents);
 
   if (!events.length) {
     const empty = document.createElement("div");
@@ -3059,9 +3065,7 @@ function renderSocietyAchievements() {
   if (!list) return;
 
   list.innerHTML = "";
-  const achievements = [...societyAchievements].sort((a, b) =>
-    b.date.localeCompare(a.date)
-  );
+  const achievements = sortChronologically(societyAchievements);
 
   if (!achievements.length) {
     const empty = document.createElement("div");
@@ -3183,7 +3187,7 @@ function renderSocietyCalendar() {
       String(dt.getDate()).padStart(2, "0")
     ].join("-");
 
-    societyEvents
+    sortChronologically(societyEvents)
       .filter(e => e.date === iso)
       .forEach(e => {
         const tag = document.createElement("span");
@@ -3209,11 +3213,8 @@ function renderSocietyCalendar() {
   // Monthly event list
   list.innerHTML = "";
 
-  const events = societyEvents
-  .filter(e => {
-    return e.date >= todayISO;
-  })
-  .sort((a, b) => a.date.localeCompare(b.date));
+  const events = sortChronologically(societyEvents)
+    .filter(e => e.date >= todayISO);
   
   if (!events.length) {
     list.innerHTML =
@@ -3974,13 +3975,12 @@ function renderHomeEventAnnouncements() {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
 
-  const matchingEvents = societyEvents
+  const matchingEvents = sortChronologically(societyEvents)
     .filter(event => {
       if (!event.date || !/^\d{4}-\d{2}-\d{2}$/.test(event.date)) return false;
       const eventDate = new Date(event.date + "T00:00:00");
       return eventDate.getTime() === today.getTime() || eventDate.getTime() === tomorrow.getTime();
-    })
-    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+    });
 
   matchingEvents.forEach(event => {
     const eventDate = new Date(event.date + "T00:00:00");
