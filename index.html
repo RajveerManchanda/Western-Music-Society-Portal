@@ -579,24 +579,22 @@ tr:hover td{background:#fafcfd}
   .topbar{padding:0 18px}
   .content{padding:30px 20px 60px}
   .overlay.show {
-  display: block;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.35);
-  z-index: 9;
-  .framework-progress {
-  left: 0;
-  width: 100%;
+    display:block;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.35);
+    z-index:9;
   }
-}
-
-.positions-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.resources-grid {
-  grid-template-columns: repeat(2, 1fr);
-}
+  .framework-progress {
+    left:0;
+    width:100%;
+  }
+  .positions-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .resources-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 }
 @media(max-width:600px){
   .positions-grid {
@@ -756,6 +754,22 @@ tr:hover td{background:#fafcfd}
 .calendar-event-details{margin:18px 0 24px;min-height:58px}
 .calendar-event-details:not(.has-event-details){color:#667085}
 .calendar-event-details.has-event-details h3{margin-top:0}
+.calendar-details-close{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:12px;
+  padding:8px 13px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#f7f9fb;
+  color:var(--navy);
+  font-size:12px;
+  font-weight:650;
+  cursor:pointer;
+}
+.calendar-details-close:hover{background:#edf3f6;border-color:#cbd7e2}
+.calendar-details-close:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 
 
 
@@ -1472,6 +1486,17 @@ button[onclick*="showPage"]:focus-visible {
   background: linear-gradient(90deg, #168b89, #65c9b8);
   border-radius: 0 3px 3px 0;
   box-shadow: 0 0 7px rgba(22, 139, 137, 0.35);
+  transition:width .18s ease-out;
+  will-change:width;
+}
+
+@media(max-width:850px){
+  .framework-progress{left:0;width:100%;}
+}
+
+@media(max-width:600px){
+  .framework-progress{top:64px;height:4px;}
+  .framework-progress-fill{min-width:0;}
 }
   
 </style>
@@ -2972,6 +2997,17 @@ const pageNames = {
 // description and instructions may be left blank until confirmed.
 const societyEvents = [
   {
+    date: "2024-12-12",
+    title: "Fete - Live Band",
+    category: "School Event",
+    performers: "Junior and Senior Ensemble",
+    eligibility: "Junior and Senior Ensemble",
+    venue: "School Premises",
+    registrationDeadline: "2024-11-29",
+    description: "The School Fete came alive with electrifying live band performances from three talented school bands between 3:00 PM and 5:00 PM. The performances brought energy, music and excitement to the celebrations, creating a memorable experience for everyone present.",
+    instructions: ""
+  },
+  {
     date: "2026-12-24",
     title: "Christmas Celebration",
     category: "School Event",
@@ -3180,6 +3216,7 @@ let calendarCursor = new Date(
 );
 
 function changeCalendarMonth(amount) {
+  hideCalendarEventDetails();
   calendarCursor = new Date(
     calendarCursor.getFullYear(),
     calendarCursor.getMonth() + amount,
@@ -3196,6 +3233,25 @@ function showCalendarEventDetails(event) {
   panel.innerHTML = "";
   panel.classList.add("has-event-details");
   renderEventDetails(event, panel);
+
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "calendar-details-close";
+  closeButton.textContent = "Hide Details";
+  closeButton.setAttribute("aria-label", "Hide details for " + (event.title || "this event"));
+  closeButton.addEventListener("click", hideCalendarEventDetails);
+  panel.appendChild(closeButton);
+}
+
+function hideCalendarEventDetails() {
+  const panel = document.getElementById("calendarEventDetails");
+  if (!panel) return;
+
+  panel.innerHTML = "";
+  panel.classList.remove("has-event-details");
+  const prompt = document.createElement("p");
+  prompt.textContent = "Select an event on the calendar to view its full details.";
+  panel.appendChild(prompt);
 }
 
 function renderSocietyCalendar() {
@@ -3346,111 +3402,51 @@ const frameworkProgressFill = document.getElementById("frameworkProgressFill");
 const appendixProgress = document.getElementById("appendixProgress");
 const appendixProgressFill = document.getElementById("appendixProgressFill");
 
-let progressAnimationFrame = null;
-let progressNavigationLock = false;
+function updateFrameworkProgress(atPageStart = false) {
+  if (!frameworkProgress || !frameworkProgressFill || !appendixProgress || !appendixProgressFill) return;
 
-function updateFrameworkProgress(animate = false, atPageStart = false) {
   const activePage = document.querySelector(".page.active");
-
-  const frameworkIndex = activePage
-    ? frameworkPages.indexOf(activePage.id)
-    : -1;
-
-  const appendixIndex = activePage
-    ? appendixPages.indexOf(activePage.id)
-    : -1;
+  const frameworkIndex = activePage ? frameworkPages.indexOf(activePage.id) : -1;
+  const appendixIndex = activePage ? appendixPages.indexOf(activePage.id) : -1;
 
   frameworkProgress.classList.remove("visible");
   appendixProgress.classList.remove("visible");
 
-  let activeFill;
-  let target;
+  frameworkProgressFill.style.width = "0%";
+  appendixProgressFill.style.width = "0%";
 
-  const maxScroll =
-    document.documentElement.scrollHeight - window.innerHeight;
+  if (frameworkIndex === -1 && appendixIndex === -1) return;
 
-  const scrollFraction = atPageStart
+  const scrollableHeight = Math.max(
+    0,
+    document.documentElement.scrollHeight - window.innerHeight
+  );
+  const scrollFraction = atPageStart || scrollableHeight === 0
     ? 0
-    : maxScroll > 0
-      ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
-      : 0;
+    : Math.min(1, Math.max(0, window.scrollY / scrollableHeight));
+
+  let activeFill;
+  let progress;
 
   if (frameworkIndex !== -1) {
     frameworkProgress.classList.add("visible");
     activeFill = frameworkProgressFill;
-
-    target =
-      ((frameworkIndex + scrollFraction) / frameworkPages.length) * 100;
-
-  } else if (appendixIndex !== -1) {
+    progress = (frameworkIndex + scrollFraction) / frameworkPages.length;
+    if (scrollableHeight === 0 && frameworkIndex === frameworkPages.length - 1) progress = 1;
+  } else {
     appendixProgress.classList.add("visible");
     activeFill = appendixProgressFill;
-
-    target =
-      ((appendixIndex + scrollFraction) / appendixPages.length) * 100;
-
-    } else {
-    frameworkProgressFill.style.width = "0%";
-    appendixProgressFill.style.width = "0%";
-    return;
+    progress = (appendixIndex + scrollFraction) / appendixPages.length;
+    if (scrollableHeight === 0 && appendixIndex === appendixPages.length - 1) progress = 1;
   }
 
-  // Complete the final page when it has no scrollable content
-  if (maxScroll <= 0) {
-    if (frameworkIndex === frameworkPages.length - 1) {
-      target = 100;
-    }
-
-    if (appendixIndex === appendixPages.length - 1) {
-      target = 100;
-    }
-  }
-
-  if (progressAnimationFrame) {
-    cancelAnimationFrame(progressAnimationFrame);
-    progressAnimationFrame = null;
-  }
-
-  if (!animate) {
-    activeFill.style.width = target + "%";
-    return;
-  }
-
-  progressNavigationLock = true;
-
-  const start = parseFloat(activeFill.style.width) || 0;
-  const distance = target - start;
-  const duration = Math.min(1000, Math.max(250, Math.abs(distance) * 12));
-  const startTime = performance.now();
-
-  function animateProgress(now) {
-    const fraction = Math.min(1, (now - startTime) / duration);
-    const eased = 1 - Math.pow(1 - fraction, 3);
-
-    activeFill.style.width =
-      (start + distance * eased) + "%";
-
-    if (fraction < 1) {
-      progressAnimationFrame = requestAnimationFrame(animateProgress);
-    } else {
-      progressAnimationFrame = null;
-    }
-  }
-
-  progressAnimationFrame = requestAnimationFrame(animateProgress);
-
-  setTimeout(() => {
-    progressNavigationLock = false;
-    updateFrameworkProgress(false);
-  }, 1100);
+  const percentage = Math.min(100, Math.max(0, progress * 100));
+  activeFill.style.width = percentage + "%";
 }
 
-window.addEventListener("scroll", () => {
-  if (!progressNavigationLock) {
-    updateFrameworkProgress(false);
-  }
-}, { passive: true });
-  
+window.addEventListener("scroll", () => updateFrameworkProgress(), { passive: true });
+window.addEventListener("resize", () => updateFrameworkProgress(), { passive: true });
+
 function showPage(id, targetElement = null) {
   const target = document.getElementById(id);
   if (!target) return;
@@ -3462,7 +3458,7 @@ function showPage(id, targetElement = null) {
   );
 
   target.classList.add("active");
-  updateFrameworkProgress(true, true);
+  updateFrameworkProgress(true);
 
   if (window.refreshScrollAnimations) {
     window.refreshScrollAnimations(target);
