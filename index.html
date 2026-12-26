@@ -22,9 +22,10 @@
   --shadow:0 5px 22px rgba(23,43,70,.06);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{
   margin:0;
+  overflow-x:clip;
   font-family:Inter,"Segoe UI",Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
@@ -2994,71 +2995,46 @@ const pageNames = {
 // CENTRAL EVENT DATABASE
 // Add or edit each event ONLY here. Every section reads from this same record.
 // Dates must use YYYY-MM-DD. Past events remain in the Calendar as an archive.
-// description and instructions may be left blank until confirmed.
+// Any of the seven event fields may be left blank until confirmed.
 const societyEvents = [
-  {
-    date: "2024-12-12",
-    title: "Fete - Live Band",
-    category: "School Event",
-    performers: "Junior and Senior Ensemble",
-    eligibility: "Junior and Senior Ensemble",
-    venue: "School Premises",
-    registrationDeadline: "2024-11-29",
-    description: "The School Fete came alive with electrifying live band performances from three talented school bands between 3:00 PM and 5:00 PM. The performances brought energy, music and excitement to the celebrations, creating a memorable experience for everyone present.",
-    instructions: ""
-  },
-  {
-    date: "2026-12-24",
-    title: "Christmas Celebration",
-    category: "School Event",
-    performers: "Junior and Senior Ensemble",
-    eligibility: "Junior and Senior Ensemble",
-    venue: "School Premises",
-    registrationDeadline: "2026-12-11",
-    description: "",
-    instructions: ""
-  },
-  {
-    date: "2026-12-30",
-    title: "Graduation Ceremony",
-    category: "School Event",
-    performers: "Junior and Senior Ensemble",
-    eligibility: "Junior and Senior Ensemble",
-    venue: "School Premises",
-    registrationDeadline: "2026-12-14",
-    description: "",
-    instructions: ""
-  },
-  {
-    date: "2026-12-30",
-    title: "Farewell - Class XII",
-    category: "School Event",
-    performers: "Senior Ensemble",
-    eligibility: "Senior Ensemble",
-    venue: "School Premises",
-    registrationDeadline: "2026-12-14",
-    description: "",
-    instructions: ""
-  }
-];
-
-// Historical achievements are kept separately from upcoming events.
-// Add or edit achievement records here using YYYY-MM-DD dates.
-const societyAchievements = [
+  const societyEvents = [
   {
     title: "Fete - Live Band",
-    date: "2024-12-12",
-    performers: "Junior and Senior Ensemble",
+    date: "2026-12-12",
+    category: "School Event",
+    eligibilityPerformers: "Junior and Senior Ensemble",
+    venue: "School Premises",
+    registrationDeadline: "2026-11-29",
     description: "The School Fete came alive with electrifying live band performances from three talented school bands between 3:00 PM and 5:00 PM. The performances brought energy, music and excitement to the celebrations, creating a memorable experience for everyone present."
   },
   {
     title: "Christmas Celebration",
-    date: "2024-12-24",
-    performers: "Junior and Senior Ensemble",
+    date: "2026-12-24",
+    category: "School Event",
+    eligibilityPerformers: "Junior and Senior Ensemble",
+    venue: "School Premises",
+    registrationDeadline: "2026-12-11",
     description: "The Christmas Celebration came alive with festive music, joyful performances and the spirit of the season. The celebrations brought together students and teachers in an atmosphere filled with excitement, warmth and Christmas cheer, creating memorable moments for everyone present."
+  },
+  {
+    title: "Graduation Ceremony",
+    date: "2026-12-30",
+    category: "School Event",
+    eligibilityPerformers: "Junior and Senior Ensemble",
+    venue: "School Premises",
+    registrationDeadline: "2026-12-14",
+    description: ""
+  },
+  {
+    title: "Farewell - Class XII",
+    date: "2026-12-30",
+    category: "School Event",
+    eligibilityPerformers: "Senior Ensemble",
+    venue: "School Premises",
+    registrationDeadline: "2026-12-14",
+    description: ""
   }
 ];
-
 // Always return records in chronological order (earliest first).
 // Equal-date entries retain the order in which they are written in the data.
 function sortChronologically(records) {
@@ -3099,12 +3075,18 @@ function renderEventDetails(event, parent, options = {}) {
   heading.textContent = event.title || "Society Event";
   parent.appendChild(heading);
 
-  addLabeledDetail(parent, "Category", event.category);
   addLabeledDetail(parent, "Date", formatSocietyDate(event.date, {
-    weekday: "long", day: "numeric", month: "long", year: "numeric"
+    weekday: options.weekday ? "long" : undefined,
+    day: "numeric",
+    month: "long",
+    year: "numeric"
   }));
-  addLabeledDetail(parent, "Eligibility", event.eligibility);
-  addLabeledDetail(parent, "Performers", event.performers);
+  addLabeledDetail(parent, "Category", event.category);
+  addLabeledDetail(
+    parent,
+    options.audienceLabel || "Eligibility / Performers",
+    event.eligibilityPerformers
+  );
   addLabeledDetail(parent, "Venue", event.venue);
   addLabeledDetail(parent, "Registration Deadline", formatSocietyDate(event.registrationDeadline));
 
@@ -3112,14 +3094,6 @@ function renderEventDetails(event, parent, options = {}) {
     const description = document.createElement("p");
     description.textContent = event.description;
     parent.appendChild(description);
-  }
-
-  if (event.instructions) {
-    const instructions = document.createElement("p");
-    const label = document.createElement("strong");
-    label.textContent = "Attendance / Participation Instructions: ";
-    instructions.append(label, document.createTextNode(event.instructions));
-    parent.appendChild(instructions);
   }
 }
 
@@ -3143,28 +3117,8 @@ function renderNoticeBoard() {
   events.forEach(event => {
     const card = document.createElement("article");
     card.className = "notice-card";
-
-    const tag = document.createElement("span");
-    tag.className = "notice-tag";
-    tag.textContent = event.title || "Society Event";
-
-    card.appendChild(tag);
-    addLabeledDetail(card, "Date", formatSocietyDate(event.date));
-    addLabeledDetail(card, "Eligibility", event.eligibility);
-    addLabeledDetail(card, "Venue", event.venue);
-    addLabeledDetail(card, "Registration Deadline", formatSocietyDate(event.registrationDeadline));
-    if (event.description) {
-      const description = document.createElement("p");
-      description.textContent = event.description;
-      card.appendChild(description);
-    }
-    if (event.instructions) {
-      const instructions = document.createElement("p");
-      const label = document.createElement("strong");
-      label.textContent = "Instructions: ";
-      instructions.append(label, document.createTextNode(event.instructions));
-      card.appendChild(instructions);
-    }
+    if (event.date === todayISO) card.classList.add("event-today");
+    renderEventDetails(event, card, { audienceLabel: "Eligibility" });
     list.appendChild(card);
   });
 }
@@ -3174,34 +3128,28 @@ function renderSocietyAchievements() {
   if (!list) return;
 
   list.innerHTML = "";
-  const achievements = sortChronologically(societyAchievements);
+  const todayISO = getTodayISO();
+  const achievements = sortChronologically(societyEvents)
+    .filter(event =>
+      event.date &&
+      event.date < todayISO &&
+      event.description &&
+      event.description.trim()
+    )
+    .reverse();
 
   if (!achievements.length) {
     const empty = document.createElement("div");
     empty.className = "note";
-    empty.textContent = "No achievements have been added yet.";
+    empty.textContent = "No completed events with achievement descriptions have been added yet.";
     list.appendChild(empty);
     return;
   }
 
-  achievements.forEach(achievement => {
+  achievements.forEach(event => {
     const card = document.createElement("article");
-    card.className = "notice-card";
-
-    const tag = document.createElement("span");
-    tag.className = "notice-tag";
-    tag.textContent = achievement.title || "Achievement";
-
-    card.appendChild(tag);
-    addLabeledDetail(card, "Date", formatSocietyDate(achievement.date));
-    addLabeledDetail(card, "Ensemble", achievement.performers);
-
-    if (achievement.description) {
-      const description = document.createElement("p");
-      description.textContent = achievement.description;
-      card.appendChild(description);
-    }
-
+    card.className = "notice-card achievement-card";
+    renderEventDetails(event, card, { audienceLabel: "Performers" });
     list.appendChild(card);
   });
 }
@@ -4064,7 +4012,7 @@ function renderHomeEventAnnouncements() {
     const details = document.createElement("div");
     details.className = "home-event-details";
     addLabeledDetail(details, "Date", formatSocietyDate(event.date));
-    addLabeledDetail(details, "Performers", event.performers);
+    addLabeledDetail(details, "Performers", event.eligibilityPerformers);
     addLabeledDetail(details, "Venue", event.venue);
 
     card.append(status, title, details);
@@ -4077,52 +4025,6 @@ function renderHomeEventAnnouncements() {
 renderHomeEventAnnouncements();
 </script>
 
-  <script>
-function highlightTodaysNotices() {
-  const now = new Date();
-  const today = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate()
-  );
-
-  document.querySelectorAll("#notices .notice-card").forEach(card => {
-    const dateParagraph = [...card.querySelectorAll("p")].find(p =>
-      /^\s*Date:/i.test(p.textContent)
-    );
-
-    if (!dateParagraph) {
-      card.classList.remove("event-today");
-      return;
-    }
-
-    const match = dateParagraph.textContent.match(
-      /Date:\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i
-    );
-
-    if (!match) {
-      card.classList.remove("event-today");
-      return;
-    }
-
-    const eventDate = new Date(
-      Number(match[3]),
-      Number(match[2]) - 1,
-      Number(match[1])
-    );
-
-    const isToday =
-      eventDate.getDate() === Number(match[1]) &&
-      eventDate.getMonth() === Number(match[2]) - 1 &&
-      eventDate.getFullYear() === Number(match[3]) &&
-      eventDate.getTime() === today.getTime();
-
-    card.classList.toggle("event-today", isToday);
-  });
-}
-
-highlightTodaysNotices();
-  </script>
   
 </body>
 </html>
