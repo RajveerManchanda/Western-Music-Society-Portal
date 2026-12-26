@@ -1462,19 +1462,27 @@ button[onclick*="showPage"]:focus-visible {
 
   /* =================================
    FRAMEWORK READING PROGRESS BAR
+   Normal document flow: directly below the topbar.
+   It follows the topbar's real height and scrolls away
+   with the page instead of remaining fixed on screen.
 ================================= */
 
 .framework-progress {
-  position: fixed;
-  top: 64px;
-  left: 285px;
-  width: calc(100% - 285px);
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
   height: 3px;
+  margin: 0;
   background: rgba(22, 139, 137, 0.12);
-  z-index: 20;
+  z-index: 1;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
+}
+
+#appendixProgress {
+  margin-top: -3px;
 }
 
 .framework-progress.visible {
@@ -1487,16 +1495,20 @@ button[onclick*="showPage"]:focus-visible {
   background: linear-gradient(90deg, #168b89, #65c9b8);
   border-radius: 0 3px 3px 0;
   box-shadow: 0 0 7px rgba(22, 139, 137, 0.35);
-  transition:width .18s ease-out;
-  will-change:width;
+  transition: width .18s ease-out;
+  will-change: width;
 }
 
 @media(max-width:850px){
-  .framework-progress{left:0;width:100%;}
+  .topbar {
+    height: auto;
+    min-height: 64px;
+  }
 }
 
 @media(max-width:600px){
-  .framework-progress{top:64px;height:4px;}
+  .framework-progress{height:4px;}
+  #appendixProgress{margin-top:-4px;}
   .framework-progress-fill{min-width:0;}
 }
   
@@ -2997,7 +3009,6 @@ const pageNames = {
 // Dates must use YYYY-MM-DD. Past events remain in the Calendar as an archive.
 // Any of the seven event fields may be left blank until confirmed.
 const societyEvents = [
-  const societyEvents = [
   {
     title: "Fete - Live Band",
     date: "2026-12-12",
