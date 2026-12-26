@@ -1462,20 +1462,20 @@ button[onclick*="showPage"]:focus-visible {
 
   /* =================================
    FRAMEWORK READING PROGRESS BAR
-   Normal document flow: directly below the topbar.
-   It follows the topbar's real height and scrolls away
-   with the page instead of remaining fixed on screen.
+   Stays directly below the sticky topbar while scrolling.
+   Its sticky offset is measured from the topbar's real height,
+   including when the topbar becomes taller on smaller screens.
 ================================= */
 
 .framework-progress {
-  position: relative;
-  top: auto;
+  position: sticky;
+  top: var(--topbar-height, 64px);
   left: auto;
   width: 100%;
   height: 3px;
   margin: 0;
   background: rgba(22, 139, 137, 0.12);
-  z-index: 1;
+  z-index: 4;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -3348,6 +3348,22 @@ renderSocietyCalendar();
 // FRAMEWORK READING PROGRESS
 // =================================
 
+// Keep the sticky progress bar exactly below the topbar, even when
+// the topbar changes height on phones/tablets or when the menu wraps.
+const progressTopbar = document.querySelector(".topbar");
+function syncProgressTopbarHeight() {
+  if (!progressTopbar) return;
+  document.documentElement.style.setProperty(
+    "--topbar-height",
+    progressTopbar.getBoundingClientRect().height + "px"
+  );
+}
+syncProgressTopbarHeight();
+if (progressTopbar && "ResizeObserver" in window) {
+  new ResizeObserver(syncProgressTopbarHeight).observe(progressTopbar);
+}
+window.addEventListener("resize", syncProgressTopbarHeight, { passive: true });
+
 const frameworkPages = Array.from(
   { length: 20 },
   (_, i) => "s" + (i + 1)
@@ -4037,5 +4053,73 @@ renderHomeEventAnnouncements();
 </script>
 
   
+<script>
+/* Navigation safety fallback: keeps portal navigation functional even if an
+   unrelated feature script fails to initialise. */
+(function () {
+  const names = {
+    home:"Overview", members:"Current Members", positions:"Open Positions",
+    notices:"Notice Board", calendar:"Society Calendar", achievements:"Recent Achievements",
+    committee:"Executive Committee", disclosure:"Official Disclosure Repository",
+    resources:"Forms and Resources", s1:"Purpose and Guiding Principles",
+    s2:"Society Hierarchy and Administration", s3:"Ensemble Structure",
+    s4:"Membership Categories and Eligibility", s5:"Audition Cycles and Membership Continuity",
+    s6:"Audition Assessment System", s7:"Results, Confidentiality and Feedback",
+    s8:"WhatsApp Community and Communication", s9:"Workshops and Member Development",
+    s10:"Competitions and Performance Opportunities", s11:"Event-Specific Participant Selection",
+    s12:"Rehearsals and Attendance", s13:"Roles and Responsibilities", s14:"Code of Conduct",
+    s15:"Complaints, Concerns and Dispute Resolution", s16:"Equipment and Facilities",
+    s17:"Song Selection and Musical Planning", s18:"Funding and Resource Requisitions",
+    s19:"Essential Records and Administration", s20:"Review and Amendment of the Framework",
+    a:"Appendix A — Society Hierarchy", b:"Appendix B — Membership Pathway",
+    c:"Appendix C — Competition / Performance Selection Flow",
+    d:"Appendix D — Audition Summary", e:"Appendix E — Quick Reference Rules"
+  };
+
+  window.showPage = function (id, targetElement) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+    target.classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(button => {
+      button.classList.toggle("active", button.dataset.page === id);
+    });
+    const crumb = document.getElementById("crumb");
+    if (crumb) crumb.textContent = names[id] || "Overview";
+    const results = document.getElementById("searchResults");
+    if (results) results.style.display = "none";
+    const search = document.getElementById("search");
+    if (search) search.blur();
+    const homeButton = document.getElementById("homeButton");
+    if (homeButton) homeButton.style.display = id === "home" ? "none" : "inline-block";
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar) sidebar.classList.remove("open");
+    const overlay = document.getElementById("overlay");
+    if (overlay) overlay.classList.remove("show");
+    if (typeof window.updateFrameworkProgress === "function") {
+      try { window.updateFrameworkProgress(true); } catch (error) { console.error(error); }
+    }
+    if (targetElement && typeof targetElement.scrollIntoView === "function") {
+      targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  window.toggleMenu = function () {
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    if (sidebar) sidebar.classList.toggle("open");
+    if (overlay) overlay.classList.toggle("show");
+  };
+  window.closeMenu = function () {
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    if (sidebar) sidebar.classList.remove("open");
+    if (overlay) overlay.classList.remove("show");
+  };
+})();
+</script>
+
 </body>
 </html>
